@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Radial Gradient -->
+    <radialGradient id="condorBg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#141c2b" />
+      <stop offset="50%" stop-color="#0c111c" />
+      <stop offset="100%" stop-color="#06080e" />
+    </radialGradient>
+
+    <!-- Celestial Radiant Aura -->
+    <radialGradient id="condorAura" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.75" />
+      <stop offset="45%" stop-color="#0284c7" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Dark Feather Gradient -->
+    <linearGradient id="featherGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="50%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <!-- Andean Beak Gold Gradient -->
+    <linearGradient id="beakGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+
+    <!-- SMB3 Eye Gradient (Sapphire Blue) -->
+    <linearGradient id="condorEyeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1" />
+      <stop offset="50%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#7dd3fc" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="512" height="512" fill="url(#condorBg)" />
+  <circle cx="256" cy="256" r="230" fill="url(#condorAura)" />
+
+  <!-- Outer Ceremonial Tiwanaku Border Ring -->
+  <circle cx="256" cy="256" r="238" fill="none" stroke="#fef08a" stroke-width="4.5" stroke-dasharray="14 10" opacity="0.85" />
+  <circle cx="256" cy="256" r="222" fill="none" stroke="#0284c7" stroke-width="2.5" opacity="0.75" />
+
+  <!-- Distant Andean Mountain Peaks in Silhouette -->
+  <path d="M50 430 L160 300 L256 390 L360 280 L465 430 Z" fill="#0f172a" opacity="0.9" />
+  <polygon points="160,300 140,325 180,325" fill="#fef08a" opacity="0.9" />
+  <polygon points="360,280 340,308 380,308" fill="#fef08a" opacity="0.9" />
+
+  <!-- Symmetrical Stars -->
+  <circle cx="110" cy="110" r="3.5" fill="#fef08a" />
+  <circle cx="402" cy="110" r="3.5" fill="#fef08a" />
+  <circle cx="256" cy="70" r="4.5" fill="#fef08a" />
+
+  <!-- SYMMETRICAL CONDOR TORSO & FLUFFY WHITE COLLAR -->
+  <path d="M140 480 C140 370 190 320 256 315 C322 320 372 370 372 480 Z" fill="url(#featherGrad)" stroke="#090604" stroke-width="5" />
+  
+  <!-- Fluffy White Feather Ruff / Collar -->
+  <g>
+    <path d="M130 350 Q160 380 200 360 Q230 395 256 365 Q282 395 312 360 Q352 380 382 350 Q360 310 256 305 Q152 310 130 350 Z" 
+          fill="#f8fafc" stroke="#090604" stroke-width="4" />
+    <circle cx="200" cy="350" r="16" fill="#ffffff" />
+    <circle cx="256" cy="355" r="18" fill="#ffffff" />
+    <circle cx="312" cy="350" r="16" fill="#ffffff" />
+  </g>
+
+  <!-- Ceremonial Andean Pendant on Collar -->
+  <circle cx="256" cy="370" r="14" fill="url(#beakGold)" stroke="#090604" stroke-width="2.5" />
+  <circle cx="256" cy="370" r="6" fill="#06b6d4" />
+
+  <!-- SYMMETRICAL CONDOR HEAD -->
+  <circle cx="256" cy="205" r="105" fill="url(#featherGrad)" stroke="#090604" stroke-width="5" />
+
+  <!-- Symmetrical Andean Diadem & Tricolor Feathers -->
+  <path d="M185 135 Q256 115 327 135" stroke="url(#beakGold)" stroke-width="7" fill="none" stroke-linecap="round" />
+  <polygon points="256,120 248,65 264,65" fill="#dc2626" stroke="#090604" stroke-width="2" />
+  <polygon points="236,125 218,75 236,78" fill="#f59e0b" stroke="#090604" stroke-width="2" />
+  <polygon points="276,125 294,75 276,78" fill="#10b981" stroke="#090604" stroke-width="2" />
+
+  <!-- Symmetrical Caruncle / Crest -->
+  <path d="M246 130 Q256 108 266 130 Z" fill="#dc2626" stroke="#090604" stroke-width="2" />
+
+  <!-- Symmetrical Rosy Cheeks -->
+  <ellipse cx="185" cy="250" rx="18" ry="10" fill="#38bdf8" opacity="0.65" />
+  <ellipse cx="327" cy="250" rx="18" ry="10" fill="#38bdf8" opacity="0.65" />
+
+  <!-- Symmetrical Small Golden Curved Beak -->
+  <path d="M240 225 Q256 212 272 225 L260 264 Q256 268 252 264 Z" fill="url(#beakGold)" stroke="#090604" stroke-width="3.5" />
+
+  <!-- SYMMETRICAL SUPER MARIO 3 RETRO EYES -->
+  <!-- Left Eye -->
+  <g transform="translate(196, 195)">
+    <path d="M-18,-32 Q0,-44 18,-32" stroke="#090604" stroke-width="5" stroke-linecap="round" fill="none" />
+    <ellipse cx="0" cy="0" rx="22" ry="29" fill="#090604" />
+    <ellipse cx="0" cy="0" rx="18.5" ry="25" fill="#ffffff" />
+    <ellipse cx="0" cy="3" rx="15" ry="20" fill="url(#condorEyeGrad)" />
+    <ellipse cx="0" cy="5" rx="9.5" ry="13" fill="#090604" />
+    <circle cx="-5" cy="-5" r="5.5" fill="#ffffff" />
+    <circle cx="5" cy="10" r="2.5" fill="#ffffff" opacity="0.85" />
+  </g>
+
+  <!-- Right Eye (Symmetric across x=256) -->
+  <g transform="translate(316, 195)">
+    <path d="M-18,-32 Q0,-44 18,-32" stroke="#090604" stroke-width="5" stroke-linecap="round" fill="none" />
+    <ellipse cx="0" cy="0" rx="22" ry="29" fill="#090604" />
+    <ellipse cx="0" cy="0" rx="18.5" ry="25" fill="#ffffff" />
+    <ellipse cx="0" cy="3" rx="15" ry="20" fill="url(#condorEyeGrad)" />
+    <ellipse cx="0" cy="5" rx="9.5" ry="13" fill="#090604" />
+    <circle cx="-5" cy="-5" r="5.5" fill="#ffffff" />
+    <circle cx="5" cy="10" r="2.5" fill="#ffffff" opacity="0.85" />
+  </g>
+</svg>

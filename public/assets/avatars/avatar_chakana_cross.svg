@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Radial Gradient: Obsidian & Deep Cosmos -->
+    <radialGradient id="chakanaBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#1e182e" />
+      <stop offset="50%" stop-color="#120e1c" />
+      <stop offset="100%" stop-color="#07050a" />
+    </radialGradient>
+
+    <!-- Radiant Turquoise & Solar Gold Aura for Contrast -->
+    <radialGradient id="chakanaAura" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#3b0764" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Sacred Turquoise Gradient -->
+    <linearGradient id="turqGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="35%" stop-color="#06b6d4" />
+      <stop offset="70%" stop-color="#0891b2" />
+      <stop offset="100%" stop-color="#164e63" />
+    </linearGradient>
+
+    <!-- Solar Gold Gradient -->
+    <linearGradient id="goldChakana" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="30%" stop-color="#f59e0b" />
+      <stop offset="70%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#78350f" />
+    </linearGradient>
+
+    <!-- Warm Skin Tone Gradient -->
+    <linearGradient id="guardianSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fed7aa" />
+      <stop offset="60%" stop-color="#fba86c" />
+      <stop offset="100%" stop-color="#ea8341" />
+    </linearGradient>
+
+    <!-- SMB3 Cosmic Cyan Eye Gradient -->
+    <linearGradient id="cosmicEyeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1" />
+      <stop offset="50%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#67e8f9" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="512" height="512" fill="url(#chakanaBg)" />
+  <circle cx="256" cy="256" r="230" fill="url(#chakanaAura)" />
+
+  <!-- Outer Ceremonial Tiwanaku Border Ring -->
+  <circle cx="256" cy="256" r="238" fill="none" stroke="url(#goldChakana)" stroke-width="4.5" stroke-dasharray="14 10" opacity="0.85" />
+  <circle cx="256" cy="256" r="222" fill="none" stroke="#06b6d4" stroke-width="2.5" opacity="0.75" />
+
+  <!-- GLOWING SACRED CHAKANA CROSS IN BACKGROUND -->
+  <g transform="translate(256, 256) scale(1.15)">
+    <path d="M-36,-108 H36 V-72 H72 V-36 H108 V36 H72 V72 H36 V108 H-36 V72 H-72 V36 H-108 V-36 H-72 V-72 H-36 Z" 
+          fill="url(#turqGrad)" stroke="url(#goldChakana)" stroke-width="4" opacity="0.5" />
+    <circle cx="0" cy="0" r="30" fill="none" stroke="url(#goldChakana)" stroke-width="3" stroke-dasharray="6 4" opacity="0.7" />
+  </g>
+
+  <!-- Symmetrical Stars -->
+  <circle cx="110" cy="110" r="3.5" fill="#fef08a" />
+  <circle cx="402" cy="110" r="3.5" fill="#fef08a" />
+  <circle cx="256" cy="65" r="4.5" fill="#fef08a" />
+
+  <!-- SYMMETRICAL GUARDIAN BODY IN TIWANAKU PONCHO -->
+  <path d="M140 480 C140 375 185 325 256 320 C327 325 372 375 372 480 Z" fill="#1e1b4b" stroke="#090604" stroke-width="5" />
+  
+  <!-- Symmetrical Embroidered Bands on Poncho -->
+  <path d="M175 480 L195 340 L215 340 L195 480 Z" fill="url(#turqGrad)" />
+  <path d="M297 480 L317 340 L337 340 L317 480 Z" fill="url(#turqGrad)" />
+  <path d="M218 480 L234 350 L246 350 L232 480 Z" fill="url(#goldChakana)" />
+  <path d="M266 480 L280 350 L294 350 L280 480 Z" fill="url(#goldChakana)" />
+
+  <!-- Centered Hands holding Mini Golden Chakana Amulet -->
+  <g transform="translate(256, 400)">
+    <circle cx="0" cy="0" r="28" fill="#f59e0b" opacity="0.3" />
+    <path d="M-12,-36 H12 V-24 H24 V-12 H36 V12 H24 V24 H12 V36 H-12 V24 H-24 V12 H-36 V-12 H-24 V-24 H-12 Z" 
+          fill="url(#goldChakana)" stroke="#090604" stroke-width="2.5" />
+    <circle cx="0" cy="0" r="8" fill="#06b6d4" />
+    <!-- Symmetrical little hands -->
+    <circle cx="-38" cy="0" r="12" fill="url(#guardianSkin)" stroke="#090604" stroke-width="2" />
+    <circle cx="38" cy="0" r="12" fill="url(#guardianSkin)" stroke="#090604" stroke-width="2" />
+  </g>
+
+  <!-- HEAD -->
+  <circle cx="256" cy="225" r="105" fill="url(#guardianSkin)" stroke="#090604" stroke-width="5" />
+
+  <!-- Symmetrical Tiwanaku Stepped Diadem / Crown with Turquoise Jewels -->
+  <path d="M185 165 Q256 145 327 165" stroke="url(#goldChakana)" stroke-width="8" fill="none" stroke-linecap="round" />
+  <polygon points="256,128 244,152 268,152" fill="url(#goldChakana)" stroke="#090604" stroke-width="2" />
+  <circle cx="256" cy="148" r="5" fill="#67e8f9" />
+
+  <!-- Symmetrical Bangs -->
+  <path d="M185 175 Q215 200 235 185 Q256 200 277 185 Q297 200 327 175" fill="#18181b" />
+
+  <!-- Symmetrical Rosy Cheeks -->
+  <ellipse cx="185" cy="265" rx="18" ry="11" fill="#fb7185" opacity="0.8" />
+  <ellipse cx="327" cy="265" rx="18" ry="11" fill="#fb7185" opacity="0.8" />
+
+  <!-- Symmetrical Button Nose & Smile -->
+  <ellipse cx="256" cy="250" rx="4" ry="2.5" fill="#9a3412" />
+  <path d="M236 270 Q256 292 276 270" stroke="#090604" stroke-width="4.5" stroke-linecap="round" fill="none" />
+
+  <!-- SYMMETRICAL SUPER MARIO 3 RETRO EYES -->
+  <!-- Left Eye -->
+  <g transform="translate(196, 222)">
+    <path d="M-18,-32 Q0,-44 18,-32" stroke="#090604" stroke-width="5" stroke-linecap="round" fill="none" />
+    <ellipse cx="0" cy="0" rx="22" ry="29" fill="#090604" />
+    <ellipse cx="0" cy="0" rx="18.5" ry="25" fill="#ffffff" />
+    <ellipse cx="0" cy="3" rx="15" ry="20" fill="url(#cosmicEyeGrad)" />
+    <ellipse cx="0" cy="5" rx="9.5" ry="13" fill="#090604" />
+    <circle cx="-5" cy="-5" r="5.5" fill="#ffffff" />
+    <circle cx="5" cy="10" r="2.5" fill="#ffffff" opacity="0.85" />
+  </g>
+
+  <!-- Right Eye (Symmetric across x=256) -->
+  <g transform="translate(316, 222)">
+    <path d="M-18,-32 Q0,-44 18,-32" stroke="#090604" stroke-width="5" stroke-linecap="round" fill="none" />
+    <ellipse cx="0" cy="0" rx="22" ry="29" fill="#090604" />
+    <ellipse cx="0" cy="0" rx="18.5" ry="25" fill="#ffffff" />
+    <ellipse cx="0" cy="3" rx="15" ry="20" fill="url(#cosmicEyeGrad)" />
+    <ellipse cx="0" cy="5" rx="9.5" ry="13" fill="#090604" />
+    <circle cx="-5" cy="-5" r="5.5" fill="#ffffff" />
+    <circle cx="5" cy="10" r="2.5" fill="#ffffff" opacity="0.85" />
+  </g>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Radial Gradient -->
+    <radialGradient id="kantutaBg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#24141d" />
+      <stop offset="55%" stop-color="#140b10" />
+      <stop offset="100%" stop-color="#080407" />
+    </radialGradient>
+
+    <!-- Radiant Rose & Gold Backlight Aura -->
+    <radialGradient id="kantutaAura" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.75" />
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Warm Skin Tone Gradient -->
+    <linearGradient id="fairySkin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fed7aa" />
+      <stop offset="60%" stop-color="#fba86c" />
+      <stop offset="100%" stop-color="#ea8341" />
+    </linearGradient>
+
+    <!-- Tricolor Kantuta Petal Gradient -->
+    <linearGradient id="petalRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185" />
+      <stop offset="40%" stop-color="#e11d48" />
+      <stop offset="100%" stop-color="#9f1239" />
+    </linearGradient>
+
+    <!-- SMB3 Ruby Eye Gradient -->
+    <linearGradient id="kantutaEyeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#831843" />
+      <stop offset="50%" stop-color="#db2777" />
+      <stop offset="100%" stop-color="#f472b6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="512" height="512" fill="url(#kantutaBg)" />
+  <circle cx="256" cy="256" r="230" fill="url(#kantutaAura)" />
+
+  <!-- Outer Ceremonial Tiwanaku Border Ring -->
+  <circle cx="256" cy="256" r="238" fill="none" stroke="#fef08a" stroke-width="4.5" stroke-dasharray="14 10" opacity="0.85" />
+  <circle cx="256" cy="256" r="222" fill="none" stroke="#e11d48" stroke-width="2.5" opacity="0.75" />
+
+  <!-- Symmetrical Stars -->
+  <circle cx="110" cy="110" r="3.5" fill="#fef08a" />
+  <circle cx="402" cy="110" r="3.5" fill="#fef08a" />
+  <circle cx="256" cy="65" r="4.5" fill="#fef08a" />
+
+  <!-- SYMMETRICAL EMERALD LEAVES (Fairy / Plant Petals) -->
+  <path d="M236 280 C180 220 120 250 110 320 C140 340 200 320 236 280 Z" fill="#10b981" stroke="#090604" stroke-width="3" opacity="0.9" />
+  <path d="M276 280 C332 220 392 250 402 320 C372 340 312 320 276 280 Z" fill="#10b981" stroke="#090604" stroke-width="3" opacity="0.9" />
+
+  <!-- SYMMETRICAL TRICOLOR KANTUTA BELL FLOWER DRESS -->
+  <path d="M170 340 C150 420 170 470 256 475 C342 470 362 420 342 340 Z" fill="url(#petalRed)" stroke="#090604" stroke-width="5" />
+  <path d="M190 380 C180 430 200 455 256 458 C312 455 332 430 322 380 Z" fill="#f59e0b" stroke="#090604" stroke-width="2.5" />
+  <path d="M220 320 L256 345 L292 320 Z" fill="#10b981" stroke="#090604" stroke-width="2.5" />
+
+  <!-- HEAD -->
+  <circle cx="256" cy="225" r="105" fill="url(#fairySkin)" stroke="#090604" stroke-width="5" />
+
+  <!-- Symmetrical Kantuta Flower Hat -->
+  <path d="M175 180 C175 110 215 70 256 60 C297 70 337 110 337 180 Z" fill="url(#petalRed)" stroke="#090604" stroke-width="4" />
+  <path d="M195 180 C195 130 225 100 256 95 C287 100 317 130 317 180 Z" fill="#f59e0b" stroke="#090604" stroke-width="2.5" />
+  <!-- Green Calyx and Stem on Hat -->
+  <path d="M246 60 L256 35 L266 60 Z" fill="#10b981" stroke="#090604" stroke-width="2.5" />
+  <line x1="256" y1="35" x2="256" y2="18" stroke="#10b981" stroke-width="5" stroke-linecap="round" />
+
+  <!-- Symmetrical Pollen Stamens -->
+  <line x1="256" y1="60" x2="228" y2="38" stroke="#fef08a" stroke-width="3" />
+  <circle cx="228" cy="38" r="5" fill="#fef08a" stroke="#090604" stroke-width="1.5" />
+  <line x1="256" y1="60" x2="284" y2="38" stroke="#fef08a" stroke-width="3" />
+  <circle cx="284" cy="38" r="5" fill="#fef08a" stroke="#090604" stroke-width="1.5" />
+
+  <!-- Symmetrical Bangs -->
+  <path d="M185 180 Q215 205 235 190 Q256 205 277 190 Q297 205 327 180" fill="#26150a" />
+
+  <!-- Symmetrical Rosy Cheeks -->
+  <ellipse cx="185" cy="265" rx="18" ry="11" fill="#fb7185" opacity="0.8" />
+  <ellipse cx="327" cy="265" rx="18" ry="11" fill="#fb7185" opacity="0.8" />
+
+  <!-- Symmetrical Button Nose & Smile -->
+  <ellipse cx="256" cy="250" rx="4" ry="2.5" fill="#9a3412" />
+  <path d="M236 270 Q256 292 276 270" stroke="#090604" stroke-width="4.5" stroke-linecap="round" fill="none" />
+
+  <!-- SYMMETRICAL SUPER MARIO 3 RETRO EYES -->
+  <!-- Left Eye -->
+  <g transform="translate(196, 222)">
+    <path d="M-18,-32 Q0,-44 18,-32" stroke="#090604" stroke-width="5" stroke-linecap="round" fill="none" />
+    <ellipse cx="0" cy="0" rx="22" ry="29" fill="#090604" />
+    <ellipse cx="0" cy="0" rx="18.5" ry="25" fill="#ffffff" />
+    <ellipse cx="0" cy="3" rx="15" ry="20" fill="url(#kantutaEyeGrad)" />
+    <ellipse cx="0" cy="5" rx="9.5" ry="13" fill="#090604" />
+    <circle cx="-5" cy="-5" r="5.5" fill="#ffffff" />
+    <circle cx="5" cy="10" r="2.5" fill="#ffffff" opacity="0.85" />
+  </g>
+
+  <!-- Right Eye (Symmetric across x=256) -->
+  <g transform="translate(316, 222)">
+    <path d="M-18,-32 Q0,-44 18,-32" stroke="#090604" stroke-width="5" stroke-linecap="round" fill="none" />
+    <ellipse cx="0" cy="0" rx="22" ry="29" fill="#090604" />
+    <ellipse cx="0" cy="0" rx="18.5" ry="25" fill="#ffffff" />
+    <ellipse cx="0" cy="3" rx="15" ry="20" fill="url(#kantutaEyeGrad)" />
+    <ellipse cx="0" cy="5" rx="9.5" ry="13" fill="#090604" />
+    <circle cx="-5" cy="-5" r="5.5" fill="#ffffff" />
+    <circle cx="5" cy="10" r="2.5" fill="#ffffff" opacity="0.85" />
+  </g>
+</svg>

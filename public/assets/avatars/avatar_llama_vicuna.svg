@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Radial Gradient -->
+    <radialGradient id="llamaBg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#241910" />
+      <stop offset="55%" stop-color="#140d08" />
+      <stop offset="100%" stop-color="#080503" />
+    </radialGradient>
+
+    <!-- Warm Golden Radiant Backlight Aura -->
+    <radialGradient id="llamaAura" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.75" />
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Warm Fluffy Wool Gradient -->
+    <linearGradient id="woolGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="35%" stop-color="#fef3c7" />
+      <stop offset="75%" stop-color="#fde68a" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+
+    <!-- Gold Gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="40%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+
+    <!-- Crimson Cochinilla Gradient -->
+    <linearGradient id="carmineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb7185" />
+      <stop offset="50%" stop-color="#e11d48" />
+      <stop offset="100%" stop-color="#9f1239" />
+    </linearGradient>
+
+    <!-- SMB3 Eye Gradient -->
+    <linearGradient id="llamaEyeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#451a03" />
+      <stop offset="50%" stop-color="#9a3412" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="512" height="512" fill="url(#llamaBg)" />
+  <circle cx="256" cy="256" r="230" fill="url(#llamaAura)" />
+
+  <!-- Outer Ceremonial Tiwanaku Border Ring -->
+  <circle cx="256" cy="256" r="238" fill="none" stroke="url(#goldGrad)" stroke-width="4.5" stroke-dasharray="14 10" opacity="0.85" />
+  <circle cx="256" cy="256" r="222" fill="none" stroke="#e11d48" stroke-width="2.5" opacity="0.75" />
+
+  <!-- Distant Andean Mountains Silhouette -->
+  <path d="M40 430 L165 310 L256 385 L355 295 L472 430 Z" fill="#1b120c" opacity="0.9" />
+  <polygon points="165,310 145,335 185,335" fill="url(#goldGrad)" opacity="0.8" />
+  <polygon points="355,295 335,320 375,320" fill="url(#goldGrad)" opacity="0.8" />
+
+  <!-- Symmetrical Stars -->
+  <circle cx="110" cy="110" r="3.5" fill="#fef08a" />
+  <circle cx="402" cy="110" r="3.5" fill="#fef08a" />
+  <circle cx="256" cy="70" r="4.5" fill="#fef08a" />
+
+  <!-- SYMMETRICAL FLUFFY LLAMA TORSO & AGUAYO COLLAR -->
+  <path d="M150 480 C150 370 195 315 256 310 C317 315 362 370 362 480 Z" fill="url(#woolGrad)" stroke="#090604" stroke-width="5" />
+  
+  <!-- Woven Ceremonial Aguayo Collar -->
+  <path d="M190 330 C220 348 292 348 322 330 L332 370 C292 390 220 390 180 370 Z" fill="url(#carmineGrad)" stroke="#090604" stroke-width="3" />
+  <path d="M185 344 C220 360 292 360 327 344" stroke="url(#goldGrad)" stroke-width="4" fill="none" />
+  <path d="M182 354 C220 370 292 370 330 354" stroke="#06b6d4" stroke-width="3.5" fill="none" />
+
+  <!-- Symmetrical Pompoms on Chest -->
+  <circle cx="225" cy="385" r="10" fill="url(#goldGrad)" stroke="#090604" stroke-width="2" />
+  <circle cx="256" cy="392" r="13" fill="#06b6d4" stroke="#090604" stroke-width="2.5" />
+  <circle cx="287" cy="385" r="10" fill="url(#carmineGrad)" stroke="#090604" stroke-width="2" />
+
+  <!-- SYMMETRICAL EARS & POMPOMS -->
+  <!-- Left Ear -->
+  <polygon points="214,140 170,55 228,110" fill="url(#woolGrad)" stroke="#090604" stroke-width="3.5" stroke-linejoin="round" />
+  <polygon points="208,135 178,72 220,112" fill="#fb7185" opacity="0.6" />
+  <circle cx="170" cy="55" r="13" fill="url(#carmineGrad)" stroke="#090604" stroke-width="2" />
+  <circle cx="160" cy="68" r="9" fill="#06b6d4" stroke="#090604" stroke-width="1.5" />
+  <circle cx="180" cy="70" r="8" fill="url(#goldGrad)" stroke="#090604" stroke-width="1.5" />
+
+  <!-- Right Ear (Mirrored) -->
+  <polygon points="298,140 342,55 284,110" fill="url(#woolGrad)" stroke="#090604" stroke-width="3.5" stroke-linejoin="round" />
+  <polygon points="304,135 334,72 292,112" fill="#fb7185" opacity="0.6" />
+  <circle cx="342" cy="55" r="13" fill="url(#carmineGrad)" stroke="#090604" stroke-width="2" />
+  <circle cx="352" cy="68" r="9" fill="#06b6d4" stroke="#090604" stroke-width="1.5" />
+  <circle cx="332" cy="70" r="8" fill="url(#goldGrad)" stroke="#090604" stroke-width="1.5" />
+
+  <!-- LLAMA HEAD -->
+  <circle cx="256" cy="210" r="105" fill="url(#woolGrad)" stroke="#090604" stroke-width="5" />
+
+  <!-- Symmetrical Forehead Wool Bangs -->
+  <circle cx="230" cy="125" r="18" fill="#ffffff" stroke="#090604" stroke-width="2" />
+  <circle cx="256" cy="120" r="22" fill="#ffffff" stroke="#090604" stroke-width="2" />
+  <circle cx="282" cy="125" r="18" fill="#ffffff" stroke="#090604" stroke-width="2" />
+
+  <!-- Symmetrical Snout & Nose -->
+  <ellipse cx="256" cy="245" rx="34" ry="24" fill="#ffffff" stroke="#090604" stroke-width="2.5" />
+  <ellipse cx="256" cy="235" rx="9" ry="5.5" fill="#090604" />
+  <path d="M242 245 Q249 254 256 248 Q263 254 270 245" stroke="#090604" stroke-width="3.5" fill="none" stroke-linecap="round" />
+
+  <!-- Symmetrical Rosy Cheeks -->
+  <ellipse cx="185" cy="240" rx="18" ry="10" fill="#fb7185" opacity="0.75" />
+  <ellipse cx="327" cy="240" rx="18" ry="10" fill="#fb7185" opacity="0.75" />
+
+  <!-- SYMMETRICAL SUPER MARIO 3 RETRO EYES -->
+  <!-- Left Eye -->
+  <g transform="translate(196, 195)">
+    <path d="M-18,-32 Q0,-44 18,-32" stroke="#090604" stroke-width="5" stroke-linecap="round" fill="none" />
+    <ellipse cx="0" cy="0" rx="22" ry="29" fill="#090604" />
+    <ellipse cx="0" cy="0" rx="18.5" ry="25" fill="#ffffff" />
+    <ellipse cx="0" cy="3" rx="15" ry="20" fill="url(#llamaEyeGrad)" />
+    <ellipse cx="0" cy="5" rx="9.5" ry="13" fill="#090604" />
+    <circle cx="-5" cy="-5" r="5.5" fill="#ffffff" />
+    <circle cx="5" cy="10" r="2.5" fill="#ffffff" opacity="0.85" />
+  </g>
+
+  <!-- Right Eye (Symmetric across x=256) -->
+  <g transform="translate(316, 195)">
+    <path d="M-18,-32 Q0,-44 18,-32" stroke="#090604" stroke-width="5" stroke-linecap="round" fill="none" />
+    <ellipse cx="0" cy="0" rx="22" ry="29" fill="#090604" />
+    <ellipse cx="0" cy="0" rx="18.5" ry="25" fill="#ffffff" />
+    <ellipse cx="0" cy="3" rx="15" ry="20" fill="url(#llamaEyeGrad)" />
+    <ellipse cx="0" cy="5" rx="9.5" ry="13" fill="#090604" />
+    <circle cx="-5" cy="-5" r="5.5" fill="#ffffff" />
+    <circle cx="5" cy="10" r="2.5" fill="#ffffff" opacity="0.85" />
+  </g>
+</svg>
