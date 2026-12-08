@@ -32,6 +32,7 @@ Out of scope for v1: farming or market simulation, narrative mode, accounts, lea
 - Scored nutrients: energy, protein, fibre, iron, calcium.
 - Targets: FAO/WHO adult reference intakes. Store the reference values with their source citation in a data file; do not invent or estimate them. If a value cannot be sourced, stop and ask.
 - A missing nutrient value is shown as "no data" and excluded from that nutrient's score. It is never treated as zero.
+- Only energy has an upper bound ("over"). Protein, iron and calcium targets are reference nutrient intakes and fibre is a minimum goal; none is an upper limit, so they are scored as minimums. Add an upper bound for one of them only with a sourced upper limit (decided 8 Dec 2026, audit finding A6).
 
 ## 5. Foods
 

@@ -152,13 +152,10 @@ describe('getPlateHint (synthetic foods)', () => {
     });
   });
 
-  it('reports a non-energy nutrient above its band once nothing is short', () => {
+  it('never asks to cut a nutrient other than energy: only energy has an upper band', () => {
+    // Protein at 300 % of target is in range; fibre, iron and calcium have no data
     const hint = hintsFor([makeCrop('e', { energy: 100, protein: 300 })]);
-    expect(hint([{ cropId: 'e', servings: 1 }])).toEqual({
-      kind: 'reduce',
-      nutrient: 'protein',
-      cropId: 'e',
-    });
+    expect(hint([{ cropId: 'e', servings: 1 }])).toEqual({ kind: 'all-in-range', uncheckedCount: 3 });
   });
 
   it('confirms when every nutrient is in range', () => {

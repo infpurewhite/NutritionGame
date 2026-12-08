@@ -26,8 +26,8 @@ export interface HintContext {
  * 1. Energy above its band: reduce the largest energy source on the plate.
  * 2. The most deficient "short" nutrient: add the playable food that gives the most of it
  *    per serving without pushing energy above its band (largest source if none fits).
- * 3. Any other nutrient above its band: reduce its largest source on the plate.
- * 4. Otherwise every scored nutrient is in range.
+ * 3. Otherwise every scored nutrient is in range. Only energy has an upper band (A6), so no
+ *    other nutrient can be "over".
  *
  * "no_data" and "incomplete" nutrients are never targeted: their true total is unknown.
  */
@@ -61,18 +61,6 @@ export function getPlateHint(
         percentPerServing: target > 0 ? Math.round((choice.perServing / target) * 100) : 0,
       };
     }
-  }
-
-  const overNutrients = SCORED_NUTRIENTS.filter(
-    (n) => n !== 'energy' && evaluation.nutrients[n].status === 'over'
-  ).sort(
-    (a, b) =>
-      (evaluation.nutrients[b].percentOfTarget ?? 0) -
-      (evaluation.nutrients[a].percentOfTarget ?? 0)
-  );
-  for (const nutrient of overNutrients) {
-    const cropId = largestSourceOnPlate(nutrient, plateItems, context);
-    if (cropId) return { kind: 'reduce', nutrient, cropId };
   }
 
   return { kind: 'all-in-range', uncheckedCount: evaluation.excludedNutrientCount };

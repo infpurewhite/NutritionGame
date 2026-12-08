@@ -264,6 +264,8 @@ describe('evaluatePlate (scoring logic & no-data handling)', () => {
     expect(balanced.excludedNutrientCount).toBe(0);
     expect(balanced.nutrients.energy.status).toBe('balanced');
     expect(balanced.nutrients.iron.status).toBe('balanced');
+    // Protein is just over 2× its target: in range, since a reference intake is not an upper limit
+    expect(balanced.nutrients.protein.status).toBe('balanced');
     expect(balanced.overallScore!).toBeGreaterThanOrEqual(75);
 
     // Excessive peanuts pushes energy clearly into "over"
@@ -276,6 +278,24 @@ describe('evaluatePlate (scoring logic & no-data handling)', () => {
     );
     expect(overEnergy.nutrients.energy.status).toBe('over');
     expect(overEnergy.nutrients.energy.score!).toBeLessThan(100);
+  });
+
+  it('marks only energy as over: other targets are not upper limits (A6)', () => {
+    const result = evaluatePlate(
+      [{ cropId: 'peanut', servings: 8 }],
+      catalog.byId,
+      portions.portions,
+      lunchScenario,
+      referenceIntakes
+    );
+    expect(result.nutrients.energy.status).toBe('over');
+    for (const nutrient of ['protein', 'fibre', 'iron', 'calcium'] as const) {
+      expect(result.nutrients[nutrient].status).not.toBe('over');
+    }
+    // Protein far above its target still scores in full
+    expect(result.nutrients.protein.percentOfTarget!).toBeGreaterThan(300);
+    expect(result.nutrients.protein.status).toBe('balanced');
+    expect(result.nutrients.protein.score).toBe(100);
   });
 
   it('ignores locked crops even if passed in plate items', () => {

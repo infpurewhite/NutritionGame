@@ -2,7 +2,7 @@
 
 Date: 8 Dec 2026. Status: **proposal, not agreed**. `SPEC.md` stays the source of truth until it is amended (§5).
 
-Progress: Phase 0 implemented on 8 Dec 2026 (A1, A3, A4, A5, A12, fact card, hint line). A2 data gaps closed the same day by re-pinning to `andean-crops` v0.6.0; all 107 USDA values in it match FoodData Central at full precision (`npm run check:fdc`, 8 Dec 2026). A2 stays open because of A6: with at most 2 servings per food, 163 plates reach the energy and calcium bands, but all have protein above the 2× cap; with an energy-only upper band, 156 balance. `tests/balance.test.ts` records this as an expected failure.
+Progress: Phase 0 implemented on 8 Dec 2026 (A1, A3, A4, A5, A12, fact card, hint line). A2 data gaps closed the same day by re-pinning to `andean-crops` v0.6.0; all 107 USDA values in it match FoodData Central at full precision (`npm run check:fdc`, 8 Dec 2026). With the 2× caps, A2 stayed open: with at most 2 servings per food, 163 plates reached the energy and calcium bands, but all had protein above the 2× cap. A6 was then decided (8 Dec 2026): only energy keeps an upper band. 156 plates now balance, so A2 is closed and `tests/balance.test.ts` asserts it. Still open from A6: stating the remaining heuristics (0.8 and 1.2 bounds, lunch = ⅓ of daily intake) as flagged assumptions in the game.
 
 Assumption: "Super Mario veos 3" is read as *Super Mario Bros. 3*: an overworld map, short levels, power-ups and bonus houses. Only the genre and mechanics are borrowed. No Nintendo or Duolingo characters, names, art, music or level layouts.
 
@@ -200,7 +200,7 @@ Run it with `node balance-probe.mjs <repo-root> <N>`. Results on dataset v0.3.0:
 
 Results on dataset v0.6.0 with the Phase 0 domain functions (lower-bound rule included):
 
-| Max servings per food (N) | Balanced on all five (current bands) | Energy and calcium both in band | Balanced with an energy-only upper band (A6) |
+| Max servings per food (N) | Balanced on all five (2× caps, before A6) | Energy and calcium both in band | Balanced with the energy-only upper band (current, after A6) |
 |---|---|---|---|
 | 2 | 0 (all 163 plates in the next column have protein > 2× target) | 163 | 156; e.g. 2 kiwicha + 2 common bean + 1 peanut |
 | 3 | 88; e.g. 3 kiwicha + 1 common bean + 2 naranjilla | 696 | 653 |

@@ -14,20 +14,24 @@ import {
 
 /**
  * Target adequacy band boundaries (ratio = actual / mealTarget).
- * Below 0.80 is "short".
- * Energy: 0.80–1.20 is balanced; above 1.20 is "over".
- * Fibre: WHO/FAO TRS 916 specifies >25 g/day as a minimum goal (no upper penalty).
- * Protein, iron, calcium: 0.80–2.00 is balanced for a single meal; above 2.00 is "over".
- * These bands are game heuristics, not FAO/WHO values (audit finding A6, pending a SPEC §4 decision).
+ * Below 0.80 is "short" for every nutrient.
+ * Only energy has an upper bound: 0.80–1.20 is balanced, above 1.20 is "over".
+ * Protein, iron and calcium targets are RNIs, and fibre is a minimum goal (WHO/FAO TRS 916:
+ * >25 g/day); none is an upper limit, so reaching 0.80 counts as balanced however far above
+ * (audit finding A6, decided 8 Dec 2026). The 0.80 and 1.20 bounds and the excess penalty
+ * are game heuristics, not FAO/WHO values.
  */
 export const LOWER_BALANCED_RATIO = 0.8;
 export const UPPER_BALANCED_RATIO: Readonly<Record<ScoredNutrient, number | null>> = {
   energy: 1.2,
-  protein: 2.0,
+  protein: null,
   fibre: null,
-  iron: 2.0,
-  calcium: 2.0,
+  iron: null,
+  calcium: null,
 };
+
+/** Above the upper bound the score falls linearly to 0 over this ratio span (energy: 2.0× target). */
+const EXCESS_RATIO_SPAN = 0.8;
 
 /**
  * Converts an as-eaten cooked/prepared serving count into raw equivalent grams
@@ -85,8 +89,7 @@ export function scoreNutrientRatio(
   }
 
   // Gentle linear penalty above the upper comfort band, flooring at 0
-  const excessSpan = nutrient === 'energy' ? 0.8 : 2.0;
-  const penalty = ((ratio - upper) / excessSpan) * 100;
+  const penalty = ((ratio - upper) / EXCESS_RATIO_SPAN) * 100;
   const score = Math.max(0, Math.round(100 - penalty));
   return { score, status: 'over' };
 }

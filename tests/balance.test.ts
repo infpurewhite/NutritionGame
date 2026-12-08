@@ -57,16 +57,12 @@ describe('game balance', () => {
   });
 
   /**
-   * Invariant: the lunch goal must be reachable with realistic portions.
-   * Known gap (audit findings A2 and A6). Dataset v0.6.0 filled the iron and calcium gaps
-   * (values re-checked against FoodData Central on 8 Dec 2026), but no plate reaches the goal:
-   * of the 4,618 plates with energy in band, 163 also reach the calcium band, and all 163 have
-   * protein above the 2× target cap. That cap is a game heuristic, not a sourced limit (A6);
-   * with an energy-only upper band, 156 plates balance. `it.fails` records the gap without
-   * breaking CI; it turns red once the gap closes, and `.fails` should then be removed.
+   * Invariant (audit finding A2): the lunch goal must be reachable with realistic portions.
+   * It holds since dataset v0.6.0 filled the iron and calcium gaps and only energy keeps an
+   * upper band (A6): 156 of 19,682 plates balance all five nutrients (8 Dec 2026).
    */
-  it.fails(
-    `A2/A6 (known gap): some plate with at most ${MAX_REALISTIC_SERVINGS} servings per food balances all five nutrients`,
+  it(
+    `A2: some plate with at most ${MAX_REALISTIC_SERVINGS} servings per food balances all five nutrients`,
     () => {
       expect(balanced).toBeGreaterThan(0);
     }
