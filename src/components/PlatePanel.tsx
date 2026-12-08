@@ -17,6 +17,7 @@ interface PlatePanelProps {
   evaluation: PlateEvaluation;
   cropsById: Record<string, DerivedCrop>;
   portionsById: Record<string, PortionRule>;
+  hintText: string | null;
   onUpdateServings: (cropId: string, delta: number) => void;
   onClearPlate: () => void;
 }
@@ -38,6 +39,8 @@ function getStatusLabel(
       return s.statusOver;
     case 'no_data':
       return s.statusNoData;
+    case 'incomplete':
+      return s.statusIncomplete;
     case 'empty':
       return s.statusEmpty;
   }
@@ -50,6 +53,7 @@ export function PlatePanel({
   evaluation,
   cropsById,
   portionsById,
+  hintText,
   onUpdateServings,
   onClearPlate,
 }: PlatePanelProps) {
@@ -116,12 +120,14 @@ export function PlatePanel({
             </span>
           )}
         </div>
+
+        {hintText && <p class="plate-hint">{hintText}</p>}
       </section>
 
       {/* Current plate items */}
       <section class="panel" aria-labelledby="plate-items-heading">
         <div class="section-header-row">
-          <h2 id="plate-items-heading" class="section-heading">
+          <h2 id="plate-items-heading" class="section-heading" tabIndex={-1}>
             {s.plateHeading}
           </h2>
           {!evaluation.isEmpty && (
@@ -222,8 +228,9 @@ export function PlatePanel({
                 ? 0
                 : Math.min(100, Math.round((ev.percentOfTarget / 150) * 100));
 
+            // Lower-cased: the names sit mid-sentence in the footnotes.
             const missingNames = ev.missingDataCropIds
-              .map((id) => cropsById[id]?.names[locale] ?? id)
+              .map((id) => (cropsById[id]?.names[locale] ?? id).toLocaleLowerCase(locale))
               .join(', ');
 
             return (
@@ -234,7 +241,7 @@ export function PlatePanel({
                     <span class="nutrient-actual">
                       {ev.total === null
                         ? s.statusNoData
-                        : `${formatNumber(ev.total, locale, decimals)} ${ev.unit}`}
+                        : `${ev.hasPartialData ? '≥ ' : ''}${formatNumber(ev.total, locale, decimals)} ${ev.unit}`}
                     </span>
                     <span>
                       /{' '}
@@ -259,7 +266,10 @@ export function PlatePanel({
                 )}
                 {ev.hasPartialData && (
                   <p class="nutrient-footnote">
-                    {interpolate(s.partialDataNote, { crops: missingNames })}
+                    {interpolate(
+                      ev.status === 'incomplete' ? s.incompleteNote : s.partialDataNote,
+                      { crops: missingNames }
+                    )}
                   </p>
                 )}
               </div>

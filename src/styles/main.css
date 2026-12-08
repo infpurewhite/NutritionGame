@@ -540,6 +540,12 @@ a:focus-visible {
   color: var(--accent-warn);
 }
 
+.status-pill.is-incomplete {
+  background: var(--bg-surface-muted);
+  color: #8a5a0c;
+  box-shadow: inset 0 0 0 1px #d6b77a;
+}
+
 .status-pill.is-no_data,
 .status-pill.is-empty {
   background: var(--bg-surface-muted);
@@ -570,6 +576,15 @@ a:focus-visible {
 
 .meter-fill.is-over {
   background: var(--accent-warn);
+}
+
+/* A minimum below the band: hatched, because the true total may be higher. */
+.meter-fill.is-incomplete {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--accent-ochre) 0 4px,
+    var(--accent-ochre-soft) 4px 8px
+  );
 }
 
 .meter-fill.is-no_data,
@@ -943,4 +958,348 @@ a:focus-visible {
 
 .credit-card a {
   color: var(--accent-terracotta);
+}
+
+/* Accessibility helpers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Hint line in the scenario panel */
+.plate-hint {
+  margin: 0.85rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-ochre-soft);
+  color: var(--ink-primary);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* Food card: facts triggers */
+.food-card-media-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.facts-btn {
+  align-self: flex-start;
+  padding-left: 0;
+}
+
+/* Sticky score bar (small screens only) */
+.score-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  padding: 0.6rem 0.9rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-strong);
+  box-shadow: 0 -8px 24px rgba(36, 27, 21, 0.12);
+  animation: score-bar-in 220ms ease-out;
+}
+
+.score-bar-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.score-bar-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 3.6rem;
+  animation: score-pulse 380ms ease-out;
+}
+
+.score-bar-value {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.score-bar-caption {
+  font-size: 0.62rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.score-bar-meters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.score-bar-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.score-bar-meter-label {
+  font-size: 0.62rem;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.score-bar-meter-value {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.score-bar-meter-track {
+  position: relative;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-muted);
+  overflow: hidden;
+}
+
+.score-bar-meter-track::after,
+.facts-share-track::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 66.66%;
+  width: 1px;
+  background: rgba(36, 27, 21, 0.4);
+}
+
+.score-bar-meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  transition: width 240ms ease;
+}
+
+.score-bar-meter.is-balanced .score-bar-meter-fill {
+  background: var(--accent-sage);
+}
+
+.score-bar-meter.is-short .score-bar-meter-fill {
+  background: var(--accent-ochre);
+}
+
+.score-bar-meter.is-over .score-bar-meter-fill {
+  background: var(--accent-warn);
+}
+
+.score-bar-meter.is-incomplete .score-bar-meter-fill {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--accent-ochre) 0 3px,
+    var(--accent-ochre-soft) 3px 6px
+  );
+}
+
+.score-bar-hint {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--ink-primary);
+}
+
+.score-bar-link {
+  margin-top: 0.3rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-terracotta);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.app-shell.has-score-bar {
+  padding-bottom: 11rem;
+}
+
+@media (min-width: 920px) {
+  .score-bar {
+    display: none;
+  }
+
+  .app-shell.has-score-bar {
+    padding-bottom: 3rem;
+  }
+}
+
+@keyframes score-bar-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes score-pulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Food facts dialog (native <dialog>) */
+.facts-dialog {
+  width: calc(100% - 2rem);
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-lg);
+}
+
+.facts-dialog::backdrop {
+  background: rgba(36, 27, 21, 0.55);
+}
+
+.facts-dialog-inner {
+  padding: 1.25rem;
+}
+
+.facts-kicker {
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+}
+
+.facts-dialog .food-card-sci {
+  margin: 0.1rem 0 0;
+}
+
+.facts-figure {
+  margin: 0 0 1rem;
+}
+
+.facts-figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.facts-figure figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.facts-figure a {
+  color: var(--accent-terracotta);
+}
+
+.facts-table {
+  width: 100%;
+  margin: 0.5rem 0;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.facts-table caption {
+  padding-bottom: 0.35rem;
+  text-align: left;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.facts-table th,
+.facts-table td {
+  padding: 0.4rem 0.3rem;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.facts-table thead th {
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.facts-share {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+
+.facts-share-track {
+  position: relative;
+  flex: 1;
+  min-width: 3rem;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-muted);
+  overflow: hidden;
+}
+
+.facts-share-value {
+  min-width: 3.2em;
+  text-align: right;
+}
+
+.facts-share-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent-sage);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .score-bar,
+  .score-bar-score {
+    animation: none;
+  }
+
+  .score-bar-meter-fill,
+  .meter-fill,
+  .score-ring-fill {
+    transition: none;
+  }
 }

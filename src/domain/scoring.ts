@@ -18,9 +18,10 @@ import {
  * Energy: 0.80–1.20 is balanced; above 1.20 is "over".
  * Fibre: WHO/FAO TRS 916 specifies >25 g/day as a minimum goal (no upper penalty).
  * Protein, iron, calcium: 0.80–2.00 is balanced for a single meal; above 2.00 is "over".
+ * These bands are game heuristics, not FAO/WHO values (audit finding A6, pending a SPEC §4 decision).
  */
-const LOWER_BALANCED_RATIO = 0.8;
-const UPPER_BALANCED_RATIO: Record<ScoredNutrient, number | null> = {
+export const LOWER_BALANCED_RATIO = 0.8;
+export const UPPER_BALANCED_RATIO: Readonly<Record<ScoredNutrient, number | null>> = {
   energy: 1.2,
   protein: 2.0,
   fibre: null,
@@ -93,9 +94,11 @@ export function scoreNutrientRatio(
 /**
  * Evaluates a complete plate against the scenario's FAO/WHO meal targets.
  *
- * Key invariant (SPEC.md §4):
- * - A missing nutrient value is shown as "no data" and excluded from that nutrient's score.
- * - It is never treated as zero.
+ * Key invariant (SPEC.md §4): a missing nutrient value is never treated as zero.
+ * - If no food on the plate has a value, the nutrient is "no_data" and is not scored.
+ * - If only some foods have a value, the summed total is a minimum (lower bound).
+ *   It is scored only when it already reaches the balanced band; otherwise the
+ *   nutrient is "incomplete" and is not scored, because the true total is unknown.
  */
 export function evaluatePlate(
   items: readonly PlateItem[],
@@ -198,6 +201,29 @@ export function evaluatePlate(
 
     const total = sums[nutrient];
     const ratio = mealTarget > 0 ? total / mealTarget : 0;
+    const hasPartialData = missingDataCropIds[nutrient].length > 0;
+
+    if (hasPartialData && ratio < LOWER_BALANCED_RATIO) {
+      // The known total is only a minimum and is below the band: the missing values
+      // could close the gap or not, so show the minimum but leave it unscored.
+      excludedNutrientCount += 1;
+      nutrients[nutrient] = {
+        nutrient,
+        unit: ref.unit,
+        target: mealTarget,
+        dailyTarget: ref.dailyTarget,
+        total,
+        percentOfTarget: Math.round(ratio * 100),
+        score: null,
+        status: 'incomplete',
+        missingDataCropIds: missingDataCropIds[nutrient],
+        hasPartialData: true,
+      };
+      continue;
+    }
+
+    // Complete data, or a minimum that already reaches the band. A minimum inside the
+    // band is scored as balanced, although missing values could lift it above the upper bound.
     const { score, status } = scoreNutrientRatio(nutrient, ratio);
     scoreSum += score;
     scoredNutrientCount += 1;
@@ -212,7 +238,7 @@ export function evaluatePlate(
       score,
       status,
       missingDataCropIds: missingDataCropIds[nutrient],
-      hasPartialData: missingDataCropIds[nutrient].length > 0,
+      hasPartialData,
     };
   }
 

@@ -2,6 +2,8 @@
 
 Date: 8 Dec 2026. Status: **proposal, not agreed**. `SPEC.md` stays the source of truth until it is amended (§5).
 
+Progress: Phase 0 implemented on 8 Dec 2026 (A1, A3, A4, A5, A12, fact card, hint line). A2 stays open: it needs upstream data, and `tests/balance.test.ts` records it as an expected failure.
+
 Assumption: "Super Mario veos 3" is read as *Super Mario Bros. 3*: an overworld map, short levels, power-ups and bonus houses. Only the genre and mechanics are borrowed. No Nintendo or Duolingo characters, names, art, music or level layouts.
 
 ## 0. Summary

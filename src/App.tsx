@@ -5,6 +5,7 @@ import portionsJson from './data/portions.json';
 import referenceIntakesJson from './data/reference-intakes.json';
 import scenariosJson from './data/scenarios.json';
 import { deriveCropAvailability } from './domain/crops';
+import { getPlateHint } from './domain/hints';
 import { evaluatePlate } from './domain/scoring';
 import { readStorage, writeStorage } from './domain/storage';
 import type {
@@ -16,12 +17,15 @@ import type {
   ReferenceIntakesFile,
   Scenario,
 } from './domain/types';
+import { formatPlateHint } from './i18n/hints';
 import { STRINGS, interpolate } from './i18n/strings';
 import { AboutModal } from './components/AboutModal';
 import { FoodCard } from './components/FoodCard';
+import { FoodFactsDialog } from './components/FoodFactsDialog';
 import { Header } from './components/Header';
 import { LockedCropsSection } from './components/LockedCropsSection';
 import { PlatePanel } from './components/PlatePanel';
+import { StickyScoreBar } from './components/StickyScoreBar';
 
 const LOCALE_STORAGE_KEY = 'nutritiongame:locale:v1';
 const PLATE_STORAGE_KEY = 'nutritiongame:plate:v1';
@@ -32,6 +36,11 @@ const portionsFile = portionsJson as unknown as PortionsFile;
 const referenceIntakes = referenceIntakesJson as unknown as ReferenceIntakesFile;
 const scenarios = scenariosJson as unknown as Scenario[];
 const activeScenario = scenarios[0];
+const sourceTitlesById: Record<string, string> = Object.fromEntries(
+  dataset.sources
+    .filter((source) => typeof source.title === 'string')
+    .map((source) => [source.id, source.title as string])
+);
 
 function loadInitialLocale(): Locale {
   const saved = readStorage(LOCALE_STORAGE_KEY);
@@ -65,6 +74,7 @@ export function App() {
   const [locale, setLocale] = useState<Locale>(loadInitialLocale);
   const [plateItems, setPlateItems] = useState<PlateItem[]>(loadInitialPlate);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [factsCropId, setFactsCropId] = useState<string | null>(null);
 
   const catalog = useMemo(() => deriveCropAvailability(dataset, localNames), []);
   const allCrops = useMemo(
@@ -83,6 +93,16 @@ export function App() {
       ),
     [plateItems, catalog.byId]
   );
+
+  const hint = useMemo(
+    () =>
+      getPlateHint(evaluation, plateItems, {
+        cropsById: catalog.byId,
+        portionsById: portionsFile.portions,
+      }),
+    [evaluation, plateItems, catalog.byId]
+  );
+  const hintText = hint ? formatPlateHint(hint, locale, catalog.byId) : null;
 
   const servingsMap = useMemo(() => {
     const map: Record<string, number> = {};
@@ -124,6 +144,18 @@ export function App() {
     setPlateItems([]);
   }
 
+  /** Brings the full plate and nutrient breakdown into view and moves focus there. */
+  function handleViewPlate() {
+    const heading = document.getElementById('plate-items-heading');
+    if (!heading) return;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    heading.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    heading.focus({ preventScroll: true });
+  }
+
+  const factsCrop = factsCropId ? catalog.byId[factsCropId] : undefined;
+  const factsPortion = factsCropId ? portionsFile.portions[factsCropId] : undefined;
+
   const s = STRINGS[locale];
 
   return (
@@ -132,7 +164,7 @@ export function App() {
         {s.disclaimerBanner}
       </div>
 
-      <div class="app-shell">
+      <div class={`app-shell ${evaluation.isEmpty ? '' : 'has-score-bar'}`}>
         <Header
           locale={locale}
           onChangeLocale={setLocale}
@@ -147,6 +179,7 @@ export function App() {
             evaluation={evaluation}
             cropsById={catalog.byId}
             portionsById={portionsFile.portions}
+            hintText={hintText}
             onUpdateServings={handleUpdateServings}
             onClearPlate={handleClearPlate}
           />
@@ -172,6 +205,7 @@ export function App() {
                       portion={portion}
                       servingsOnPlate={servingsMap[crop.id] ?? 0}
                       onUpdateServings={handleUpdateServings}
+                      onOpenFacts={setFactsCropId}
                     />
                   );
                 })}
@@ -191,6 +225,25 @@ export function App() {
           </span>
         </footer>
       </div>
+
+      <StickyScoreBar
+        locale={locale}
+        evaluation={evaluation}
+        hintText={hintText}
+        onViewPlate={handleViewPlate}
+      />
+
+      {factsCrop && factsPortion && (
+        <FoodFactsDialog
+          locale={locale}
+          crop={factsCrop}
+          portion={factsPortion}
+          scenario={activeScenario}
+          referenceIntakes={referenceIntakes}
+          sourceTitle={factsCrop.sourceId ? sourceTitlesById[factsCrop.sourceId] ?? null : null}
+          onClose={() => setFactsCropId(null)}
+        />
+      )}
 
       {aboutOpen && (
         <AboutModal

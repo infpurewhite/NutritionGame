@@ -80,6 +80,16 @@ describe('deriveCropAvailability (playable/locked derivation)', () => {
     expect(catalog.byId['cape-gooseberry'].names.es).toBe('Aguaymanto');
     expect(catalog.byId['purple-corn'].names.es).toBe('Maíz morado');
   });
+
+  it('records the composition source and the evidence level of each value used in play', () => {
+    const catalog = deriveCropAvailability(dataset, localNames);
+    expect(catalog.byId['quinoa'].sourceId).toBe('usda-sr-legacy-2018');
+    expect(catalog.byId['quinoa'].nutrientVerification.energy).toBe('corroborated');
+    // Potato has no calcium value: no evidence level either
+    expect(catalog.byId['potato'].nutrientVerification.calcium).toBeNull();
+    // Unverified values are not used in play, so they carry no playable evidence level
+    expect(catalog.byId['tarwi'].nutrientVerification.protein).toBeNull();
+  });
 });
 
 describe('portion conversion and as-eaten nutrient calculations', () => {
@@ -164,7 +174,7 @@ describe('evaluatePlate (scoring logic & no-data handling)', () => {
     expect(result.overallScore).toBe(expectedAvg);
   });
 
-  it('flags partial data when some plate items have data and others lack data for a nutrient', () => {
+  it('treats a partial total below the band as an unscored minimum ("incomplete"), never as zero', () => {
     // Quinoa has calcium (47 mg/100 g raw); potato lacks calcium
     const result = evaluatePlate(
       [
@@ -177,12 +187,57 @@ describe('evaluatePlate (scoring logic & no-data handling)', () => {
       referenceIntakes
     );
 
-    expect(result.nutrients.calcium.status).not.toBe('no_data');
-    expect(result.nutrients.calcium.hasPartialData).toBe(true);
-    expect(result.nutrients.calcium.missingDataCropIds).toEqual(['potato']);
+    const calcium = result.nutrients.calcium;
+    expect(calcium.status).toBe('incomplete');
+    expect(calcium.hasPartialData).toBe(true);
+    expect(calcium.missingDataCropIds).toEqual(['potato']);
+    // The shown total is quinoa's contribution only: a minimum, not the plate's calcium
+    expect(calcium.total).toBeCloseTo((47 * (140 / 3.06)) / 100, 4);
+    // ...and it is not scored, because potato's calcium could close the gap
+    expect(calcium.score).toBeNull();
+    expect(result.scoredNutrientCount).toBe(4);
+    expect(result.excludedNutrientCount).toBe(1);
     // Energy is present on both, so no partial data
     expect(result.nutrients.energy.hasPartialData).toBe(false);
     expect(result.nutrients.energy.missingDataCropIds).toEqual([]);
+  });
+
+  it('scores a partial total that already reaches the band, since the true total can only be higher', () => {
+    // Three servings of kiwicha give ~90 % of the iron target; common bean has no iron value
+    const result = evaluatePlate(
+      [
+        { cropId: 'kiwicha', servings: 3 },
+        { cropId: 'common-bean', servings: 1 },
+      ],
+      catalog.byId,
+      portions.portions,
+      lunchScenario,
+      referenceIntakes
+    );
+
+    const iron = result.nutrients.iron;
+    expect(iron.hasPartialData).toBe(true);
+    expect(iron.missingDataCropIds).toEqual(['common-bean']);
+    expect(iron.percentOfTarget).toBe(90);
+    expect(iron.status).toBe('balanced');
+    expect(iron.score).toBe(100);
+  });
+
+  it('averages the overall score over scored nutrients only, leaving out incomplete ones', () => {
+    const result = evaluatePlate(
+      [
+        { cropId: 'quinoa', servings: 1 },
+        { cropId: 'potato', servings: 1 },
+      ],
+      catalog.byId,
+      portions.portions,
+      lunchScenario,
+      referenceIntakes
+    );
+    const scored = (['energy', 'protein', 'fibre', 'iron'] as const).map(
+      (n) => result.nutrients[n].score ?? 0
+    );
+    expect(result.overallScore).toBe(Math.round(scored.reduce((a, b) => a + b, 0) / 4));
   });
 
   it('scores a balanced Andean lunch plate high and detects over-target energy', () => {
@@ -201,8 +256,10 @@ describe('evaluatePlate (scoring logic & no-data handling)', () => {
       referenceIntakes
     );
 
-    expect(balanced.scoredNutrientCount).toBe(5);
-    expect(balanced.excludedNutrientCount).toBe(0);
+    // Iron is a minimum (common bean has no iron value) below the band: unscored
+    expect(balanced.nutrients.iron.status).toBe('incomplete');
+    expect(balanced.scoredNutrientCount).toBe(4);
+    expect(balanced.excludedNutrientCount).toBe(1);
     expect(balanced.nutrients.energy.status).toBe('balanced');
     expect(balanced.overallScore!).toBeGreaterThanOrEqual(75);
 

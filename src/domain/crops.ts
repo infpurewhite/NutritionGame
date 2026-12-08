@@ -56,6 +56,13 @@ function deriveSingleCrop(crop: DatasetCrop, localNames?: LocalNamesFile): Deriv
     iron: null,
     calcium: null,
   };
+  const nutrientVerification: Record<ScoredNutrient, VerificationLevel | null> = {
+    energy: null,
+    protein: null,
+    fibre: null,
+    iron: null,
+    calcium: null,
+  };
   const missingNutrients: ScoredNutrient[] = [];
 
   let verifiedCount = 0;
@@ -65,6 +72,7 @@ function deriveSingleCrop(crop: DatasetCrop, localNames?: LocalNamesFile): Deriv
     const entry = values[nutrient];
     if (entry && typeof entry.value === 'number' && isVerifiedForPlay(entry.verification)) {
       rawValuesPer100g[nutrient] = entry.value;
+      nutrientVerification[nutrient] = entry.verification;
       verifiedCount += 1;
     } else {
       rawValuesPer100g[nutrient] = null;
@@ -102,6 +110,8 @@ function deriveSingleCrop(crop: DatasetCrop, localNames?: LocalNamesFile): Deriv
     rawValuesPer100g,
     missingNutrients,
     sourceRecord: crop.composition?.source_record ?? null,
+    sourceId: crop.composition?.source ?? null,
+    nutrientVerification,
     image: crop.image ?? null,
   };
 }

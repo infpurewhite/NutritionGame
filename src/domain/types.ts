@@ -12,6 +12,15 @@ export const SCORED_NUTRIENTS: readonly ScoredNutrient[] = [
 
 export type VerificationLevel = 'verified' | 'corroborated' | 'unverified';
 
+/** Crop groups as enumerated in the pinned dataset schema (`$defs/crop/properties/crop_group`). */
+export type CropGroup =
+  | 'pseudocereal'
+  | 'cereal'
+  | 'grain_legume'
+  | 'root_tuber'
+  | 'fruit'
+  | 'vegetable';
+
 export interface LocalizedText {
   en: string;
   es: string;
@@ -59,7 +68,7 @@ export interface DatasetCrop {
     authority?: string;
     family: string;
   };
-  crop_group: string;
+  crop_group: CropGroup;
   edible_part: string;
   food: {
     description: string;
@@ -155,7 +164,7 @@ export type VerifiedNutrientMap = Record<ScoredNutrient, number | null>;
 export interface DerivedCrop {
   id: string;
   scientificName: string;
-  cropGroup: string;
+  cropGroup: CropGroup;
   foodCondition: string;
   names: LocalizedText;
   playable: boolean;
@@ -165,6 +174,10 @@ export interface DerivedCrop {
   rawValuesPer100g: VerifiedNutrientMap;
   missingNutrients: ScoredNutrient[];
   sourceRecord: string | null;
+  /** Dataset source id of the composition record (`composition.source`). */
+  sourceId: string | null;
+  /** Verification level of each scored value used in play; null where the nutrient has no usable value. */
+  nutrientVerification: Record<ScoredNutrient, VerificationLevel | null>;
   image: DatasetCropImage | null;
 }
 
@@ -179,32 +192,40 @@ export interface PlateItem {
   servings: number;
 }
 
-export type NutrientStatus = 'empty' | 'no_data' | 'short' | 'balanced' | 'over';
+/**
+ * `incomplete`: some foods on the plate lack a value for the nutrient and the known
+ * total (a minimum) is below the balanced band, so the true status is unknown.
+ */
+export type NutrientStatus = 'empty' | 'no_data' | 'incomplete' | 'short' | 'balanced' | 'over';
 
 export interface NutrientEvaluation {
   nutrient: ScoredNutrient;
   unit: string;
   target: number;
   dailyTarget: number;
-  /** Null when no item on the plate has verified data for this nutrient. */
+  /**
+   * Null when no item on the plate has a usable value for this nutrient.
+   * A lower bound (minimum) when `hasPartialData` is true.
+   */
   total: number | null;
   /** Percentage of meal target (0..∞), or null when total is null. */
   percentOfTarget: number | null;
-  /** 0..100 score, or null when excluded because of "no_data". */
+  /** 0..100 score, or null when excluded ("no_data" or "incomplete"). */
   score: number | null;
   status: NutrientStatus;
-  /** Crop IDs on the plate that had no verified data for this nutrient. */
+  /** Crop IDs on the plate that had no usable value for this nutrient. */
   missingDataCropIds: string[];
-  /** True when at least one item on the plate had data AND at least one lacked data. */
+  /** True when at least one item on the plate had data AND at least one lacked it; `total` is then a minimum. */
   hasPartialData: boolean;
 }
 
 export interface PlateEvaluation {
   isEmpty: boolean;
   totalCookedGrams: number;
-  /** Average score across nutrients with data, or null if empty / all no_data. */
+  /** Average score across scored nutrients, or null if empty or nothing could be scored. */
   overallScore: number | null;
   scoredNutrientCount: number;
+  /** Nutrients left out of the overall score: "no_data" or "incomplete". */
   excludedNutrientCount: number;
   nutrients: Record<ScoredNutrient, NutrientEvaluation>;
 }

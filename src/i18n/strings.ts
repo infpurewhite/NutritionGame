@@ -1,4 +1,4 @@
-import type { Locale, ScoredNutrient } from '../domain/types';
+import type { CropGroup, Locale, ScoredNutrient, VerificationLevel } from '../domain/types';
 
 export interface StringTable {
   appName: string;
@@ -31,14 +31,39 @@ export interface StringTable {
   // Nutrients
   nutrientsHeading: string;
   nutrientNames: Record<ScoredNutrient, string>;
+  /** Compact labels for the sticky score bar. */
+  nutrientShortNames: Record<ScoredNutrient, string>;
   statusEmpty: string;
   statusNoData: string;
+  statusIncomplete: string;
   statusShort: string;
   statusBalanced: string;
   statusOver: string;
   targetLabel: string;
   noDataNote: string;
   partialDataNote: string;
+  incompleteNote: string;
+
+  // Hints and sticky score bar
+  hintAdd: string;
+  hintReduce: string;
+  hintAllInRange: string;
+  hintAllInRangeUnchecked: string;
+  scoreBarLabel: string;
+  viewPlateButton: string;
+
+  // Food facts dialog
+  factsButton: string;
+  factsAria: string;
+  factsServingHeading: string;
+  factsTableCaption: string;
+  factsNutrientColumn: string;
+  factsAmountColumn: string;
+  factsShareColumn: string;
+  factsTargetNote: string;
+  factsSourceHeading: string;
+  factsPhotoCredit: string;
+  verificationLevels: Record<VerificationLevel, { label: string; description: string }>;
 
   // Foods
   playableFoodsHeading: string;
@@ -63,8 +88,8 @@ export interface StringTable {
   showLockedToggle: string;
   hideLockedToggle: string;
 
-  // Crop groups
-  cropGroups: Record<string, string>;
+  // Crop groups (keys follow the dataset schema enum)
+  cropGroups: Record<CropGroup, string>;
 
   // About / Credits / Disclaimer
   disclaimerBanner: string;
@@ -98,8 +123,8 @@ export const STRINGS: Record<Locale, StringTable> = {
     scenarioBadge: 'Desafío del día',
     overallScoreLabel: 'Equilibrio del plato',
     scoreEmptyHint: 'Agrega porciones para ver tu puntaje',
-    scoreSubtext: 'Basado en {scored} de 5 nutrientes con datos verificados',
-    excludedNutrientsNote: '{count} nutriente(s) sin datos excluido(s) del puntaje',
+    scoreSubtext: 'Basado en {scored} de 5 nutrientes con datos documentados',
+    excludedNutrientsNote: '{count} nutriente(s) sin puntuar (sin datos o incompletos)',
     mealTargetSummary: 'Meta del almuerzo: ⅓ de la ingesta diaria FAO/OMS',
 
     plateHeading: 'Tu plato',
@@ -121,14 +146,59 @@ export const STRINGS: Record<Locale, StringTable> = {
       iron: 'Hierro',
       calcium: 'Calcio',
     },
+    nutrientShortNames: {
+      energy: 'Energía',
+      protein: 'Proteína',
+      fibre: 'Fibra',
+      iron: 'Hierro',
+      calcium: 'Calcio',
+    },
     statusEmpty: 'Sin alimentos',
     statusNoData: 'Sin datos',
+    statusIncomplete: 'Incompleto',
     statusShort: 'Bajo',
     statusBalanced: 'Equilibrado',
     statusOver: 'Alto',
     targetLabel: 'Meta: {target} {unit}',
-    noDataNote: 'Sin datos verificados para los alimentos elegidos (no se cuenta como cero).',
-    partialDataNote: 'Datos parciales: sin valor verificado en {crops} (no se cuenta como cero).',
+    noDataNote: 'Los alimentos elegidos no tienen datos documentados de este nutriente; no se puntúa.',
+    partialDataNote: 'Mínimo: falta el dato de {crops}, así que el total real puede ser mayor.',
+    incompleteNote:
+      'Solo un mínimo: falta el dato de {crops}, así que el total real puede ser mayor. No se puntúa.',
+
+    hintAdd: 'Falta {nutrient}. Prueba con {food}: una porción aporta el {percent} de la meta.',
+    hintReduce:
+      'Sobra {nutrient}. Prueba con una porción menor de {food}, lo que más aporta en tu plato.',
+    hintAllInRange: 'Todos los nutrientes con datos están en rango.',
+    hintAllInRangeUnchecked: 'Todos los nutrientes con datos están en rango ({count} sin comprobar).',
+    scoreBarLabel: 'Resumen del plato',
+    viewPlateButton: 'Ver detalle del plato',
+
+    factsButton: 'Ver ficha',
+    factsAria: 'Ficha de {name}',
+    factsServingHeading: 'Una porción',
+    factsTableCaption: 'Lo que aporta una porción a este almuerzo',
+    factsNutrientColumn: 'Nutriente',
+    factsAmountColumn: 'Por porción',
+    factsShareColumn: 'Parte de la meta',
+    factsTargetNote:
+      'Meta del almuerzo = ⅓ de la ingesta diaria de referencia. Perfil: {profile}.',
+    factsSourceHeading: 'Fuente de datos',
+    factsPhotoCredit: 'Foto: {author}',
+    verificationLevels: {
+      verified: {
+        label: 'Verificado',
+        description: 'Comprobado por un curador con el registro de la fuente primaria.',
+      },
+      corroborated: {
+        label: 'Corroborado',
+        description:
+          'Coincide con el registro de la fuente citada según al menos una copia independiente; no se consultó el registro primario.',
+      },
+      unverified: {
+        label: 'Sin verificar',
+        description: 'Fuente no identificada o valor no comprobado con ninguna fuente.',
+      },
+    },
 
     playableFoodsHeading: 'Alimentos andinos disponibles',
     playableFoodsSubtitle:
@@ -146,7 +216,7 @@ export const STRINGS: Record<Locale, StringTable> = {
 
     lockedHeading: 'Próximamente',
     lockedSubtitle:
-      'Cultivos bloqueados automáticamente hasta que sus valores sean verificados en el conjunto de datos.',
+      'Bloqueados automáticamente hasta que el conjunto de datos tenga valores documentados (corroborados o verificados).',
     comingSoonBadge: 'Próximamente',
     lockReasonUnverified: 'Valores sin verificar',
     lockReasonNoData: 'Sin datos aún',
@@ -157,11 +227,10 @@ export const STRINGS: Record<Locale, StringTable> = {
     cropGroups: {
       pseudocereal: 'Pseudocereal',
       cereal: 'Cereal',
-      tuber: 'Tubérculo',
-      root: 'Raíz',
-      legume: 'Legumbre',
+      grain_legume: 'Legumbre',
+      root_tuber: 'Raíz o tubérculo',
       fruit: 'Fruta',
-      'capsicum-spice': 'Ají / condimento',
+      vegetable: 'Hortaliza',
     },
 
     disclaimerBanner:
@@ -197,8 +266,8 @@ export const STRINGS: Record<Locale, StringTable> = {
     scenarioBadge: 'Daily challenge',
     overallScoreLabel: 'Plate balance',
     scoreEmptyHint: 'Add portions to see your score',
-    scoreSubtext: 'Scored across {scored} of 5 nutrients with verified data',
-    excludedNutrientsNote: '{count} nutrient(s) with no data excluded from score',
+    scoreSubtext: 'Scored across {scored} of 5 nutrients with sourced data',
+    excludedNutrientsNote: '{count} nutrient(s) not scored (no data or incomplete)',
     mealTargetSummary: 'Lunch target: ⅓ of FAO/WHO daily reference intake',
 
     plateHeading: 'Your plate',
@@ -220,14 +289,56 @@ export const STRINGS: Record<Locale, StringTable> = {
       iron: 'Iron',
       calcium: 'Calcium',
     },
+    nutrientShortNames: {
+      energy: 'Energy',
+      protein: 'Protein',
+      fibre: 'Fibre',
+      iron: 'Iron',
+      calcium: 'Calcium',
+    },
     statusEmpty: 'No food yet',
     statusNoData: 'No data',
+    statusIncomplete: 'Incomplete',
     statusShort: 'Short',
     statusBalanced: 'Balanced',
     statusOver: 'Over',
     targetLabel: 'Target: {target} {unit}',
-    noDataNote: 'No verified data for the selected foods (never treated as zero).',
-    partialDataNote: 'Partial data: missing verified value for {crops} (never treated as zero).',
+    noDataNote: 'No sourced data for the selected foods, so this nutrient is not scored.',
+    partialDataNote: 'Minimum: no data for {crops}, so the true total may be higher.',
+    incompleteNote: 'Minimum only: no data for {crops}, so the true total may be higher. Not scored.',
+
+    hintAdd: 'Short on {nutrient}. Try {food}: one serving gives {percent} of the target.',
+    hintReduce: 'Over on {nutrient}. Try a smaller serving of {food}, the largest source on your plate.',
+    hintAllInRange: 'Every nutrient with data is in range.',
+    hintAllInRangeUnchecked: 'Every nutrient with data is in range ({count} not checked).',
+    scoreBarLabel: 'Plate summary',
+    viewPlateButton: 'See plate details',
+
+    factsButton: 'See facts',
+    factsAria: 'Facts about {name}',
+    factsServingHeading: 'One serving',
+    factsTableCaption: 'What one serving gives towards this lunch',
+    factsNutrientColumn: 'Nutrient',
+    factsAmountColumn: 'Per serving',
+    factsShareColumn: 'Share of target',
+    factsTargetNote: 'Lunch target = ⅓ of the daily reference intake. Profile: {profile}.',
+    factsSourceHeading: 'Data source',
+    factsPhotoCredit: 'Photo: {author}',
+    verificationLevels: {
+      verified: {
+        label: 'Verified',
+        description: 'Checked against the primary source record by a curator.',
+      },
+      corroborated: {
+        label: 'Corroborated',
+        description:
+          'Matches the named source record as reproduced by at least one independent copy; the primary record was not accessed.',
+      },
+      unverified: {
+        label: 'Unverified',
+        description: 'Source not identified, or value not checked against any source.',
+      },
+    },
 
     playableFoodsHeading: 'Playable Andean foods',
     playableFoodsSubtitle:
@@ -245,7 +356,7 @@ export const STRINGS: Record<Locale, StringTable> = {
 
     lockedHeading: 'Coming soon',
     lockedSubtitle:
-      'Automatically locked until their nutrient values are verified in the dataset.',
+      'Locked automatically until the dataset holds sourced (corroborated or verified) values for them.',
     comingSoonBadge: 'Coming soon',
     lockReasonUnverified: 'Unverified values',
     lockReasonNoData: 'Awaiting data',
@@ -256,11 +367,10 @@ export const STRINGS: Record<Locale, StringTable> = {
     cropGroups: {
       pseudocereal: 'Pseudocereal',
       cereal: 'Cereal',
-      tuber: 'Tuber',
-      root: 'Root',
-      legume: 'Legume',
+      grain_legume: 'Legume',
+      root_tuber: 'Root or tuber',
       fruit: 'Fruit',
-      'capsicum-spice': 'Chilli / spice',
+      vegetable: 'Vegetable',
     },
 
     disclaimerBanner: 'Prototype — for research and teaching, not dietary or medical advice.',
@@ -295,8 +405,19 @@ export function interpolate(
 }
 
 export function formatNumber(value: number, locale: Locale, decimals = 1): string {
-  return new Intl.NumberFormat(locale === 'es' ? 'es-PE' : 'en-GB', {
+  return new Intl.NumberFormat(intlLocale(locale), {
     maximumFractionDigits: decimals,
-    minimumFractionDigits: decimals === 0 ? 0 : 0,
   }).format(value);
+}
+
+/** Formats a whole-number percentage (e.g. 30 → "30%") using the locale's conventions. */
+export function formatPercent(percent: number, locale: Locale): string {
+  return new Intl.NumberFormat(intlLocale(locale), {
+    style: 'percent',
+    maximumFractionDigits: 0,
+  }).format(percent / 100);
+}
+
+function intlLocale(locale: Locale): string {
+  return locale === 'es' ? 'es-PE' : 'en-GB';
 }

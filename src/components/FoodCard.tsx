@@ -11,6 +11,7 @@ interface FoodCardProps {
   portion: PortionRule;
   servingsOnPlate: number;
   onUpdateServings: (cropId: string, delta: number) => void;
+  onOpenFacts: (cropId: string) => void;
 }
 
 export function FoodCard({
@@ -19,6 +20,7 @@ export function FoodCard({
   portion,
   servingsOnPlate,
   onUpdateServings,
+  onOpenFacts,
 }: FoodCardProps) {
   const s = STRINGS[locale];
   const baseUrl = import.meta.env.BASE_URL;
@@ -33,19 +35,27 @@ export function FoodCard({
     >
       <div class="food-card-media">
         {crop.image && (
-          <img
-            class="food-card-img"
-            src={`${baseUrl}${crop.image.file}`}
-            alt={name}
-            width={crop.image.width}
-            height={crop.image.height}
-            loading="lazy"
-          />
+          // Pointer shortcut to the facts dialog; keyboard and screen-reader users get the
+          // labelled "See facts" button below, so this duplicate stays out of the tab order.
+          <button
+            type="button"
+            class="food-card-media-btn"
+            tabIndex={-1}
+            aria-hidden="true"
+            onClick={() => onOpenFacts(crop.id)}
+          >
+            <img
+              class="food-card-img"
+              src={`${baseUrl}${crop.image.file}`}
+              alt=""
+              width={crop.image.width}
+              height={crop.image.height}
+              loading="lazy"
+            />
+          </button>
         )}
         <div class="food-card-badges">
-          <span class="card-badge">
-            {s.cropGroups[crop.cropGroup] ?? crop.cropGroup}
-          </span>
+          <span class="card-badge">{s.cropGroups[crop.cropGroup]}</span>
           {crop.isProxy && (
             <span class="card-badge is-proxy" title={s.proxyExplanation}>
               {s.proxyBadge}
@@ -91,6 +101,15 @@ export function FoodCard({
             </span>
           )}
         </div>
+
+        <button
+          type="button"
+          class="text-action-btn facts-btn"
+          aria-label={interpolate(s.factsAria, { name })}
+          onClick={() => onOpenFacts(crop.id)}
+        >
+          {s.factsButton}
+        </button>
 
         <details class="assumption-details">
           <summary>{s.portionInfoToggle}</summary>
