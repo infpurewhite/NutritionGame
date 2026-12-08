@@ -2,7 +2,7 @@
 
 Date: 8 Dec 2026. Status: **proposal, not agreed**. `SPEC.md` stays the source of truth until it is amended (§5).
 
-Progress: Phase 0 implemented on 8 Dec 2026 (A1, A3, A4, A5, A12, fact card, hint line). A2 stays open: it needs upstream data, and `tests/balance.test.ts` records it as an expected failure.
+Progress: Phase 0 implemented on 8 Dec 2026 (A1, A3, A4, A5, A12, fact card, hint line). A2 data gaps closed the same day by re-pinning to `andean-crops` v0.6.0; all 107 USDA values in it match FoodData Central at full precision (`npm run check:fdc`, 8 Dec 2026). A2 stays open because of A6: with at most 2 servings per food, 163 plates reach the energy and calcium bands, but all have protein above the 2× cap; with an energy-only upper band, 156 balance. `tests/balance.test.ts` records this as an expected failure.
 
 Assumption: "Super Mario veos 3" is read as *Super Mario Bros. 3*: an overworld map, short levels, power-ups and bonus houses. Only the genre and mechanics are borrowed. No Nintendo or Duolingo characters, names, art, music or level layouts.
 
@@ -197,6 +197,13 @@ Run it with `node balance-probe.mjs <repo-root> <N>`. Results on dataset v0.3.0:
 |---|---|---|---|---|
 | 2 | 19,682 | 0 | 74 | 2 kiwicha + 1 bean + 2 aguaymanto + 2 cherimoya (98; Ca 71 %) |
 | 3 | 262,143 | 8 | 285 | 3 kiwicha + 1 bean + 2 cherimoya (100; Ca 82 %, Fe 97 %) |
+
+Results on dataset v0.6.0 with the Phase 0 domain functions (lower-bound rule included):
+
+| Max servings per food (N) | Balanced on all five (current bands) | Energy and calcium both in band | Balanced with an energy-only upper band (A6) |
+|---|---|---|---|
+| 2 | 0 (all 163 plates in the next column have protein > 2× target) | 163 | 156; e.g. 2 kiwicha + 2 common bean + 1 peanut |
+| 3 | 88; e.g. 3 kiwicha + 1 common bean + 2 naranjilla | 696 | 653 |
 
 Each serving's share of the meal target (`--` = no data):
 

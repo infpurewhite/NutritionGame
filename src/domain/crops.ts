@@ -4,7 +4,7 @@ import {
   type DatasetCrop,
   type DerivedCrop,
   type DerivedCropCatalog,
-  type LocalNamesFile,
+  type PortionRule,
   type ScoredNutrient,
   type VerificationLevel,
   type VerifiedNutrientMap,
@@ -23,19 +23,21 @@ export function isVerifiedForPlay(verification: VerificationLevel | undefined): 
 }
 
 /**
- * Derives playable vs locked status strictly from the dataset's verification fields.
- * Never hard-codes crop IDs for playability so crops unlock automatically when verified.
+ * Derives playable vs locked status from the dataset's verification fields and the portion layer.
+ * A crop is playable when it has at least one verified or corroborated scored value AND a sourced
+ * portion rule (SPEC §5–6: scoring uses as-eaten portions, and unsourced portions are not allowed).
+ * Never hard-codes crop IDs, so a crop unlocks once the dataset verifies it and a portion is sourced.
  */
 export function deriveCropAvailability(
   dataset: AndeanCropsDataset,
-  localNames?: LocalNamesFile
+  portionsById: Record<string, PortionRule>
 ): DerivedCropCatalog {
   const playable: DerivedCrop[] = [];
   const locked: DerivedCrop[] = [];
   const byId: Record<string, DerivedCrop> = {};
 
   for (const crop of dataset.crops) {
-    const derived = deriveSingleCrop(crop, localNames);
+    const derived = deriveSingleCrop(crop, portionsById);
     byId[derived.id] = derived;
     if (derived.playable) {
       playable.push(derived);
@@ -47,7 +49,10 @@ export function deriveCropAvailability(
   return { playable, locked, byId };
 }
 
-function deriveSingleCrop(crop: DatasetCrop, localNames?: LocalNamesFile): DerivedCrop {
+function deriveSingleCrop(
+  crop: DatasetCrop,
+  portionsById: Record<string, PortionRule>
+): DerivedCrop {
   const values = crop.composition?.values ?? {};
   const rawValuesPer100g: VerifiedNutrientMap = {
     energy: null,
@@ -83,18 +88,20 @@ function deriveSingleCrop(crop: DatasetCrop, localNames?: LocalNamesFile): Deriv
     }
   }
 
-  const playable = verifiedCount > 0;
+  const hasPortion = Boolean(portionsById[crop.id]);
+  const playable = verifiedCount > 0 && hasPortion;
   const lockReason: DerivedCrop['lockReason'] = playable
     ? null
-    : unverifiedCount > 0
-      ? 'unverified'
-      : 'no_data';
+    : verifiedCount > 0
+      ? 'no_portion'
+      : unverifiedCount > 0
+        ? 'unverified'
+        : 'no_data';
 
-  const mappedNames = localNames?.crops[crop.id];
-  const fallbackEs = crop.names.alternative?.[0] ?? crop.names.common;
+  // Names come from the dataset (SPEC §7); the build validator requires names.es.
   const names = {
-    en: mappedNames?.en ?? crop.names.common,
-    es: mappedNames?.es ?? fallbackEs,
+    en: crop.names.common,
+    es: crop.names.es ?? crop.names.common,
   };
 
   return {

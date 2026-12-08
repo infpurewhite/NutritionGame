@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import datasetJson from '../src/data/andean-crops.json';
-import localNamesJson from '../src/data/local-names.json';
 import portionsJson from '../src/data/portions.json';
 import referenceIntakesJson from '../src/data/reference-intakes.json';
 import scenariosJson from '../src/data/scenarios.json';
@@ -10,7 +9,6 @@ import { evaluatePlate } from '../src/domain/scoring';
 import type {
   AndeanCropsDataset,
   DerivedCrop,
-  LocalNamesFile,
   PlateItem,
   PortionRule,
   PortionsFile,
@@ -173,30 +171,34 @@ describe('getPlateHint (synthetic foods)', () => {
 
 describe('getPlateHint and formatPlateHint (pinned dataset)', () => {
   const dataset = datasetJson as unknown as AndeanCropsDataset;
-  const catalog = deriveCropAvailability(dataset, localNamesJson as unknown as LocalNamesFile);
   const portions = (portionsJson as unknown as PortionsFile).portions;
+  const catalog = deriveCropAvailability(dataset, portions);
   const refs = referenceIntakesJson as unknown as ReferenceIntakesFile;
   const lunch = (scenariosJson as unknown as Scenario[])[0];
   const context: HintContext = { cropsById: catalog.byId, portionsById: portions };
 
-  it('suggests kiwicha for iron on a potato-only plate (iron is the largest gap)', () => {
+  it('suggests common bean for calcium on a potato-only plate (calcium is the largest gap)', () => {
     const items: PlateItem[] = [{ cropId: 'potato', servings: 1 }];
     const hint = getPlateHint(evaluatePlate(items, catalog.byId, portions, lunch, refs), items, context);
-    expect(hint).toEqual({ kind: 'add', nutrient: 'iron', cropId: 'kiwicha', percentPerServing: 30 });
+    expect(hint).toEqual({ kind: 'add', nutrient: 'calcium', cropId: 'common-bean', percentPerServing: 19 });
   });
 
   it('renders grammatical sentences in both languages', () => {
-    const add = { kind: 'add', nutrient: 'iron', cropId: 'kiwicha', percentPerServing: 30 } as const;
+    const add = { kind: 'add', nutrient: 'calcium', cropId: 'common-bean', percentPerServing: 19 } as const;
     expect(formatPlateHint(add, 'en', catalog.byId)).toBe(
-      `Short on iron. Try kiwicha (amaranth): one serving gives ${formatPercent(30, 'en')} of the target.`
+      `Short on calcium. Try common bean: one serving gives ${formatPercent(19, 'en')} of the target.`
     );
     expect(formatPlateHint(add, 'es', catalog.byId)).toBe(
-      `Falta hierro. Prueba con kiwicha: una porción aporta el ${formatPercent(30, 'es')} de la meta.`
+      `Falta calcio. Prueba con frijol: una porción aporta el ${formatPercent(19, 'es')} de la meta.`
     );
 
     const reduce = { kind: 'reduce', nutrient: 'energy', cropId: 'peanut' } as const;
     expect(formatPlateHint(reduce, 'es', catalog.byId)).toBe(
       'Sobra energía. Prueba con una porción menor de maní, lo que más aporta en tu plato.'
+    );
+    // Only the first letter is lower-cased, so proper nouns keep their capital
+    expect(formatPlateHint({ kind: 'reduce', nutrient: 'energy', cropId: 'mora' }, 'es', catalog.byId)).toBe(
+      'Sobra energía. Prueba con una porción menor de mora de Castilla, lo que más aporta en tu plato.'
     );
     expect(formatPlateHint({ kind: 'all-in-range', uncheckedCount: 2 }, 'en', catalog.byId)).toBe(
       'Every nutrient with data is in range (2 not checked).'

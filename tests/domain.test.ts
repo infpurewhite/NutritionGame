@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import datasetJson from '../src/data/andean-crops.json';
-import localNamesJson from '../src/data/local-names.json';
 import portionsJson from '../src/data/portions.json';
 import referenceIntakesJson from '../src/data/reference-intakes.json';
 import scenariosJson from '../src/data/scenarios.json';
@@ -12,21 +11,19 @@ import {
 } from '../src/domain/scoring';
 import type {
   AndeanCropsDataset,
-  LocalNamesFile,
   PortionsFile,
   ReferenceIntakesFile,
   Scenario,
 } from '../src/domain/types';
 
 const dataset = datasetJson as unknown as AndeanCropsDataset;
-const localNames = localNamesJson as unknown as LocalNamesFile;
 const portions = portionsJson as unknown as PortionsFile;
 const referenceIntakes = referenceIntakesJson as unknown as ReferenceIntakesFile;
 const lunchScenario = (scenariosJson as unknown as Scenario[])[0];
 
 describe('deriveCropAvailability (playable/locked derivation)', () => {
-  it('derives the exact 9 playable crops and 21 locked crops from v0.3.0 verification fields', () => {
-    const catalog = deriveCropAvailability(dataset, localNames);
+  it('derives the 9 playable crops (sourced values and a portion rule) and 26 locked crops from v0.6.0', () => {
+    const catalog = deriveCropAvailability(dataset, portions.portions);
 
     const playableIds = catalog.playable.map((c) => c.id).sort();
     expect(playableIds).toEqual([
@@ -40,27 +37,47 @@ describe('deriveCropAvailability (playable/locked derivation)', () => {
       'potato',
       'quinoa',
     ]);
-    expect(catalog.locked).toHaveLength(21);
+    expect(catalog.locked).toHaveLength(26);
+    // v0.6.0 verifies every crop, so each locked crop waits only for a sourced portion rule
+    expect(catalog.locked.every((crop) => crop.lockReason === 'no_portion')).toBe(true);
   });
 
-  it('automatically unlocks a crop when a nutrient is upgraded to verified/corroborated', () => {
-    const cloned: AndeanCropsDataset = structuredClone(dataset);
-    const canihua = cloned.crops.find((c) => c.id === 'canihua');
-    expect(canihua).toBeDefined();
-    if (canihua?.composition?.values?.protein) {
-      canihua.composition.values.protein.verification = 'verified';
-    }
-
-    const catalog = deriveCropAvailability(cloned, localNames);
+  it('unlocks a crop once it has a sourced value and a portion rule', () => {
+    const withPortion = { ...portions.portions, canihua: portions.portions['quinoa'] };
+    const catalog = deriveCropAvailability(dataset, withPortion);
     expect(catalog.byId['canihua'].playable).toBe(true);
+    expect(catalog.byId['canihua'].lockReason).toBeNull();
     expect(catalog.byId['canihua'].rawValuesPer100g.protein).toBe(15.7);
-    // Unverified nutrients on that same crop remain null ("no data")
-    expect(catalog.byId['canihua'].rawValuesPer100g.energy).toBeNull();
+    // A value the dataset lacks stays null ("no data"), never zero
+    expect(catalog.byId['canihua'].rawValuesPer100g.fibre).toBeNull();
     expect(catalog.playable).toHaveLength(10);
   });
 
+  it('locks a crop with unverified or no values, even when it has a portion rule', () => {
+    const cloned: AndeanCropsDataset = structuredClone(dataset);
+    const quinoa = cloned.crops.find((c) => c.id === 'quinoa');
+    const kiwicha = cloned.crops.find((c) => c.id === 'kiwicha');
+    const potato = cloned.crops.find((c) => c.id === 'potato');
+    if (!quinoa?.composition || !kiwicha?.composition || !potato) {
+      throw new Error('fixture crops missing');
+    }
+    for (const entry of Object.values(quinoa.composition.values)) entry.verification = 'unverified';
+    kiwicha.composition.values.calcium.verification = 'unverified';
+    delete potato.composition;
+
+    const catalog = deriveCropAvailability(cloned, portions.portions);
+    expect(catalog.byId['quinoa'].lockReason).toBe('unverified');
+    expect(catalog.byId['quinoa'].rawValuesPer100g.energy).toBeNull();
+    expect(catalog.byId['quinoa'].nutrientVerification.energy).toBeNull();
+    expect(catalog.byId['potato'].lockReason).toBe('no_data');
+    // One unverified value does not lock a crop: that value is treated as missing
+    expect(catalog.byId['kiwicha'].playable).toBe(true);
+    expect(catalog.byId['kiwicha'].rawValuesPer100g.calcium).toBeNull();
+    expect(catalog.playable).toHaveLength(7);
+  });
+
   it('flags proxy matches (kiwicha and cape-gooseberry) from composition.match', () => {
-    const catalog = deriveCropAvailability(dataset, localNames);
+    const catalog = deriveCropAvailability(dataset, portions.portions);
     const proxyIds = catalog.playable
       .filter((c) => c.isProxy)
       .map((c) => c.id)
@@ -68,32 +85,29 @@ describe('deriveCropAvailability (playable/locked derivation)', () => {
     expect(proxyIds).toEqual(['cape-gooseberry', 'kiwicha']);
   });
 
-  it('distinguishes unverified vs no_data lock reasons and flags tarwi toxic raw warning', () => {
-    const catalog = deriveCropAvailability(dataset, localNames);
+  it('keeps the tarwi raw-toxicity warning and takes both names from the dataset', () => {
+    const catalog = deriveCropAvailability(dataset, portions.portions);
     expect(catalog.byId['tarwi'].playable).toBe(false);
-    expect(catalog.byId['tarwi'].lockReason).toBe('unverified');
+    expect(catalog.byId['tarwi'].lockReason).toBe('no_portion');
     expect(catalog.byId['tarwi'].toxicRawWarning).toBe(true);
 
-    expect(catalog.byId['ulluco'].playable).toBe(false);
-    expect(catalog.byId['ulluco'].lockReason).toBe('no_data');
-    expect(catalog.byId['ulluco'].names.es).toBe('Olluco');
-    expect(catalog.byId['cape-gooseberry'].names.es).toBe('Aguaymanto');
+    expect(catalog.byId['ulluco'].names).toEqual({ en: 'Ulluco', es: 'Olluco' });
+    expect(catalog.byId['cape-gooseberry'].names).toEqual({ en: 'Cape gooseberry', es: 'Aguaymanto' });
     expect(catalog.byId['purple-corn'].names.es).toBe('Maíz morado');
   });
 
   it('records the composition source and the evidence level of each value used in play', () => {
-    const catalog = deriveCropAvailability(dataset, localNames);
+    const catalog = deriveCropAvailability(dataset, portions.portions);
     expect(catalog.byId['quinoa'].sourceId).toBe('usda-sr-legacy-2018');
-    expect(catalog.byId['quinoa'].nutrientVerification.energy).toBe('corroborated');
-    // Potato has no calcium value: no evidence level either
-    expect(catalog.byId['potato'].nutrientVerification.calcium).toBeNull();
-    // Unverified values are not used in play, so they carry no playable evidence level
-    expect(catalog.byId['tarwi'].nutrientVerification.protein).toBeNull();
+    expect(catalog.byId['quinoa'].nutrientVerification.energy).toBe('verified');
+    expect(catalog.byId['oca'].sourceId).toBe('ins-2023-tpca');
+    // Cape gooseberry has no fibre value: no evidence level either
+    expect(catalog.byId['cape-gooseberry'].nutrientVerification.fibre).toBeNull();
   });
 });
 
 describe('portion conversion and as-eaten nutrient calculations', () => {
-  const catalog = deriveCropAvailability(dataset, localNames);
+  const catalog = deriveCropAvailability(dataset, portions.portions);
 
   it('converts cooked quinoa serving (140 g) to dry raw equivalent via yield factor 3.06', () => {
     const quinoa = catalog.byId['quinoa'];
@@ -110,27 +124,17 @@ describe('portion conversion and as-eaten nutrient calculations', () => {
   });
 
   it('preserves null for missing nutrients rather than converting to zero', () => {
-    const potato = catalog.byId['potato'];
-    const potatoNutrients = calculatePortionNutrients(potato, portions.portions['potato'], 1);
-    // Potato in v0.3.0 has no calcium value
-    expect(potatoNutrients.calcium).toBeNull();
-    expect(potatoNutrients.energy).toBeCloseTo(77 * 1.1, 2);
-
-    const naranjilla = catalog.byId['naranjilla'];
-    const naranjillaNutrients = calculatePortionNutrients(
-      naranjilla,
-      portions.portions['naranjilla'],
-      1
-    );
-    expect(naranjillaNutrients.energy).toBeCloseTo(25 * 1.4, 2);
-    expect(naranjillaNutrients.fibre).toBeNull();
-    expect(naranjillaNutrients.iron).toBeNull();
-    expect(naranjillaNutrients.calcium).toBeNull();
+    const gooseberry = catalog.byId['cape-gooseberry'];
+    const nutrients = calculatePortionNutrients(gooseberry, portions.portions['cape-gooseberry'], 1);
+    // The source record (USDA FDC 173043) reports no dietary fibre for cape gooseberry
+    expect(nutrients.fibre).toBeNull();
+    expect(nutrients.energy).toBeCloseTo(53 * 1.4, 2);
+    expect(nutrients.calcium).toBeCloseTo(9 * 1.4, 2);
   });
 });
 
 describe('evaluatePlate (scoring logic & no-data handling)', () => {
-  const catalog = deriveCropAvailability(dataset, localNames);
+  const catalog = deriveCropAvailability(dataset, portions.portions);
 
   it('returns empty state with null overall score when plate has no items', () => {
     const result = evaluatePlate(
@@ -146,10 +150,10 @@ describe('evaluatePlate (scoring logic & no-data handling)', () => {
     expect(result.nutrients.energy.status).toBe('empty');
   });
 
-  it('excludes nutrients with no data across all plate items instead of scoring them as zero', () => {
-    // Naranjilla has verified energy & protein, but NO fibre, iron, or calcium
+  it('excludes a nutrient with no data on any plate item instead of scoring it as zero', () => {
+    // Cape gooseberry has sourced energy, protein, iron and calcium, but no fibre value
     const result = evaluatePlate(
-      [{ cropId: 'naranjilla', servings: 1 }],
+      [{ cropId: 'cape-gooseberry', servings: 1 }],
       catalog.byId,
       portions.portions,
       lunchScenario,
@@ -157,29 +161,28 @@ describe('evaluatePlate (scoring logic & no-data handling)', () => {
     );
 
     expect(result.isEmpty).toBe(false);
-    expect(result.scoredNutrientCount).toBe(2);
-    expect(result.excludedNutrientCount).toBe(3);
+    expect(result.scoredNutrientCount).toBe(4);
+    expect(result.excludedNutrientCount).toBe(1);
 
-    for (const missing of ['fibre', 'iron', 'calcium'] as const) {
-      expect(result.nutrients[missing].status).toBe('no_data');
-      expect(result.nutrients[missing].total).toBeNull();
-      expect(result.nutrients[missing].score).toBeNull();
-      expect(result.nutrients[missing].missingDataCropIds).toEqual(['naranjilla']);
-    }
+    const fibre = result.nutrients.fibre;
+    expect(fibre.status).toBe('no_data');
+    expect(fibre.total).toBeNull();
+    expect(fibre.score).toBeNull();
+    expect(fibre.missingDataCropIds).toEqual(['cape-gooseberry']);
 
-    // Overall score must average ONLY the 2 nutrients with data, not divide by 5
-    const expectedAvg = Math.round(
-      ((result.nutrients.energy.score ?? 0) + (result.nutrients.protein.score ?? 0)) / 2
+    // The overall score averages only the 4 nutrients with data, not 5
+    const scores = (['energy', 'protein', 'iron', 'calcium'] as const).map(
+      (n) => result.nutrients[n].score ?? 0
     );
-    expect(result.overallScore).toBe(expectedAvg);
+    expect(result.overallScore).toBe(Math.round(scores.reduce((a, b) => a + b, 0) / 4));
   });
 
   it('treats a partial total below the band as an unscored minimum ("incomplete"), never as zero', () => {
-    // Quinoa has calcium (47 mg/100 g raw); potato lacks calcium
+    // Quinoa has fibre (7.0 g/100 g raw); cape gooseberry lacks fibre
     const result = evaluatePlate(
       [
         { cropId: 'quinoa', servings: 1 },
-        { cropId: 'potato', servings: 1 },
+        { cropId: 'cape-gooseberry', servings: 1 },
       ],
       catalog.byId,
       portions.portions,
@@ -187,14 +190,14 @@ describe('evaluatePlate (scoring logic & no-data handling)', () => {
       referenceIntakes
     );
 
-    const calcium = result.nutrients.calcium;
-    expect(calcium.status).toBe('incomplete');
-    expect(calcium.hasPartialData).toBe(true);
-    expect(calcium.missingDataCropIds).toEqual(['potato']);
-    // The shown total is quinoa's contribution only: a minimum, not the plate's calcium
-    expect(calcium.total).toBeCloseTo((47 * (140 / 3.06)) / 100, 4);
-    // ...and it is not scored, because potato's calcium could close the gap
-    expect(calcium.score).toBeNull();
+    const fibre = result.nutrients.fibre;
+    expect(fibre.status).toBe('incomplete');
+    expect(fibre.hasPartialData).toBe(true);
+    expect(fibre.missingDataCropIds).toEqual(['cape-gooseberry']);
+    // The shown total is quinoa's contribution only: a minimum, not the plate's fibre
+    expect(fibre.total).toBeCloseTo((7.0 * (140 / 3.06)) / 100, 4);
+    // ...and it is not scored, because cape gooseberry's fibre could close the gap
+    expect(fibre.score).toBeNull();
     expect(result.scoredNutrientCount).toBe(4);
     expect(result.excludedNutrientCount).toBe(1);
     // Energy is present on both, so no partial data
@@ -203,11 +206,11 @@ describe('evaluatePlate (scoring logic & no-data handling)', () => {
   });
 
   it('scores a partial total that already reaches the band, since the true total can only be higher', () => {
-    // Three servings of kiwicha give ~90 % of the iron target; common bean has no iron value
+    // One serving of common bean gives 146 % of the fibre target; cape gooseberry has no fibre value
     const result = evaluatePlate(
       [
-        { cropId: 'kiwicha', servings: 3 },
         { cropId: 'common-bean', servings: 1 },
+        { cropId: 'cape-gooseberry', servings: 1 },
       ],
       catalog.byId,
       portions.portions,
@@ -215,26 +218,26 @@ describe('evaluatePlate (scoring logic & no-data handling)', () => {
       referenceIntakes
     );
 
-    const iron = result.nutrients.iron;
-    expect(iron.hasPartialData).toBe(true);
-    expect(iron.missingDataCropIds).toEqual(['common-bean']);
-    expect(iron.percentOfTarget).toBe(90);
-    expect(iron.status).toBe('balanced');
-    expect(iron.score).toBe(100);
+    const fibre = result.nutrients.fibre;
+    expect(fibre.hasPartialData).toBe(true);
+    expect(fibre.missingDataCropIds).toEqual(['cape-gooseberry']);
+    expect(fibre.percentOfTarget).toBe(146);
+    expect(fibre.status).toBe('balanced');
+    expect(fibre.score).toBe(100);
   });
 
   it('averages the overall score over scored nutrients only, leaving out incomplete ones', () => {
     const result = evaluatePlate(
       [
         { cropId: 'quinoa', servings: 1 },
-        { cropId: 'potato', servings: 1 },
+        { cropId: 'cape-gooseberry', servings: 1 },
       ],
       catalog.byId,
       portions.portions,
       lunchScenario,
       referenceIntakes
     );
-    const scored = (['energy', 'protein', 'fibre', 'iron'] as const).map(
+    const scored = (['energy', 'protein', 'iron', 'calcium'] as const).map(
       (n) => result.nutrients[n].score ?? 0
     );
     expect(result.overallScore).toBe(Math.round(scored.reduce((a, b) => a + b, 0) / 4));
@@ -256,11 +259,11 @@ describe('evaluatePlate (scoring logic & no-data handling)', () => {
       referenceIntakes
     );
 
-    // Iron is a minimum (common bean has no iron value) below the band: unscored
-    expect(balanced.nutrients.iron.status).toBe('incomplete');
-    expect(balanced.scoredNutrientCount).toBe(4);
-    expect(balanced.excludedNutrientCount).toBe(1);
+    // Every value on this plate is sourced, so all five nutrients are scored
+    expect(balanced.scoredNutrientCount).toBe(5);
+    expect(balanced.excludedNutrientCount).toBe(0);
     expect(balanced.nutrients.energy.status).toBe('balanced');
+    expect(balanced.nutrients.iron.status).toBe('balanced');
     expect(balanced.overallScore!).toBeGreaterThanOrEqual(75);
 
     // Excessive peanuts pushes energy clearly into "over"

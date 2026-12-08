@@ -1,4 +1,5 @@
 import { useEffect } from 'preact/hooks';
+import { listCompositionSources } from '../domain/sources';
 import {
   SCORED_NUTRIENTS,
   type AndeanCropsDataset,
@@ -37,6 +38,7 @@ export function AboutModal({
   }, [onClose]);
 
   const cropsWithCredits = allCrops.filter((c) => Boolean(c.image?.credit));
+  const compositionSources = listCompositionSources(dataset.sources, allCrops);
 
   return (
     <div
@@ -90,6 +92,29 @@ export function AboutModal({
               {s.aboutDatasetLinkLabel}
             </a>
           </p>
+        </section>
+
+        <section class="modal-section">
+          <h3>{s.aboutCompositionHeading}</h3>
+          <ul class="citation-list">
+            {compositionSources.map((source) => (
+              <li key={source.id} class="citation-item">
+                <strong>
+                  {source.url ? (
+                    <a href={source.url} target="_blank" rel="noreferrer">
+                      {source.title}
+                    </a>
+                  ) : (
+                    source.title
+                  )}
+                </strong>
+                <div>
+                  {[source.publisher, source.year].filter(Boolean).join(', ')} ·{' '}
+                  {interpolate(s.aboutCompositionCount, { count: source.cropCount })}
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section class="modal-section">

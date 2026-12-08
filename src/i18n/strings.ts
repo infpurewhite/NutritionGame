@@ -84,6 +84,7 @@ export interface StringTable {
   comingSoonBadge: string;
   lockReasonUnverified: string;
   lockReasonNoData: string;
+  lockReasonNoPortion: string;
   tarwiSafetyWarning: string;
   showLockedToggle: string;
   hideLockedToggle: string;
@@ -99,6 +100,8 @@ export interface StringTable {
   aboutDatasetVersion: string;
   aboutDatasetDate: string;
   aboutDatasetLinkLabel: string;
+  aboutCompositionHeading: string;
+  aboutCompositionCount: string;
   aboutTargetsHeading: string;
   aboutPortionsHeading: string;
   aboutCreditsHeading: string;
@@ -216,10 +219,11 @@ export const STRINGS: Record<Locale, StringTable> = {
 
     lockedHeading: 'Próximamente',
     lockedSubtitle:
-      'Bloqueados automáticamente hasta que el conjunto de datos tenga valores documentados (corroborados o verificados).',
+      'Se desbloquean solos cuando el conjunto de datos tiene valores documentados (corroborados o verificados) y el juego tiene una porción con fuente.',
     comingSoonBadge: 'Próximamente',
     lockReasonUnverified: 'Valores sin verificar',
     lockReasonNoData: 'Sin datos aún',
+    lockReasonNoPortion: 'Porción aún sin fuente',
     tarwiSafetyWarning: 'Semilla cruda tóxica: requiere desamargado antes de consumir.',
     showLockedToggle: 'Mostrar {count} cultivos en espera',
     hideLockedToggle: 'Ocultar cultivos en espera',
@@ -228,9 +232,11 @@ export const STRINGS: Record<Locale, StringTable> = {
       pseudocereal: 'Pseudocereal',
       cereal: 'Cereal',
       grain_legume: 'Legumbre',
+      oilseed: 'Oleaginosa',
       root_tuber: 'Raíz o tubérculo',
       fruit: 'Fruta',
       vegetable: 'Hortaliza',
+      cyanobacterium: 'Cianobacteria',
     },
 
     disclaimerBanner:
@@ -242,12 +248,14 @@ export const STRINGS: Record<Locale, StringTable> = {
     aboutDatasetVersion: 'Versión fijada: v{version}',
     aboutDatasetDate: 'Fecha del registro: {date}',
     aboutDatasetLinkLabel: 'Ver proyecto andean-crops en GitHub',
+    aboutCompositionHeading: 'Fuentes de composición de nutrientes',
+    aboutCompositionCount: '{count} alimentos',
     aboutTargetsHeading: 'Ingestas diarias de referencia (FAO/OMS)',
     aboutPortionsHeading: 'Porciones y factores de rendimiento (supuestos)',
     aboutCreditsHeading: 'Créditos fotográficos (Wikimedia Commons)',
     aboutLicencesHeading: 'Licencias',
     aboutLicencesBody:
-      'Código bajo licencia MIT. Contenido y textos del juego bajo CC BY 4.0. Cada fotografía mantiene su licencia original de Wikimedia Commons.',
+      'Código bajo licencia MIT. Textos del juego bajo CC BY 4.0. Los valores de nutrientes no están cubiertos por esa licencia y mantienen los términos de sus fuentes; el Instituto Nacional de Salud publica las Tablas peruanas de composición de alimentos bajo CC BY-NC-ND 3.0 US. Cada fotografía mantiene su licencia original de Wikimedia Commons.',
     aboutSourceLabel: 'Fuente:',
     aboutYieldLabel: 'Rendimiento de cocción:',
     aboutServingLabel: 'Porción típica:',
@@ -356,10 +364,11 @@ export const STRINGS: Record<Locale, StringTable> = {
 
     lockedHeading: 'Coming soon',
     lockedSubtitle:
-      'Locked automatically until the dataset holds sourced (corroborated or verified) values for them.',
+      'Each unlocks on its own once the dataset holds sourced (corroborated or verified) values and the game has a sourced serving size.',
     comingSoonBadge: 'Coming soon',
     lockReasonUnverified: 'Unverified values',
     lockReasonNoData: 'Awaiting data',
+    lockReasonNoPortion: 'Serving size not yet sourced',
     tarwiSafetyWarning: 'Raw seed is toxic — must be debittered and cooked before eating.',
     showLockedToggle: 'Show {count} locked crops',
     hideLockedToggle: 'Hide locked crops',
@@ -368,9 +377,11 @@ export const STRINGS: Record<Locale, StringTable> = {
       pseudocereal: 'Pseudocereal',
       cereal: 'Cereal',
       grain_legume: 'Legume',
+      oilseed: 'Oilseed',
       root_tuber: 'Root or tuber',
       fruit: 'Fruit',
       vegetable: 'Vegetable',
+      cyanobacterium: 'Cyanobacterium',
     },
 
     disclaimerBanner: 'Prototype — for research and teaching, not dietary or medical advice.',
@@ -381,12 +392,14 @@ export const STRINGS: Record<Locale, StringTable> = {
     aboutDatasetVersion: 'Pinned version: v{version}',
     aboutDatasetDate: 'Snapshot date: {date}',
     aboutDatasetLinkLabel: 'View andean-crops on GitHub',
+    aboutCompositionHeading: 'Nutrient composition sources',
+    aboutCompositionCount: '{count} foods',
     aboutTargetsHeading: 'Daily reference intakes (FAO/WHO)',
     aboutPortionsHeading: 'Portions & cooked-yield factors (assumptions)',
     aboutCreditsHeading: 'Photo credits (Wikimedia Commons)',
     aboutLicencesHeading: 'Licences',
     aboutLicencesBody:
-      'Code is MIT-licensed. Game content and text are CC BY 4.0. Each photograph retains its original Wikimedia Commons licence.',
+      'Code is MIT-licensed. Game text is CC BY 4.0. Nutrient values are not covered by that licence and keep their sources\' terms; the Instituto Nacional de Salud publishes the Peruvian food composition tables under CC BY-NC-ND 3.0 US. Each photograph retains its original Wikimedia Commons licence.',
     aboutSourceLabel: 'Source:',
     aboutYieldLabel: 'Cooked yield:',
     aboutServingLabel: 'Typical serving:',

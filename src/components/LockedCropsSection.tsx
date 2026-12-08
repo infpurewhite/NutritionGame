@@ -1,6 +1,18 @@
 import { useState } from 'preact/hooks';
 import type { DerivedCrop, Locale } from '../domain/types';
-import { STRINGS, interpolate } from '../i18n/strings';
+import { STRINGS, interpolate, type StringTable } from '../i18n/strings';
+
+function getLockReasonText(reason: DerivedCrop['lockReason'], s: StringTable): string {
+  switch (reason) {
+    case 'no_portion':
+      return s.lockReasonNoPortion;
+    case 'unverified':
+      return s.lockReasonUnverified;
+    case 'no_data':
+    case null:
+      return s.lockReasonNoData;
+  }
+}
 
 interface LockedCropsSectionProps {
   locale: Locale;
@@ -42,10 +54,7 @@ export function LockedCropsSection({
         <div class="locked-grid">
           {lockedCrops.map((crop) => {
             const name = crop.names[locale];
-            const reasonText =
-              crop.lockReason === 'unverified'
-                ? s.lockReasonUnverified
-                : s.lockReasonNoData;
+            const reasonText = getLockReasonText(crop.lockReason, s);
 
             return (
               <article key={crop.id} class="locked-card" aria-label={name}>

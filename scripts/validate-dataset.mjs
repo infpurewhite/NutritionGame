@@ -25,7 +25,6 @@ function main() {
   const dataset = readJson('src/data/andean-crops.json');
   const schema = readJson('src/data/andean-crops.schema.json');
   const portions = readJson('src/data/portions.json');
-  const localNames = readJson('src/data/local-names.json');
   const referenceIntakes = readJson('src/data/reference-intakes.json');
 
   // 1. Validate dataset against its pinned JSON Schema (Draft 2020-12)
@@ -51,7 +50,9 @@ function main() {
     }
   }
 
-  const derivedPlayableIds = [];
+  // Crops with at least one sourced scored value; playable only if they also have a portion rule.
+  const sourcedIds = [];
+  const lockCounts = { no_portion: 0, unverified: 0, no_data: 0 };
 
   for (const crop of dataset.crops) {
     if (cropIds.has(crop.id)) {
@@ -64,18 +65,21 @@ function main() {
         fail(`Crop "${crop.id}" references unknown composition source "${crop.composition.source}"`);
       }
       const values = crop.composition.values || {};
-      let hasPlayableNutrient = false;
       for (const [compId, entry] of Object.entries(values)) {
         if (!componentIds.has(compId)) {
           fail(`Crop "${crop.id}" has unknown component "${compId}"`);
         }
-        if (SCORED_NUTRIENTS.includes(compId) && PLAYABLE_VERIFICATIONS.has(entry.verification)) {
-          hasPlayableNutrient = true;
-        }
       }
-      if (hasPlayableNutrient) {
-        derivedPlayableIds.push(crop.id);
-      }
+    }
+    // Mirrors deriveSingleCrop() in src/domain/crops.ts.
+    const scoredEntries = SCORED_NUTRIENTS.map((n) => crop.composition?.values?.[n]).filter(Boolean);
+    if (scoredEntries.some((entry) => PLAYABLE_VERIFICATIONS.has(entry.verification))) {
+      sourcedIds.push(crop.id);
+      if (!portions.portions[crop.id]) lockCounts.no_portion += 1;
+    } else if (scoredEntries.length > 0) {
+      lockCounts.unverified += 1;
+    } else {
+      lockCounts.no_data += 1;
     }
 
     // Verify local image asset exists for offline play
@@ -86,18 +90,24 @@ function main() {
       }
     }
 
-    // Verify Spanish local name entry exists
-    if (!localNames.crops[crop.id]?.es) {
-      fail(`Missing Spanish local name for crop "${crop.id}" in src/data/local-names.json`);
+    // Spanish names come from the dataset (SPEC §7); the Spanish interface needs one for every crop.
+    if (typeof crop.names.es !== 'string' || crop.names.es.trim() === '') {
+      fail(`Crop "${crop.id}" has no Spanish name (names.es) in the dataset`);
     }
   }
 
-  // 3. Verify every derived playable crop has a sourced portion & cooked-yield factor
+  // 3. Every portion rule must name a dataset crop; a crop with sourced values but no portion
+  //    stays locked (lockReason "no_portion") until a sourced portion is added (SPEC §6).
+  for (const portionId of Object.keys(portions.portions)) {
+    if (!cropIds.has(portionId)) {
+      fail(`src/data/portions.json has a rule for unknown crop "${portionId}"`);
+    }
+  }
+  const derivedPlayableIds = sourcedIds.filter((id) => portions.portions[id]);
+
+  // 4. Verify every playable crop's portion is sourced and flagged as an assumption
   for (const playableId of derivedPlayableIds) {
     const portion = portions.portions[playableId];
-    if (!portion) {
-      fail(`Playable crop "${playableId}" is missing from src/data/portions.json`);
-    }
     if (typeof portion.servingGrams !== 'number' || portion.servingGrams <= 0) {
       fail(`Invalid servingGrams for "${playableId}"`);
     }
@@ -109,7 +119,7 @@ function main() {
     }
   }
 
-  // 4. Verify reference intakes cover all 5 scored nutrients with citations
+  // 5. Verify reference intakes cover all 5 scored nutrients with citations
   for (const nutrient of SCORED_NUTRIENTS) {
     const entry = referenceIntakes.nutrients[nutrient];
     if (!entry || typeof entry.dailyTarget !== 'number' || entry.dailyTarget <= 0 || !entry.source) {
@@ -119,7 +129,9 @@ function main() {
 
   console.log(
     `[validate-dataset] OK — dataset v${dataset.metadata.version} (${dataset.metadata.date}), ` +
-      `${dataset.crops.length} crops (${derivedPlayableIds.length} playable, ${dataset.crops.length - derivedPlayableIds.length} locked).`
+      `${dataset.crops.length} crops (${derivedPlayableIds.length} playable, ` +
+      `${dataset.crops.length - derivedPlayableIds.length} locked: ${lockCounts.no_portion} awaiting a sourced portion, ` +
+      `${lockCounts.unverified} unverified, ${lockCounts.no_data} without data).`
   );
 }
 

@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vite",
     "validate:dataset": "node scripts/validate-dataset.mjs",
+    "check:fdc": "node scripts/check-fdc.mjs",
     "typecheck": "tsc --noEmit",
     "build": "npm run validate:dataset && npm run typecheck && vite build",
     "preview": "vite preview",

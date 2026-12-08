@@ -4,7 +4,8 @@ import { STRINGS, formatPercent, interpolate } from './strings';
 
 /**
  * Renders a plate hint as one localised sentence.
- * Nutrient and food names are lower-cased because they sit mid-sentence.
+ * Nutrient and food names sit mid-sentence, so their first letter is lower-cased; later capitals
+ * stay (proper nouns such as "Mora de Castilla" → "mora de Castilla").
  */
 export function formatPlateHint(
   hint: PlateHint,
@@ -12,7 +13,8 @@ export function formatPlateHint(
   cropsById: Record<string, DerivedCrop>
 ): string {
   const s = STRINGS[locale];
-  const lower = (text: string): string => text.toLocaleLowerCase(locale);
+  const lower = (text: string): string =>
+    text.charAt(0).toLocaleLowerCase(locale) + text.slice(1);
 
   switch (hint.kind) {
     case 'add':

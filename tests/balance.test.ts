@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import datasetJson from '../src/data/andean-crops.json';
-import localNamesJson from '../src/data/local-names.json';
 import portionsJson from '../src/data/portions.json';
 import referenceIntakesJson from '../src/data/reference-intakes.json';
 import scenariosJson from '../src/data/scenarios.json';
@@ -9,7 +8,6 @@ import { evaluatePlate } from '../src/domain/scoring';
 import {
   SCORED_NUTRIENTS,
   type AndeanCropsDataset,
-  type LocalNamesFile,
   type PlateItem,
   type PortionsFile,
   type ReferenceIntakesFile,
@@ -20,11 +18,8 @@ const MAX_REALISTIC_SERVINGS = 2;
 
 /** Counts plates (0..max whole servings of each playable food) balanced on all five nutrients. */
 function countFullyBalancedPlates(maxServings: number): { plates: number; balanced: number } {
-  const catalog = deriveCropAvailability(
-    datasetJson as unknown as AndeanCropsDataset,
-    localNamesJson as unknown as LocalNamesFile
-  );
   const portions = (portionsJson as unknown as PortionsFile).portions;
+  const catalog = deriveCropAvailability(datasetJson as unknown as AndeanCropsDataset, portions);
   const refs = referenceIntakesJson as unknown as ReferenceIntakesFile;
   const lunch = (scenariosJson as unknown as Scenario[])[0];
   const foods = catalog.playable.filter((crop) => portions[crop.id]).map((crop) => crop.id);
@@ -63,13 +58,15 @@ describe('game balance', () => {
 
   /**
    * Invariant: the lunch goal must be reachable with realistic portions.
-   * Known gap (audit finding A2, dataset v0.3.0): no plate reaches it, because iron is
-   * missing for both beans, calcium for potato, and the food list is plant-only.
-   * `it.fails` records the gap without breaking CI; it turns red once data fixes close
-   * the gap, and `.fails` should then be removed.
+   * Known gap (audit findings A2 and A6). Dataset v0.6.0 filled the iron and calcium gaps
+   * (values re-checked against FoodData Central on 8 Dec 2026), but no plate reaches the goal:
+   * of the 4,618 plates with energy in band, 163 also reach the calcium band, and all 163 have
+   * protein above the 2× target cap. That cap is a game heuristic, not a sourced limit (A6);
+   * with an energy-only upper band, 156 plates balance. `it.fails` records the gap without
+   * breaking CI; it turns red once the gap closes, and `.fails` should then be removed.
    */
   it.fails(
-    `A2 (known gap): some plate with at most ${MAX_REALISTIC_SERVINGS} servings per food balances all five nutrients`,
+    `A2/A6 (known gap): some plate with at most ${MAX_REALISTIC_SERVINGS} servings per food balances all five nutrients`,
     () => {
       expect(balanced).toBeGreaterThan(0);
     }

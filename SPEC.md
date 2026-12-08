@@ -37,15 +37,15 @@ Out of scope for v1: farming or market simulation, narrative mode, accounts, lea
 
 Data comes from the andean-crops dataset (section 7). Each crop has a verification level there.
 
-- **Playable (scored)**: crops whose values are `corroborated` or `verified`. In dataset v0.3.0 these are quinoa, kiwicha, potato, lima bean, common bean, peanut, cherimoya, naranjilla and cape gooseberry (aguaymanto).
-- **Locked "coming soon" cards**: crops with `unverified` values (cañihua, tarwi, maca, purple corn, mashua, oca) and crops with no values yet (chuño, olluco and others).
-- The playable/locked split must be derived from the dataset's verification fields at build time, not hard-coded, so a crop unlocks when the dataset verifies it.
+- **Playable (scored)**: crops with at least one `corroborated` or `verified` value and a sourced portion rule (§6). In dataset v0.6.0 these are quinoa, kiwicha, potato, lima bean, common bean, peanut, cherimoya, naranjilla and cape gooseberry (aguaymanto).
+- **Locked "coming soon" cards**: crops without a sourced portion rule (in v0.6.0, the 26 other crops, all verified), crops with only `unverified` values, and crops with no values.
+- The playable/locked split must be derived from the dataset's verification fields and the portion layer at build time, not hard-coded, so a crop unlocks when the dataset verifies it and a portion is sourced.
 - Proxy matches (kiwicha, cape gooseberry) are playable but show a "proxy value" note.
 - Tarwi must never be presented as edible raw: the raw seed is toxic.
 
 ## 6. Portions
 
-Dataset values are per 100 g edible portion in a raw state (dry seed, fresh tuber or fruit). These are not comparable across states and are not what people eat.
+Dataset values are per 100 g edible portion in the state each record describes: mostly raw (dry seed, fresh tuber or fruit), but some v0.6.0 records are processed or cooked (chuño, tarwi cooked after debittering). These are not comparable across states and are not what people eat. A portion rule must match its record's state: a cooked record needs no cooked-yield factor.
 
 - Add a portion layer in the game: typical serving size and cooked-yield factor per food.
 - Every factor is stored with its source and flagged as an assumption. Unsourced factors are not allowed: stop and ask.
@@ -57,7 +57,7 @@ Dataset values are per 100 g edible portion in a raw state (dry seed, fresh tube
 - Copy a pinned dataset version into this repo at build time. Do not fetch at run time.
 - Show the dataset version in the game (about or credits screen).
 - Validate the copied file against its schema in the build; fail the build on mismatch.
-- Spanish and local names belong in the dataset as fields, shared by both projects. Until they exist there, keep them in one clearly marked file in this repo.
+- Spanish and local names belong in the dataset as fields, shared by both projects. Since dataset v0.4.0 the game takes Spanish names from `names.es`; the build fails if one is missing.
 
 ## 8. Genetics content
 

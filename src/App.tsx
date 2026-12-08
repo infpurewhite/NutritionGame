@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import datasetJson from './data/andean-crops.json';
-import localNamesJson from './data/local-names.json';
 import portionsJson from './data/portions.json';
 import referenceIntakesJson from './data/reference-intakes.json';
 import scenariosJson from './data/scenarios.json';
@@ -11,7 +10,6 @@ import { readStorage, writeStorage } from './domain/storage';
 import type {
   AndeanCropsDataset,
   Locale,
-  LocalNamesFile,
   PlateItem,
   PortionsFile,
   ReferenceIntakesFile,
@@ -31,7 +29,6 @@ const LOCALE_STORAGE_KEY = 'nutritiongame:locale:v1';
 const PLATE_STORAGE_KEY = 'nutritiongame:plate:v1';
 
 const dataset = datasetJson as unknown as AndeanCropsDataset;
-const localNames = localNamesJson as unknown as LocalNamesFile;
 const portionsFile = portionsJson as unknown as PortionsFile;
 const referenceIntakes = referenceIntakesJson as unknown as ReferenceIntakesFile;
 const scenarios = scenariosJson as unknown as Scenario[];
@@ -76,7 +73,7 @@ export function App() {
   const [aboutOpen, setAboutOpen] = useState(false);
   const [factsCropId, setFactsCropId] = useState<string | null>(null);
 
-  const catalog = useMemo(() => deriveCropAvailability(dataset, localNames), []);
+  const catalog = useMemo(() => deriveCropAvailability(dataset, portionsFile.portions), []);
   const allCrops = useMemo(
     () => [...catalog.playable, ...catalog.locked],
     [catalog]

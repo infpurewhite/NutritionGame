@@ -17,9 +17,11 @@ export type CropGroup =
   | 'pseudocereal'
   | 'cereal'
   | 'grain_legume'
+  | 'oilseed'
   | 'root_tuber'
   | 'fruit'
-  | 'vegetable';
+  | 'vegetable'
+  | 'cyanobacterium';
 
 export interface LocalizedText {
   en: string;
@@ -60,6 +62,11 @@ export interface DatasetCrop {
   id: string;
   names: {
     common: string;
+    /** Spanish common name, shown in the Spanish interface (dataset ≥ 0.4.0). */
+    es?: string;
+    /** Other English names. */
+    alternative_en?: string[];
+    /** Local names (Spanish, Quechua, Aymara and others). */
     alternative?: string[];
   };
   taxon: {
@@ -113,10 +120,6 @@ export interface AndeanCropsDataset {
   crops: DatasetCrop[];
 }
 
-export interface LocalNamesFile {
-  crops: Record<string, LocalizedText>;
-}
-
 export interface PortionRule {
   servingGrams: number;
   cookedYieldFactor: number;
@@ -168,7 +171,11 @@ export interface DerivedCrop {
   foodCondition: string;
   names: LocalizedText;
   playable: boolean;
-  lockReason: 'unverified' | 'no_data' | null;
+  /**
+   * Why a crop is not playable: no verified or corroborated value (`unverified`), no values at
+   * all (`no_data`), or values but no sourced portion rule to score them as eaten (`no_portion`).
+   */
+  lockReason: 'unverified' | 'no_data' | 'no_portion' | null;
   isProxy: boolean;
   toxicRawWarning: boolean;
   rawValuesPer100g: VerifiedNutrientMap;
