@@ -1,0 +1,6 @@
+{
+  "name": "NutriAndina Bolivia",
+  "description": "Juego interactivo de nutrición adaptada a la genética andina y superalimentos de Bolivia con mapa interactivo por pisos ecológicos (altiplano, valles, yungas), alacena virtual con fichas científicas y fuentes, retos diarios y biblioteca offline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

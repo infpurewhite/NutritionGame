@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Radial Gradient: Deep Andean Night -->
+    <radialGradient id="amautaBg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#221217" />
+      <stop offset="55%" stop-color="#140a0e" />
+      <stop offset="100%" stop-color="#080406" />
+    </radialGradient>
+
+    <!-- Warm Radiant Golden Aura for High Contrast -->
+    <radialGradient id="amautaAura" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.75" />
+      <stop offset="50%" stop-color="#e11d48" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#881337" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Warm Andean Skin Tone Gradient -->
+    <linearGradient id="amautaSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fed7aa" />
+      <stop offset="60%" stop-color="#fba86c" />
+      <stop offset="100%" stop-color="#ea8341" />
+    </linearGradient>
+
+    <!-- Handwoven Chullo Gradient -->
+    <linearGradient id="chulloGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="40%" stop-color="#e11d48" />
+      <stop offset="100%" stop-color="#9f1239" />
+    </linearGradient>
+
+    <!-- Super Mario Bros 3 Retro Eye Shading (Warm Dark Amber) -->
+    <linearGradient id="amautaEyeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#451a03" />
+      <stop offset="35%" stop-color="#78350f" />
+      <stop offset="70%" stop-color="#b45309" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="512" height="512" fill="url(#amautaBg)" />
+  <circle cx="256" cy="256" r="230" fill="url(#amautaAura)" />
+
+  <!-- Outer Ceremonial Tiwanaku Border Ring -->
+  <circle cx="256" cy="256" r="238" fill="none" stroke="#fef08a" stroke-width="4.5" stroke-dasharray="14 10" opacity="0.85" />
+  <circle cx="256" cy="256" r="222" fill="none" stroke="#e11d48" stroke-width="2.5" opacity="0.7" />
+
+  <!-- Distant Andean Mountains Silhouette -->
+  <path d="M40 430 L165 310 L256 380 L355 295 L472 430 Z" fill="#180e12" opacity="0.9" />
+  <polygon points="165,310 145,335 185,335" fill="#fef08a" opacity="0.8" />
+  <polygon points="355,295 335,320 375,320" fill="#fef08a" opacity="0.8" />
+
+  <!-- Symmetrical Stars -->
+  <circle cx="120" cy="110" r="4" fill="#fef08a" />
+  <circle cx="392" cy="110" r="4" fill="#fef08a" />
+  <circle cx="256" cy="70" r="5" fill="#fef08a" />
+
+  <!-- SYMMETRICAL SUPER MARIO 3 STYLE AMAUTA TORSO -->
+  <path d="M140 480 C140 380 185 330 256 325 C327 330 372 380 372 480 Z" fill="#b91c1c" stroke="#090604" stroke-width="5" />
+
+  <!-- Symmetrical Geometric Aguayo Stripes on Poncho -->
+  <path d="M165 480 L185 345 L205 345 L185 480 Z" fill="#f59e0b" />
+  <path d="M210 480 L225 335 L245 335 L230 480 Z" fill="#10b981" />
+  <path d="M267 480 L282 335 L302 335 L287 480 Z" fill="#10b981" />
+  <path d="M307 480 L327 345 L347 345 L327 480 Z" fill="#f59e0b" />
+
+  <!-- Symmetrical Centered Collar & Golden Medallion -->
+  <path d="M216 330 L256 370 L296 330" stroke="#fef08a" stroke-width="6" fill="none" />
+  <circle cx="256" cy="380" r="16" fill="#facc15" stroke="#090604" stroke-width="3" />
+  <circle cx="256" cy="380" r="8" fill="#b91c1c" />
+
+  <!-- SYMMETRICAL HEAD -->
+  <circle cx="256" cy="235" r="105" fill="url(#amautaSkin)" stroke="#090604" stroke-width="5" />
+
+  <!-- SYMMETRICAL CHULLO -->
+  <path d="M152 220 C152 130 198 80 256 68 C314 80 360 130 360 220 Z" fill="url(#chulloGrad)" stroke="#090604" stroke-width="5" />
+
+  <!-- Symmetrical Earflaps with Tassels -->
+  <path d="M158 215 L138 280 L184 255 Z" fill="url(#chulloGrad)" stroke="#090604" stroke-width="3" />
+  <path d="M354 215 L374 280 L328 255 Z" fill="url(#chulloGrad)" stroke="#090604" stroke-width="3" />
+  <line x1="145" y1="280" x2="145" y2="365" stroke="#fef08a" stroke-width="4.5" />
+  <circle cx="145" cy="365" r="8" fill="#e11d48" stroke="#090604" stroke-width="2" />
+  <line x1="367" y1="280" x2="367" y2="365" stroke="#fef08a" stroke-width="4.5" />
+  <circle cx="367" cy="365" r="8" fill="#e11d48" stroke="#090604" stroke-width="2" />
+
+  <!-- Chullo Top Pompom -->
+  <circle cx="256" cy="65" r="18" fill="#fef08a" stroke="#090604" stroke-width="3" />
+
+  <!-- Geometric Inca Band on Chullo -->
+  <path d="M162 195 Q256 210 350 195" stroke="#fef08a" stroke-width="14" fill="none" />
+  <path d="M164 195 Q256 210 348 195" stroke="#06b6d4" stroke-width="5" fill="none" stroke-dasharray="10 6" />
+
+  <!-- Symmetrical Bangs Peeking Out -->
+  <path d="M174 198 Q194 218 214 208 Q235 220 256 208 Q277 220 298 208 Q318 218 338 198" fill="#1c1917" />
+
+  <!-- Symmetrical Rosy Cheeks -->
+  <ellipse cx="186" cy="275" rx="18" ry="11" fill="#fb7185" opacity="0.8" />
+  <ellipse cx="326" cy="275" rx="18" ry="11" fill="#fb7185" opacity="0.8" />
+
+  <!-- Symmetrical Button Nose & Mario 3 Smile -->
+  <ellipse cx="256" cy="260" rx="5" ry="3.5" fill="#9a3412" />
+  <path d="M236 278 Q256 300 276 278" stroke="#090604" stroke-width="5" stroke-linecap="round" fill="none" />
+
+  <!-- SYMMETRICAL SUPER MARIO 3 RETRO EYES -->
+  <!-- Left Eye -->
+  <g transform="translate(206, 238)">
+    <path d="M-20,-34 Q0,-46 20,-34" stroke="#090604" stroke-width="5.5" stroke-linecap="round" fill="none" />
+    <ellipse cx="0" cy="0" rx="22" ry="30" fill="#090604" />
+    <ellipse cx="0" cy="0" rx="18.5" ry="26" fill="#ffffff" />
+    <ellipse cx="0" cy="3" rx="15" ry="21" fill="url(#amautaEyeGrad)" />
+    <ellipse cx="0" cy="5" rx="10" ry="14" fill="#090604" />
+    <circle cx="-5" cy="-5" r="6" fill="#ffffff" />
+    <circle cx="5" cy="11" r="2.5" fill="#ffffff" opacity="0.85" />
+  </g>
+
+  <!-- Right Eye (Symmetric across x=256) -->
+  <g transform="translate(306, 238)">
+    <path d="M-20,-34 Q0,-46 20,-34" stroke="#090604" stroke-width="5.5" stroke-linecap="round" fill="none" />
+    <ellipse cx="0" cy="0" rx="22" ry="30" fill="#090604" />
+    <ellipse cx="0" cy="0" rx="18.5" ry="26" fill="#ffffff" />
+    <ellipse cx="0" cy="3" rx="15" ry="21" fill="url(#amautaEyeGrad)" />
+    <ellipse cx="0" cy="5" rx="10" ry="14" fill="#090604" />
+    <circle cx="-5" cy="-5" r="6" fill="#ffffff" />
+    <circle cx="5" cy="11" r="2.5" fill="#ffffff" opacity="0.85" />
+  </g>
+</svg>
