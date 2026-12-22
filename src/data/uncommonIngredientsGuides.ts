@@ -220,7 +220,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
     awichaWisdom:
       '«El tarwi es como el alma del altiplano: fuerte y amargo al inicio, pero cuando el agua viva se lleva su dureza, se vuelve la leche más dulce y poderosa que alimenta a los caminantes».',
     nutritionalSynergy:
-      'La lupenina residual modulada y los 48g de proteína pura sensibilizan los receptores de insulina GLUT4, evitando picos de glucosa en el cuerpo.',
+      'Desamargado y cocido aporta 11,6 g de proteína por 100 g, además de fibra.',
     associatedRecipeIds: ['pesque_quinua_real', 'colab_pesque_tiwanaku'],
     steps: [
       {
@@ -289,7 +289,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
     ],
     whyCrucialTitle: '¿Por qué la cañahua no necesita lavado pero sí tostado en tiesto?',
     whyCrucialExplanation:
-      'A diferencia de la quinua, la cañahua no tiene saponina, por lo que no necesita lavarse con agua (lavarla la apelmazaría por su grano diminuto de 1mm). El secreto ancestral reside en tostarla en seco a fuego vivo en tiesto de barro con movimiento rítmico hasta que crepita y luego molerla en batán para producir el milagroso "Pito de Cañahua", rico en 13mg de hierro.',
+      'A diferencia de la quinua, la cañahua no tiene saponina, por lo que no necesita lavarse con agua (lavarla la apelmazaría por su grano diminuto de 1mm). El secreto ancestral reside en tostarla en seco a fuego vivo en tiesto de barro con movimiento rítmico hasta que crepita y luego molerla en batán para producir el milagroso "Pito de Cañahua", rico en hierro vegetal.',
     commonMistakes: [
       'Lavar la cañahua en colador común: sus granos son diminutos y se escapan o se vuelven una pasta pegajosa imposible de tostar.',
       'Dejarla quieta en el tiesto: se quema en segundos perdiendo los antioxidantes fenólicos.',

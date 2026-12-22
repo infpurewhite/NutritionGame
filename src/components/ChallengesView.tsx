@@ -11,7 +11,6 @@ import {
   RotateCcw,
   ArrowRight,
   Flame,
-  Dna,
   Lock,
   Utensils,
   Lightbulb,
@@ -782,10 +781,6 @@ export const ChallengesView: React.FC = () => {
                     </div>
                   )}
 
-                  <div className="text-[11px] text-amber-300/90 pt-1 border-t border-stone-800 flex items-center gap-1.5">
-                    <Dna className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Enlace Genético: {triviaQuestions[triviaIndex].geneticLink}</span>
-                  </div>
                 </div>
               )}
 

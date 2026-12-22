@@ -1,3 +1,5 @@
+import { getSectorTrivia } from './superfoodQuizzes';
+
 export interface SectorProductProperties {
   macros: {
     protein: string;
@@ -155,7 +157,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
               biologicalMechanism:
                 'Posee los 9 aminoácidos esenciales en un balance idéntico al patrón de referencia de la FAO. Sus fitoecdisteroides estimulan la síntesis proteica miofibrilar sin alterar los receptores androgénicos.',
               altitudeAdaptation:
-                'Previene la pérdida de masa muscular (sarcopenia de altura) provocada por el mayor gasto metabólico basal en climas gélidos.',
+                'Aporta proteína completa para mantener la masa muscular dentro de una dieta variada.',
               traditionalPreparation:
                 'Lavado en tres aguas para extraer saponinas protectoras, secado al viento altiplánico y graneado en olla de barro antes de cocción con fuego lento.',
               ancestralHealingLore:
@@ -174,10 +176,10 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             properties: {
               macros: {
                 protein: '4.0 g',
-                carbs: '77.8 g',
+                carbs: '79.4 g',
                 fats: '0.2 g',
                 fiber: '5.4 g',
-                calories: 330,
+                calories: 333,
               },
               keyMicronutrients: [
                 {
@@ -188,7 +190,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                 },
                 {
                   name: 'Calcio',
-                  amount: '92 mg',
+                  amount: '44 mg',
                   dailyValue: '9%',
                   biologicalRole: 'Mantenimiento del tono osteomuscular en altura.',
                 },
@@ -202,7 +204,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
               biologicalMechanism:
                 'El choque térmico extremo (congelamiento nocturno y secado al sol) reestructura las cadenas de amilopectina, convirtiéndolo en un prebiótico que nutre a bifidobacterias protectoras.',
               altitudeAdaptation:
-                'Estabiliza el pH gástrico y previene úlceras por estrés térmico y sorojchi.',
+                'Se prepara tradicionalmente en caldos calientes y reconfortantes.',
               traditionalPreparation:
                 'Remojado nocturno, pisado rítmico descalzo sobre paja brava para eliminar agua y cocción prolongada con hierbas aromáticas.',
               ancestralHealingLore:
@@ -210,20 +212,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             },
           },
         ],
-        triviaChallenge: {
-          question: '¿Por qué el Chuño posee una digestión glucémica tan lenta y beneficiosa para el cuerpo?',
-          options: [
-            'Porque al congelarse y deshidratarse al sol se forma almidón resistente que funciona como fibra prebiótica',
-            'Porque contiene altos niveles de cafeína natural que aceleran el gasto energético',
-            'Porque se cocina únicamente con sal de roca del salar de Uyuni',
-            'Porque elimina todos sus carbohidratos durante el pisado en agua',
-          ],
-          correctIndex: 0,
-          explanation:
-            'La liofilización natural andina (congelamiento nocturno a -15°C y secado al sol) retrograda el almidón convirtiéndolo en Almidón Resistente Tipo 3 (RS3), un potente protector de la flora intestinal y modulador glucémico.',
-          biologicalInsight:
-            'El butirato producido por la fermentación de este almidón reduce la inflamación sistémica inducida por la hipoxia de altura.',
-        },
+        triviaChallenge: getSectorTrivia('chuno_tunta', 0, 2),
       },
       {
         id: 'sector_titikaka_tiwanaku',
@@ -258,15 +247,15 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             properties: {
               macros: {
                 protein: '15.7 g',
-                carbs: '63.0 g',
-                fats: '6.8 g',
+                carbs: '62.5 g',
+                fats: '7.5 g',
                 fiber: '9.8 g',
-                calories: 375,
+                calories: 381,
               },
               keyMicronutrients: [
                 {
                   name: 'Hierro No Hemo',
-                  amount: '13.0 mg',
+                  amount: '10.8 mg',
                   dailyValue: '85%',
                   biologicalRole: 'Aporte masivo de hierro vegetal para prevenir el agotamiento y la hipoxemia.',
                 },
@@ -278,7 +267,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                 },
                 {
                   name: 'Calcio',
-                  amount: '110 mg',
+                  amount: '87 mg',
                   dailyValue: '11%',
                   biologicalRole: 'Contracción muscular y señalización celular en bajas temperaturas.',
                 },
@@ -304,16 +293,16 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             xpReward: 65,
             properties: {
               macros: {
-                protein: '44.3 g',
-                carbs: '28.2 g',
-                fats: '16.5 g',
-                fiber: '7.8 g',
-                calories: 411,
+                protein: '11.6 g',
+                carbs: '9.5 g',
+                fats: '8.6 g',
+                fiber: '2.8 g',
+                calories: 140,
               },
               keyMicronutrients: [
                 {
                   name: 'Proteína Vegetal Completa',
-                  amount: '44.3 g',
+                  amount: '11.6 g',
                   dailyValue: '88%',
                   biologicalRole: 'Máxima concentración proteica del reino vegetal andino para masa muscular magra.',
                 },
@@ -331,7 +320,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                 },
               ],
               biologicalMechanism:
-                'Con más de un 44% de proteína y lípidos cardiosaludables, el Tarwi supera a la soya. Su contenido de lupenina ejerce un efecto hipoglucemiante natural comprobado.',
+                'Leguminosa con tanta proteína como la soya cuando está seca. Cocida y desamargada aporta 11,6 g por 100 g.',
               altitudeAdaptation:
                 'Sustenta la regeneración celular y la fuerza muscular en el altiplano sin requerir carne animal.',
               traditionalPreparation:
@@ -380,7 +369,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
               biologicalMechanism:
                 'Los terpenos volátiles de la muña relajan el músculo liso bronquial y gástrico, contrarrestando la indigestión provocada por la baja presión de aire.',
               altitudeAdaptation:
-                'Atenúa los síntomas del "sorojchi" (mal agudo de montaña) mejorando el confort ventilatorio.',
+                'Aporta energía, proteína y hierro vegetal para las jornadas de altura.',
               traditionalPreparation:
                 'Infusión de hojas frescas recolectadas al amanecer, o aromatizante final en sopas tradicionales.',
               ancestralHealingLore:
@@ -388,20 +377,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             },
           },
         ],
-        triviaChallenge: {
-          question: '¿Cuál es la principal ventaja biológica de la Cañahua frente a otros cereales del mundo?',
-          options: [
-            'Su contenido récord de 13mg de hierro por 100g y su altísima concentración de flavonoides antioxidantes',
-            'Que puede ser cultivada bajo el agua en el lago Poopó',
-            'Que contiene más grasa saturada que la carne de camélido',
-            'Que sólo crece en macetas dentro de invernaderos artificiales',
-          ],
-          correctIndex: 0,
-          explanation:
-            'La Cañahua posee hasta 13mg de hierro por 100g (más del cuádruple que el arroz o el trigo común), lo que la convierte en el superalimento vegetal andino más potente contra la anemia y la hipoxia.',
-          biologicalInsight:
-            'Al combinarse con vitamina C natural (como el tumbo andino), la biodisponibilidad de su hierro no hemo se quintuplica en el duodeno.',
-        },
+        triviaChallenge: getSectorTrivia('canahua', 0, 1),
       },
     ],
   },
@@ -504,16 +480,16 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             xpReward: 40,
             properties: {
               macros: {
-                protein: '1.2 g',
+                protein: '0.7 g',
                 carbs: '15.6 g',
-                fats: '0.6 g',
-                fiber: '2.1 g',
-                calories: 72,
+                fats: '0.0 g',
+                fiber: '2.4 g',
+                calories: 53,
               },
               keyMicronutrients: [
                 {
                   name: 'Vitamina C Natural',
-                  amount: '38 mg',
+                  amount: '23.9 mg',
                   dailyValue: '48%',
                   biologicalRole: 'Antioxidante y cofactor en la síntesis de carnitina.',
                 },
@@ -525,7 +501,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                 },
                 {
                   name: 'Hierro',
-                  amount: '1.6 mg',
+                  amount: '0.47 mg',
                   dailyValue: '10%',
                   biologicalRole: 'Transporte de oxígeno.',
                 },
@@ -541,20 +517,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             },
           },
         ],
-        triviaChallenge: {
-          question: '¿Por qué las familias campesinas de los valles andinos "asolean" la oca antes de cocinarla?',
-          options: [
-            'Porque el sol reduce los cristales de oxalato y convierte almidones en azúcares naturales e inulina dulce',
-            'Para que la cáscara se vuelva verde oscura como una manzana',
-            'Para secarla completamente y convertirla en polvo de construcción',
-            'Porque está prohibido por ley cocinarla recién cosechada',
-          ],
-          correctIndex: 0,
-          explanation:
-            'El proceso ancestral del asoleo utiliza la radiación ultravioleta del sol para degradar los oxalatos que le dan sabor amargo, activando enzimas que transforman el almidón en azúcares prebióticos dulces y digestivos.',
-          biologicalInsight:
-            'Esta transformación bioquímica milenaria hace que la oca sea altamente tolerable para estómagos sensibles.',
-        },
+        triviaChallenge: getSectorTrivia('oca_andina', 0, 3),
       },
       {
         id: 'sector_padilla_cinti',
@@ -605,7 +568,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                   name: 'Vitamina C (Ácido Ascórbico)',
                   amount: '143 mg',
                   dailyValue: '180%',
-                  biologicalRole: 'Potente antioxidante que triplica la absorción del hierro vegetal.',
+                  biologicalRole: 'Vitamina que ayuda a absorber el hierro vegetal de la misma comida.',
                 },
                 {
                   name: 'Carotenoides (Capsantina)',
@@ -664,7 +627,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
               biologicalMechanism:
                 'Sus azúcares naturales van acompañados de fibra soluble de pectina que amortigua su absorción, brindando saciedad dulce y calma digestiva.',
               altitudeAdaptation:
-                'Previene calambres musculares por deshidratación y esfuerzo físico en caminatas montañosas.',
+                'Aporta agua, potasio y carbohidratos después del esfuerzo.',
               traditionalPreparation:
                 'Consumida al natural bien madura con cuchara de madera, o macerada con jugo de limón criollo.',
               ancestralHealingLore:
@@ -672,20 +635,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             },
           },
         ],
-        triviaChallenge: {
-          question: '¿Qué efecto biológico produce la capsaicina del Ají de Padilla en el organismo?',
-          options: [
-            'Estimula el receptor TRPV1 generando termogénesis metabólica y vasodilatación circulatoria',
-            'Enfría el cuerpo hasta congelar las venas',
-            'Disminuye la frecuencia cardíaca hasta detener la respiración',
-            'Destruye el sentido del olfato para no percibir el humo',
-          ],
-          correctIndex: 0,
-          explanation:
-            'La capsaicina estimula el receptor celular TRPV1, provocando termogénesis mitocondrial (calor metabólico) y vasodilatación periférica que previene que los dedos de manos y pies se entumezcan por el frío andino.',
-          biologicalInsight:
-            'Además, estimula la secreción de saliva y jugos gástricos, mejorando la digestión de granos enteros y tubérculos pesados.',
-        },
+        triviaChallenge: getSectorTrivia('aji_nativo_padilla', 0, 0),
       },
     ],
   },
@@ -741,16 +691,16 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             xpReward: 65,
             properties: {
               macros: {
-                protein: '0.8 g',
-                carbs: '8.4 g',
-                fats: '0.2 g',
-                fiber: '3.6 g',
-                calories: 36,
+                protein: '2.1 g',
+                carbs: '12.1 g',
+                fats: '0.4 g',
+                fiber: '4.8 g',
+                calories: 37,
               },
               keyMicronutrients: [
                 {
                   name: 'Vitamina C (Ácido Ascórbico)',
-                  amount: '60.0 mg',
+                  amount: '160 mg',
                   dailyValue: '75%',
                   biologicalRole: 'Multiplica x5 la absorción del hierro vegetal y estimula síntesis de colágeno.',
                 },
@@ -768,7 +718,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                 },
               ],
               biologicalMechanism:
-                'La alta concentración de ácido ascórbico del tumbo reduce químicamente el hierro férrico a ferroso en el estómago, quintuplicando su absorción intestinal.',
+                'La vitamina C de la misma comida ayuda a absorber el hierro vegetal.',
               altitudeAdaptation:
                 'Al consumirse junto a la quinua o la cañahua, maximiza el transporte de oxígeno en sangre contrarrestando la hipoxemia.',
               traditionalPreparation:
@@ -799,7 +749,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                   name: 'Tagetona y Ocimeno',
                   amount: '4.5 ml/kg',
                   dailyValue: 'Digestivo',
-                  biologicalRole: 'Estimula la motilidad gástrica y previene la fermentación anómala.',
+                  biologicalRole: 'Aporta acidez y aroma a la comida.',
                 },
                 {
                   name: 'Polifenoles Protectores',
@@ -825,20 +775,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             },
           },
         ],
-        triviaChallenge: {
-          question: '¿Cuál es la sinergia bioquímica clave entre el Tumbo Andino y la Cañahua?',
-          options: [
-            'La vitamina C ácida del tumbo quintuplica la absorción biológica del hierro de la cañahua en el intestino',
-            'Que juntos fermentan y se convierten en alcohol medicinal',
-            'Que al juntarse neutralizan todas las vitaminas del plato',
-            'Que uno debe comerse crudo y el otro enterrado bajo nieve',
-          ],
-          correctIndex: 0,
-          explanation:
-            'El hierro vegetal (no hemo) de la cañahua requiere un medio ácido para ser absorbido eficientemente en el duodeno. La vitamina C natural del tumbo transforma el hierro a su estado bioasimilable, quintuplicando su absorción celular.',
-          biologicalInsight:
-            'Esta sinergia ancestral fue descubierta empíricamente por los pueblos andinos miles de años antes de la bioquímica moderna.',
-        },
+        triviaChallenge: getSectorTrivia('tumbo_andino', 0, 2),
       },
       {
         id: 'sector_chapare_tropico',
@@ -872,11 +809,11 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             xpReward: 70,
             properties: {
               macros: {
-                protein: '0.4 g',
-                carbs: '10.5 g',
-                fats: '0.1 g',
+                protein: '0.3 g',
+                carbs: '12.5 g',
+                fats: '0.3 g',
                 fiber: '3.5 g',
-                calories: 35,
+                calories: 51,
               },
               keyMicronutrients: [
                 {
@@ -909,20 +846,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             },
           },
         ],
-        triviaChallenge: {
-          question: '¿Por qué el Yacón es dulce al paladar pero no eleva los niveles de azúcar en la sangre?',
-          options: [
-            'Porque su dulzura proviene de los FOS (fructooligosacáridos), que no se absorben en el intestino y sirven de alimento a la flora intestinal',
-            'Porque contiene azúcar química artificial agregada por las hojas',
-            'Porque neutraliza el páncreas impidiendo que funcione',
-            'Porque sólo se puede comer cocido a más de 300 grados',
-          ],
-          correctIndex: 0,
-          explanation:
-            'El yacón contiene hasta un 80% de sus carbohidratos en forma de FOS (inulina de cadena corta), que tienen sabor dulce natural pero no pueden ser descompuestos por las enzimas digestivas humanas, llegando al colon como prebiótico puro de índice glucémico cero.',
-          biologicalInsight:
-            'Es el endulzante natural más saludable del mundo vegetal andino para personas con diabetes o resistencia a la insulina.',
-        },
+        triviaChallenge: getSectorTrivia('yacon_boliviano', 0, 3),
       },
     ],
   },
@@ -978,11 +902,11 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             xpReward: 75,
             properties: {
               macros: {
-                protein: '14.3 g',
-                carbs: '12.2 g',
-                fats: '66.4 g',
-                fiber: '7.5 g',
-                calories: 656,
+                protein: '13.0 g',
+                carbs: '10.7 g',
+                fats: '69.0 g',
+                fiber: '4.7 g',
+                calories: 647,
               },
               keyMicronutrients: [
                 {
@@ -1062,20 +986,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             },
           },
         ],
-        triviaChallenge: {
-          question: '¿Por qué la Castaña Amazónica de Riberalta tiene récord nutricional mundial?',
-          options: [
-            'Porque una sola castaña aporta más del 100% del selenio diario recomendado, activando las defensas antioxidantes del cuerpo',
-            'Porque tiene alas y puede volar entre los árboles de la selva',
-            'Porque se cosecha exclusivamente en el fondo del lago Titicaca',
-            'Porque no contiene ninguna caloría ni grasa',
-          ],
-          correctIndex: 0,
-          explanation:
-            'La Castaña Amazónica boliviana es el alimento con mayor concentración de selenio orgánico biodisponible del planeta. Con solo 1 a 2 unidades al día se optimiza la función tiroidea y el sistema inmune contra el daño oxidativo.',
-          biologicalInsight:
-            'El selenio es el cofactor fundamental de la enzima glutatión peroxidasa, la defensa antioxidante maestra celular.',
-        },
+        triviaChallenge: getSectorTrivia('castana_amazonica', 0, 1),
       },
       {
         id: 'sector_chiquitos_amazonia',
@@ -1109,16 +1020,16 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             xpReward: 80,
             properties: {
               macros: {
-                protein: '0.4 g',
+                protein: '0.5 g',
                 carbs: '5.9 g',
-                fats: '0.2 g',
+                fats: '0.1 g',
                 fiber: '1.6 g',
                 calories: 24,
               },
               keyMicronutrients: [
                 {
                   name: 'Vitamina C Pura (Récord Mundial)',
-                  amount: '2.800 mg',
+                  amount: '2.780 mg',
                   dailyValue: '3.500%',
                   biologicalRole: 'Posee 40 a 60 veces más vitamina C que la naranja; potencia la inmunidad y colágeno.',
                 },
@@ -1240,20 +1151,7 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
             },
           },
         ],
-        triviaChallenge: {
-          question: '¿Por qué el Camu Camu amazónico es considerado una joya biológica insuperable?',
-          options: [
-            'Porque tiene hasta 60 veces más vitamina C que la naranja, con bioflavonoides que multiplican su absorción en sangre',
-            'Porque crece en el hielo a temperaturas bajo cero',
-            'Porque reemplaza a la carne en todas las dietas',
-            'Porque es una planta que sólo da frutos cada 100 años',
-          ],
-          correctIndex: 0,
-          explanation:
-            'El Camu Camu amazónico contiene hasta 2.800mg de vitamina C por 100g de pulpa (hasta 60 veces más que los cítricos comunes), con antioxidantes sinérgicos que blindan el sistema inmunológico.',
-          biologicalInsight:
-            'Su vitamina C natural potencia la síntesis de colágeno, reduce el cortisol y estimula la regeneración celular en todo el cuerpo.',
-        },
+        triviaChallenge: getSectorTrivia('camu_camu_boliviano', 0, 0),
       },
     ],
   },

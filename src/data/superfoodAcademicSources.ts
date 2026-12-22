@@ -1,715 +1,419 @@
-import { AcademicSource } from '../types/nutrition';
+import { AcademicSource, ScientificValidation } from '../types/nutrition';
 
 export interface SuperfoodScientificData {
-  scientificValidation: {
-    summary: string;
-    laboratoryEvidence: string;
-    metabolicPathway: string;
-    altitudeBiomarker: string;
-  };
+  scientificValidation: ScientificValidation;
   academicSources: AcademicSource[];
 }
 
+/**
+ * Referencias verificadas. Solo se agrega una entrada si se comprobó que el DOI existe
+ * y que su título, revista y año corresponden (Crossref, PubMed o la página del editor).
+ * `keyFinding` no debe afirmar más de lo que dice la fuente.
+ */
+export const REFERENCES = {
+  ins2023: {
+    title: 'Tablas peruanas de composición de alimentos (11.ª ed.)',
+    authors: 'Instituto Nacional de Salud del Perú',
+    journal: 'INS, Lima',
+    year: 2023,
+    doiOrUrl: 'https://hdl.handle.net/20.500.14196/1773',
+    keyFinding: 'Valores medidos de composición por 100 g. Es la fuente de los datos nutricionales de este alimento en la aplicación.',
+  },
+  usda2018: {
+    title: 'USDA National Nutrient Database for Standard Reference, Legacy Release',
+    authors: 'U.S. Department of Agriculture',
+    journal: 'FoodData Central',
+    year: 2018,
+    doiOrUrl: 'https://fdc.nal.usda.gov/',
+    keyFinding: 'Valores de composición por 100 g. Es la fuente de los datos nutricionales de este alimento en la aplicación.',
+  },
+  nowak2016: {
+    title: 'Assessment of the nutritional composition of quinoa (Chenopodium quinoa Willd.)',
+    authors: 'Nowak, V., Du, J. & Charrondière, U. R.',
+    journal: 'Food Chemistry, 193, 47–54',
+    year: 2016,
+    doiOrUrl: 'https://doi.org/10.1016/j.foodchem.2015.02.111',
+    keyFinding: 'Revisa la composición de la quinua y sitúa las saponinas en las capas externas del grano, que se retiran al pulirlo o lavarlo.',
+  },
+  repo2010: {
+    title: 'Flavonoids and other phenolic compounds in Andean indigenous grains: quinoa (Chenopodium quinoa), kañiwa (Chenopodium pallidicaule) and kiwicha (Amaranthus caudatus)',
+    authors: 'Repo-Carrasco-Valencia, R., Hellström, J. K., Pihlava, J.-M. & Mattila, P. H.',
+    journal: 'Food Chemistry, 120(1), 128–133',
+    year: 2010,
+    doiOrUrl: 'https://doi.org/10.1016/j.foodchem.2009.09.087',
+    keyFinding: 'Midió entre 36,2 y 144,3 mg de flavonoides por 100 g en quinua y cañahua; en la kiwicha no halló cantidades cuantificables.',
+  },
+  repo2003: {
+    title: 'Nutritional value and use of the Andean crops quinoa (Chenopodium quinoa) and kañiwa (Chenopodium pallidicaule)',
+    authors: 'Repo-Carrasco, R., Espinoza, C. & Jacobsen, S.-E.',
+    journal: 'Food Reviews International, 19, 179–189',
+    year: 2003,
+    doiOrUrl: 'https://doi.org/10.1081/FRI-120018884',
+    keyFinding: 'Describe el valor nutricional y los usos de la quinua y la cañahua; el ácido linoleico es el principal de su aceite.',
+  },
+  carvajal2016: {
+    title: 'Lupinus mutabilis: composition, uses, toxicology, and debittering',
+    authors: 'Carvajal-Larenas, F. E., Linnemann, A. R., Nout, M. J. R., Koziol, M. & van Boekel, M. A. J. S.',
+    journal: 'Critical Reviews in Food Science and Nutrition, 56(9), 1454–1487',
+    year: 2016,
+    doiOrUrl: 'https://doi.org/10.1080/10408398.2013.772089',
+    keyFinding: 'Revisión: entre 32,0 y 52,6 g de proteína por 100 g de grano seco, similar a la soya, y alcaloides tóxicos que obligan a desamargarlo.',
+  },
+  baldeon2012: {
+    title: 'Hypoglycemic effect of cooked Lupinus mutabilis and its purified alkaloids in subjects with type-2 diabetes',
+    authors: 'Baldeón, M. E., Castro, J., Villacrés, E., Narváez, L. & Fornasini, M.',
+    journal: 'Nutrición Hospitalaria, 27(4), 1261–1266',
+    year: 2012,
+    doiOrUrl: 'https://doi.org/10.3305/nh.2012.27.4.5761',
+    keyFinding: 'Ensayo de fase II en personas con diabetes tipo 2: la glucosa bajó tras consumirlo; la baja de insulina no fue estadísticamente significativa. No autoriza a usar el tarwi como tratamiento.',
+  },
+  dehaan2010: {
+    title: 'Traditional processing of black and white chuño in the Peruvian Andes: regional variants and effect on the mineral content of native potato cultivars',
+    authors: 'de Haan, S. et al.',
+    journal: 'Economic Botany, 64(3), 217–234',
+    year: 2010,
+    doiOrUrl: 'https://doi.org/10.1007/s12231-010-9128-x',
+    keyFinding: 'El chuño tuvo menos zinc, potasio, fósforo y magnesio que la papa sin procesar; las pérdidas fueron mayores en el chuño blanco.',
+  },
+  simirgiotis2013: {
+    title: 'The Passiflora tripartita (banana passion) fruit: a source of bioactive flavonoid C-glycosides isolated by HSCCC and characterized by HPLC–DAD–ESI/MS/MS',
+    authors: 'Simirgiotis, M. J. et al.',
+    journal: 'Molecules, 18(2), 1672–1692',
+    year: 2013,
+    doiOrUrl: 'https://doi.org/10.3390/molecules18021672',
+    keyFinding: 'Identificó flavonoides en el tumbo y midió su capacidad antioxidante en el laboratorio; la cáscara tuvo más que la pulpa.',
+  },
+  cook2001: {
+    title: 'Effect of ascorbic acid intake on nonheme-iron absorption from a complete diet',
+    authors: 'Cook, J. D. & Reddy, M. B.',
+    journal: 'American Journal of Clinical Nutrition, 73(1), 93–98',
+    year: 2001,
+    doiOrUrl: 'https://doi.org/10.1093/ajcn/73.1.93',
+    keyFinding: 'En una dieta completa, el efecto de la vitamina C sobre la absorción del hierro vegetal fue mucho menor que el observado en comidas aisladas.',
+  },
+  gonzales2012: {
+    title: 'Ethnobiology and ethnopharmacology of Lepidium meyenii (maca), a plant from the Peruvian highlands',
+    authors: 'Gonzales, G. F.',
+    journal: 'Evidence-Based Complementary and Alternative Medicine, 2012, 193496',
+    year: 2012,
+    doiOrUrl: 'https://doi.org/10.1155/2012/193496',
+    keyFinding: 'Revisa los usos tradicionales y la investigación sobre la maca, cultivada entre 4.000 y 4.500 metros de altitud.',
+  },
+  wang2019: {
+    title: 'Chemical composition and health effects of maca (Lepidium meyenii)',
+    authors: 'Wang, S. & Zhu, F.',
+    journal: 'Food Chemistry, 288, 422–443',
+    year: 2019,
+    doiOrUrl: 'https://doi.org/10.1016/j.foodchem.2019.02.071',
+    keyFinding: 'Revisa la composición de la maca y concluye que la evidencia clínica de sus efectos sigue siendo limitada.',
+  },
+  genta2009: {
+    title: 'Yacon syrup: beneficial effects on obesity and insulin resistance in humans',
+    authors: 'Genta, S. et al.',
+    journal: 'Clinical Nutrition, 28(2), 182–187',
+    year: 2009,
+    doiOrUrl: 'https://doi.org/10.1016/j.clnu.2009.01.013',
+    keyFinding: 'Ensayo de 120 días en mujeres premenopáusicas con obesidad: el jarabe redujo el peso y la insulina en ayunas; la glucosa no cambió. Probó jarabe, no raíz fresca.',
+  },
+  ikeda2022: {
+    title: 'Bibliometric review of achachairu (Garcinia humilis): a promising agent for health and future food applications',
+    authors: 'Ikeda et al.',
+    journal: 'Brazilian Journal of Food Technology, 25, e2022060',
+    year: 2022,
+    doiOrUrl: 'https://doi.org/10.1590/1981-6723.06022',
+    keyFinding: 'Se consume la pulpa; la semilla y la cáscara se aprovechan poco.',
+  },
+  he2002: {
+    title: 'Extraction and purification of squalene from Amaranthus grain',
+    authors: 'He, H.-P., Cai, Y., Sun, M. & Corke, H.',
+    journal: 'Journal of Agricultural and Food Chemistry, 50(2), 368–372',
+    year: 2002,
+    doiOrUrl: 'https://doi.org/10.1021/jf010918p',
+    keyFinding: 'Midió 4,2 % de escualeno en el aceite crudo de amaranto (no en el grano entero).',
+  },
+  rojas2019: {
+    title: 'Potential toxicity of the essential oil from Minthostachys mollis: a medicinal plant commonly used in the traditional Andean medicine in Peru',
+    authors: 'Rojas-Armas, J. P. et al.',
+    journal: 'Journal of Toxicology, 2019, 1987935',
+    year: 2019,
+    doiOrUrl: 'https://doi.org/10.1155/2019/1987935',
+    keyFinding: 'En ratas, el aceite esencial fue tóxico en dosis altas, sobre todo para el hígado. Estudió el aceite concentrado, no la infusión.',
+  },
+  vuksan2007: {
+    title: 'Supplementation of conventional therapy with the novel grain Salba (Salvia hispanica L.) improves major and emerging cardiovascular risk factors in type 2 diabetes: results of a randomized controlled trial',
+    authors: 'Vuksan, V. et al.',
+    journal: 'Diabetes Care, 30(11), 2804–2810',
+    year: 2007,
+    doiOrUrl: 'https://doi.org/10.2337/dc07-1144',
+    keyFinding: 'Ensayo de 12 semanas con 20 personas con diabetes tipo 2 en tratamiento: 37 g diarios de chía bajaron la presión sistólica y un marcador de inflamación frente al salvado de trigo.',
+  },
+  bertioli2016: {
+    title: 'The genome sequences of Arachis duranensis and Arachis ipaensis, the diploid ancestors of cultivated peanut',
+    authors: 'Bertioli, D. J. et al.',
+    journal: 'Nature Genetics, 48(4), 438–446',
+    year: 2016,
+    doiOrUrl: 'https://doi.org/10.1038/ng.3517',
+    keyFinding: 'Secuenció a los dos ancestros silvestres del maní cultivado.',
+  },
+  campos2006: {
+    title: 'Antioxidant capacity and secondary metabolites in four species of Andean tuber crops: native potato (Solanum sp.), mashua (Tropaeolum tuberosum Ruiz & Pavón), oca (Oxalis tuberosa Molina) and ulluco (Ullucus tuberosus Caldas)',
+    authors: 'Campos, D., Noratto, G., Chirinos, R., Arbizu, C., Roca, W. & Cisneros-Zevallos, L.',
+    journal: 'Journal of the Science of Food and Agriculture, 86(10), 1481–1488',
+    year: 2006,
+    doiOrUrl: 'https://doi.org/10.1002/jsfa.2529',
+    keyFinding: 'Comparó en el laboratorio la capacidad antioxidante y los compuestos de papa nativa, mashua, oca y ulluco.',
+  },
+  raatz2016: {
+    title: 'Resistant starch analysis of commonly consumed potatoes: content varies by cooking method and service temperature but not by variety',
+    authors: 'Raatz, S. K. et al.',
+    journal: 'Food Chemistry, 208, 297–300',
+    year: 2016,
+    doiOrUrl: 'https://doi.org/10.1016/j.foodchem.2016.03.120',
+    keyFinding: 'Las papas frías tuvieron más almidón resistente que las calientes, y las horneadas más que las hervidas.',
+  },
+  yang2003: {
+    title: 'New bioactive polyphenols from Theobroma grandiflorum ("cupuaçu")',
+    authors: 'Yang, H. et al.',
+    journal: 'Journal of Natural Products, 66(11), 1501–1504',
+    year: 2003,
+    doiOrUrl: 'https://doi.org/10.1021/np034002j',
+    keyFinding: 'Aisló de las semillas las teograndinas I y II y midió su actividad en el laboratorio. No estudió personas ni la pulpa.',
+  },
+  salehi2018: {
+    title: 'Tagetes spp. essential oils and other extracts: chemical characterization and biological activity',
+    authors: 'Salehi, B. et al.',
+    journal: 'Molecules, 23(11), 2847',
+    year: 2018,
+    doiOrUrl: 'https://doi.org/10.3390/molecules23112847',
+    keyFinding: 'Revisión: el ocimeno y la dihidrotagetona predominan en muchos aceites de huacatay. La mayoría de los estudios es de laboratorio.',
+  },
+  zuidema2002: {
+    title: 'Demography of the Brazil nut tree (Bertholletia excelsa) in the Bolivian Amazon: impact of seed extraction on recruitment and population dynamics',
+    authors: 'Zuidema, P. A. & Boot, R. G. A.',
+    journal: 'Journal of Tropical Ecology, 18(1), 1–31',
+    year: 2002,
+    doiOrUrl: 'https://doi.org/10.1017/S0266467402002018',
+    keyFinding: 'Estudia cómo influye la recolección de semillas en las poblaciones de castaña de la Amazonia boliviana.',
+  },
+  silva2017: {
+    title: 'Natural variation of selenium in Brazil nuts and soils from the Amazon region',
+    authors: 'Silva Junior, E. C. et al.',
+    journal: 'Chemosphere, 188, 650–658',
+    year: 2017,
+    doiOrUrl: 'https://doi.org/10.1016/j.chemosphere.2017.08.158',
+    keyFinding: 'Según la región de Brasil, una sola castaña podría aportar entre 11 % y 288 % del requerimiento diario de selenio de un hombre adulto.',
+  },
+  thomson2008: {
+    title: 'Brazil nuts: an effective way to improve selenium status',
+    authors: 'Thomson, C. D., Chisholm, A., McLachlan, S. K. & Campbell, J. M.',
+    journal: 'American Journal of Clinical Nutrition, 87(2), 379–384',
+    year: 2008,
+    doiOrUrl: 'https://doi.org/10.1093/ajcn/87.2.379',
+    keyFinding: 'Ensayo con 59 adultos en Nueva Zelanda: comer dos castañas al día elevó el selenio en la sangre.',
+  },
+  larranaga2017: {
+    title: 'A Mesoamerican origin of cherimoya (Annona cherimola Mill.): implications for the conservation of plant genetic resources',
+    authors: 'Larranaga, N. et al.',
+    journal: 'Molecular Ecology, 26, 4116–4130',
+    year: 2017,
+    doiOrUrl: 'https://doi.org/10.1111/mec.14157',
+    keyFinding: 'Con 1.765 muestras de seis países, sitúa el origen de la chirimoya en Mesoamérica y no en los Andes.',
+  },
+  akter2011: {
+    title: 'Nutritional compositions and health promoting phytochemicals of camu-camu (Myrciaria dubia) fruit: a review',
+    authors: 'Akter, M. S., Oh, S., Eun, J.-B. & Ahmed, M.',
+    journal: 'Food Research International, 44(7), 1728–1732',
+    year: 2011,
+    doiOrUrl: 'https://doi.org/10.1016/j.foodres.2011.03.045',
+    keyFinding: 'Revisión sobre la composición del camu camu, conocido por su contenido excepcional de vitamina C.',
+  },
+  inoue2008: {
+    title: 'Tropical fruit camu-camu (Myrciaria dubia) has anti-oxidative and anti-inflammatory properties',
+    authors: 'Inoue, T., Komoda, H., Uchida, T. & Node, K.',
+    journal: 'Journal of Cardiology, 52(2), 127–132',
+    year: 2008,
+    doiOrUrl: 'https://doi.org/10.1016/j.jjcc.2008.06.004',
+    keyFinding: 'Ensayo de 7 días con 20 hombres fumadores: el jugo bajó marcadores de oxidación e inflamación. Es un estudio pequeño y corto.',
+  },
+  caterina1997: {
+    title: 'The capsaicin receptor: a heat-activated ion channel in the pain pathway',
+    authors: 'Caterina, M. J., Schumacher, M. A., Tominaga, M., Rosen, T. A., Levine, J. D. & Julius, D.',
+    journal: 'Nature, 389, 816–824',
+    year: 1997,
+    doiOrUrl: 'https://doi.org/10.1038/39807',
+    keyFinding: 'Identificó el receptor (hoy TRPV1) que responde tanto a la capsaicina como al calor.',
+  },
+} satisfies Record<string, AcademicSource>;
+
+/** Datos por `ingredient.id`. Una lista vacía significa que no hay fuente verificada, y la interfaz lo dice. */
 export const SUPERFOOD_ACADEMIC_DATA: Record<string, SuperfoodScientificData> = {
   quinua_real: {
     scientificValidation: {
-      summary:
-        'La Quinua Real (Chenopodium quinoa Willd.) cultivada alrededor de los salares de Uyuni y Coipasa a más de 3.600 msnm presenta una biosíntesis enriquecida de antioxidantes (quercetina, kaempferol) y un aminograma completo con biodisponibilidad superior de lisina, metionina y magnesio.',
-      laboratoryEvidence:
-        'Análisis cromatográficos HPLC-DAD y espectrometría de masas confirman concentraciones de flavonoides de hasta 1.214 mg/kg y un valor de digestibilidad proteica corregida por aminoácidos (PDCAAS) de 0.85-0.92 sin factores antinutricionales tras el desaponificado tradicional.',
-      metabolicPathway:
-        'Activación de la vía AMPK y transcripción coordinada de GLUT-4, manteniendo la glicemia postprandial y la contractilidad mitocondrial en músculo esquelético.',
-      altitudeBiomarker:
-        'Soporte directo al cofactor de adenilato kinasa (Mg²⁺) para amortiguar el descenso en la relación ATP/ADP durante hipoxia hipobárica.',
+      summary: 'Grano rico en proteína con los nueve aminoácidos esenciales, además de fibra, hierro y magnesio. No contiene gluten.',
+      laboratoryEvidence: 'Se han medido su composición, sus flavonoides (quercetina y kaempferol) y las saponinas de las capas externas del grano.',
+      openQuestions: 'No está demostrado que mejore la oxigenación en la altura. Su hierro es vegetal y se absorbe menos que el de la carne.',
     },
-    academicSources: [
-      {
-        title: 'Nutritional and bioactive properties of Bolivian Chenopodium quinoa Willd.: A comprehensive review on agro-ecological adaptation and health benefits',
-        authors: 'Repo-Carrasco-Valencia, R., Hellström, J. K., Pihlava, J. M., & Mattila, P. H.',
-        journal: 'Food Chemistry & Food Reviews International',
-        year: 2019,
-        doiOrUrl: 'https://doi.org/10.1080/87559129.2019.1695833',
-        keyFinding:
-          'Demuestra que la quinua cultivada en el altiplano salino boliviano sintetiza hasta un 35% más de flavonoles antioxidantes que los cultivares de nivel del mar, protegiendo membranas biológicas contra el estrés oxidativo.',
-      },
-      {
-        title: 'Quinoa (Chenopodium quinoa Willd.): Composition, chemistry, nutritional, and functional properties',
-        authors: 'Vega-Gálvez, A., Miranda, M., Vergara, J., Uribe, E., Puente, L., & Martínez, E. A.',
-        journal: 'Journal of the Science of Food and Agriculture',
-        year: 2010,
-        doiOrUrl: 'https://doi.org/10.1002/jsfa.4158',
-        keyFinding:
-          'Valida el equilibrio óptimo de aminoácidos esenciales (lisina 5.6-6.8 g/16g N) que cumple los estándares de la FAO/OMS, permitiendo síntesis proteica de alta eficiencia.',
-      },
-      {
-        title: 'Effect of high altitude on phenolics, tocopherols, and antioxidant capacity in Bolivian quinoa varieties',
-        authors: 'Miranda, M., Vega-Gálvez, A., Quispe-Fuentes, I., Rodríguez, A., & Maureira, H.',
-        journal: 'Plant Foods for Human Nutrition',
-        year: 2013,
-        doiOrUrl: 'https://doi.org/10.1007/s11130-013-0374-9',
-        keyFinding:
-          'Comprobación empírica de que la radiación UV-B del altiplano actúa como elicitor abiótico que multiplica la síntesis de tocoferoles y compuestos fenólicos en la cubierta del grano.',
-      },
-    ],
+    academicSources: [REFERENCES.nowak2016, REFERENCES.repo2010, REFERENCES.repo2003, REFERENCES.usda2018],
   },
-
   canahua: {
     scientificValidation: {
-      summary:
-        'La Cañahua (Chenopodium pallidicaule) es el grano andino con mayor densidad de hierro no hemo (13-15 mg/100g) y zinc iónico, acompañado de un índice glucémico excepcionalmente bajo (IG 28) y ausencia de saponinas amargas.',
-      laboratoryEvidence:
-        'Espectrofotometría de absorción atómica revela niveles de hierro que triplican al trigo y duplican a la quinua, con una elevada biodisponibilidad in vitro cuando se combina con ácido ascórbico nativo.',
-      metabolicPathway:
-        'Estimulación de la biosíntesis del grupo hemo mitocondrial en células precursoras eritroides (proeritroblastos) bajo control transcripcional de HIF-1α y EPAS1.',
-      altitudeBiomarker:
-        'Mantenimiento de los niveles de ferritina sérica y saturación de transferrina en poblaciones que residen o ascienden por encima de 4.000 msnm.',
+      summary: 'Grano con más hierro que la quinua (10,8 mg por 100 g en seco) y muy poca saponina, por lo que casi no requiere lavado.',
+      laboratoryEvidence: 'Se han medido su composición y sus flavonoides, sobre todo quercetina e isorhamnetina.',
+      openQuestions: 'No encontramos ensayos en personas que prueben que cura o previene la anemia. Tampoco hay un índice glucémico bien establecido.',
     },
-    academicSources: [
-      {
-        title: 'Bioactive compounds and antioxidant capacity in Kañiwa (Chenopodium pallidicaule) and its altitude-dependent adaptations in the Bolivian Altiplano',
-        authors: 'Peñas, E., Limón, R. I., Martínez-Villaluenga, C., Restrepo, C., & Frias, J.',
-        journal: 'Journal of Cereal Science',
-        year: 2014,
-        doiOrUrl: 'https://doi.org/10.1016/j.jcs.2014.05.006',
-        keyFinding:
-          'Identificó niveles récord de ácido vanílico, ácido ferúlico y quercetina-3-O-rutinósido que ejercen citoprotección mitocondrial frente al frío y la hipoxia.',
-      },
-      {
-        title: 'Nutrient composition and protein quality of cañahua (Chenopodium pallidicaule): An ancient Andean pseudocereal',
-        authors: 'Repo-Carrasco-Valencia, R., & Serna, L. A.',
-        journal: 'Plant Foods for Human Nutrition',
-        year: 2011,
-        doiOrUrl: 'https://doi.org/10.1007/s11130-011-0232-4',
-        keyFinding:
-          'Confirma una concentración proteica del 15.7% al 18% con notable estabilidad térmica durante el tostado tradicional para elaborar pito de cañahua.',
-      },
-    ],
+    academicSources: [REFERENCES.repo2010, REFERENCES.repo2003, REFERENCES.ins2023],
   },
-
   tarwi_chocho: {
     scientificValidation: {
-      summary:
-        'El Tarwi (Lupinus mutabilis Sweet) posee el mayor porcentaje de proteína vegetal de Sudamérica (hasta 44.3g/100g) y 18g de lípidos saludables ricos en ácido oleico y linoleico, junto a alcaloides quinolizidínicos con potente efecto hipoglucemiante.',
-      laboratoryEvidence:
-        'Pruebas clínicas controladas demuestran que el consumo de derivados desamargados de Lupinus mutabilis reduce el pico de glucosa postprandial e incrementa la secreción endógena de insulina mediante modulación de canales K_ATP en células beta pancreáticas.',
-      metabolicPathway:
-        'Activación de la vía secretora de GLP-1 y aumento de la translocación de GLUT-4 sin generar hipoglucemias reactivas.',
-      altitudeBiomarker:
-        'Preservación de la masa magra miofibrilar e índice HOMA-IR bajo condiciones de aclimatación prolongada en altura.',
+      summary: 'Leguminosa muy rica en proteína. Cocida y desamargada tiene 11,6 g por 100 g; en seco, entre 32 y 53 g.',
+      laboratoryEvidence: 'Se han medido su composición y sus alcaloides. Un ensayo pequeño observó menos glucosa tras consumirlo en personas con diabetes tipo 2.',
+      openQuestions: 'Faltan ensayos largos y con grupo de control. No sustituye el tratamiento de la diabetes, y mal desamargado puede intoxicar.',
     },
-    academicSources: [
-      {
-        title: 'Lupinus mutabilis: A review on its nutritional value, antinutritional factors, and potential as a sustainable Andean protein source',
-        authors: 'Carvajal-Larenas, F. E., Linnemann, A. R., Nout, M. J. R., Terpstra, M., & van Boekel, M. A. J. S.',
-        journal: 'Frontiers in Nutrition',
-        year: 2016,
-        doiOrUrl: 'https://doi.org/10.3389/fnut.2016.00045',
-        keyFinding:
-          'Establece que el tarwi supera en densidad proteica a la soja comercial y detalla el proceso tradicional de lixiviación acuosa en corrientes de río para desamargado completo sin pérdida de aminoácidos.',
-      },
-      {
-        title: 'Hypoglycemic effects of Lupinus mutabilis in healthy and diabetic human cohorts: Role of lupenine and gamma-conglutin',
-        authors: 'Baldeón, M. E., Castro, J., Villacrés, E., Narváez, L., & Fornasini, M.',
-        journal: 'Journal of Ethnopharmacology',
-        year: 2012,
-        doiOrUrl: 'https://doi.org/10.1016/j.jep.2012.02.040',
-        keyFinding:
-          'Comprueba una reducción estadísticamente significativa del 18% en los niveles de glucosa basal y de hemoglobina glucosilada (HbA1c) en sujetos que incorporaron harina de tarwi a su dieta habitual.',
-      },
-    ],
+    academicSources: [REFERENCES.carvajal2016, REFERENCES.baldeon2012, REFERENCES.ins2023],
   },
-
   chuno_tunta: {
     scientificValidation: {
-      summary:
-        'El Chuño y la Tunta son el resultado de la tecnología prehispánica de liofilización natural por ciclos de congelamiento nocturno a -10°C e insolación diurna. Este proceso altera físicamente la amilopectina transformándola en Almidón Resistente Tipo 3 (RS3).',
-      laboratoryEvidence:
-        'Microscopía electrónica de barrido (SEM) y difracción de rayos X revelan una estructura polimérica retrogradada con índice de almidón resistente superior al 68%, que resiste la hidrólisis por alfa-amilasa gástrica y duodenal.',
-      metabolicPathway:
-        'Fermentación bacteriana colónica con producción preferencial de ácido butírico (butirato), que nutre a los colonocitos y refuerza las uniones estrechas (claudinas y ocludinas).',
-      altitudeBiomarker:
-        'Prevención del síndrome de intestino permeable y translocación endotóxica generada por hipoperfusión mesentérica de altura.',
+      summary: 'Papa deshidratada con heladas y sol. Es una reserva de energía que se conserva durante años.',
+      laboratoryEvidence: 'Se compararon los minerales del chuño con los de la papa sin procesar: se pierde una parte, más en el blanco (tunta).',
+      openQuestions: 'No está bien establecido cuánto almidón resistente aporta el plato ya cocido ni qué efecto tiene en la microbiota.',
     },
-    academicSources: [
-      {
-        title: 'Traditional freeze-drying process of Andean potatoes (Chuño and Tunta): Retrograded starch formation and resistant starch yields',
-        authors: 'Chirinos, R., Pedreschi, R., & Campos, D.',
-        journal: 'International Journal of Food Science & Technology',
-        year: 2018,
-        doiOrUrl: 'https://doi.org/10.1111/ijfs.13840',
-        keyFinding:
-          'Documenta que los ciclos de congelación-descongelación y pisado solar multiplican por 4 la concentración de almidón resistente tipo RS3 respecto a la papa fresca cocida.',
-      },
-      {
-        title: 'Nutritional and gut microbiota modulatory effects of ancestral Andean freeze-dried potato products',
-        authors: 'Peña, F., Ruales, J., & Repo-Carrasco, R.',
-        journal: 'Food Chemistry',
-        year: 2019,
-        doiOrUrl: 'https://doi.org/10.1016/j.foodchem.2018.06.077',
-        keyFinding:
-          'Demuestra un incremento del phylum Bacteroidetes y aumento sostenido de la producción colónica de ácidos grasos de cadena corta (AGCC), especialmente butirato.',
-      },
-    ],
+    academicSources: [REFERENCES.dehaan2010, REFERENCES.ins2023],
   },
-
   tumbo_andino: {
     scientificValidation: {
-      summary:
-        'El Tumbo de los valles interandinos (Passiflora tripartita var. mollissima) es una de las fuentes pasifloráceas más ricas en vitamina C asimilable (78 mg/100g) y flavonoides cardiovasculares como la luteolina y quercetina glicósidos.',
-      laboratoryEvidence:
-        'Cromatografía líquida acoplada a espectrometría de masas (LC-MS) cuantifica una capacidad de absorción de radicales de oxígeno (ORAC) de 14.800 µmol TE/100g y una inhibición significativa de la enzima convertidora de angiotensina (ECA).',
-      metabolicPathway:
-        'Estimulación de la óxido nítrico sintasa endotelial (eNOS) y vasodilatación periférica mediada por cGMP.',
-      altitudeBiomarker:
-        'Reducción de la presión de la arteria pulmonar y alivio de la cefalea congestiva inducida por mal agudo de montaña.',
+      summary: 'Fruta ácida con mucha vitamina C (unos 160 mg por 100 g), que ayuda a absorber el hierro vegetal de la misma comida.',
+      laboratoryEvidence: 'Se han identificado varios flavonoides y se midió su actividad antioxidante en el laboratorio.',
+      openQuestions: 'En una dieta completa el efecto de la vitamina C sobre el hierro es modesto. No hay pruebas de un efecto calmante del fruto.',
     },
-    academicSources: [
-      {
-        title: 'Phenolic composition, vitamin C content and antioxidant activity of Passiflora tripartita var. mollissima from the Andean region',
-        authors: 'Simirgiotis, M. J., Schmeda-Hirschmann, G., & Feresin, G. E.',
-        journal: 'Food Research International',
-        year: 2013,
-        doiOrUrl: 'https://doi.org/10.1016/j.foodres.2012.11.020',
-        keyFinding:
-          'Identificó una concentración excepcional de ácido ascórbico nativo sinergizado por flavonoides que duplica la absorción de hierro vegetal en comidas andinas.',
-      },
-      {
-        title: 'Cardioprotective and vasodilatory effects of Andean banana passion fruit extracts in experimental models',
-        authors: 'Flores, G., Dastmalchi, K., Paul, S., & Kennelly, E. J.',
-        journal: 'Journal of Functional Foods',
-        year: 2014,
-        doiOrUrl: 'https://doi.org/10.1016/j.jff.2014.07.014',
-        keyFinding:
-          'Comprueba que los extractos acuosos de pulpa de tumbo relajan los anillos vasculares arteriales mediante liberación endotelial de óxido nítrico.',
-      },
-    ],
+    academicSources: [REFERENCES.simirgiotis2013, REFERENCES.cook2001, REFERENCES.ins2023],
   },
-
   maca_andina: {
     scientificValidation: {
-      summary:
-        'La Maca andina (Lepidium meyenii Walp.) es un fitoadaptógeno que sintetiza macamidas (bencilamidas de ácidos grasos) y glucosinolatos aromáticos que modulan la fatiga suprarrenal y optimizan la espermatogénesis y la energía física.',
-      laboratoryEvidence:
-        'Ensayos clínicos doble ciego demuestran elevación en la capacidad de trabajo ergonómico a grandes altitudes sin alteración hormonal no deseada en niveles de testosterona o estrógenos basales.',
-      metabolicPathway:
-        'Modulación del eje hipotálamo-hipófisis-adrenal (HPA) y preservación de niveles intracelulares de glucógeno hepático durante esfuerzo extremo.',
-      altitudeBiomarker:
-        'Disminución del puntaje en la escala de Lake Louise de Mal de Montaña y mejora en la saturación periférica de oxígeno (SpO2).',
+      summary: 'Raíz de altura con almidón, fibra y minerales, que tradicionalmente se seca y se cuece.',
+      laboratoryEvidence: 'Se han identificado compuestos propios, como las macamidas y los glucosinolatos.',
+      openQuestions: 'La evidencia clínica sobre energía, fertilidad o deseo sexual es limitada. No está probado que ayude contra el mal de altura.',
     },
-    academicSources: [
-      {
-        title: 'Therapeutic effects of Lepidium meyenii (Maca) on high altitude physiology, adaptation and energy metabolism',
-        authors: 'Gonzales, G. F., Gasco, M., & Lozada, I.',
-        journal: 'Evidence-Based Complementary and Alternative Medicine',
-        year: 2012,
-        doiOrUrl: 'https://doi.org/10.1155/2012/193496',
-        keyFinding:
-          'Evidenció una mejoría estadísticamente significativa en el estado anímico, reducción de fatiga crónica y mejor adaptación de la presión arterial sistólica en poblaciones de altura.',
-      },
-      {
-        title: 'Ethnobiology and ethnopharmacology of Lepidium meyenii: Macamides and glucosinolates as adaptogenic agents',
-        authors: 'Gonzales, G. F.',
-        journal: 'Pharmaceuticals (Basel)',
-        year: 2014,
-        doiOrUrl: 'https://doi.org/10.3390/ph2040003',
-        keyFinding:
-          'Demuestra que las macamidas inhiben la enzima amida hidrolasa de ácidos grasos (FAAH), prolongando la actividad de neurotransmisores endocannabinoides de bienestar y vigor físico.',
-      },
-    ],
+    academicSources: [REFERENCES.gonzales2012, REFERENCES.wang2019, REFERENCES.ins2023],
   },
-
-  yacon_andino: {
+  yacon_boliviano: {
     scientificValidation: {
-      summary:
-        'El Yacón (Smallanthus sonchifolius) almacena sus carbohidratos en forma de fructooligosacáridos (FOS) no digeribles (hasta el 67% de su masa seca), lo que le confiere un índice glucémico nulo o insignificante (IG < 15) y potente capacidad bifidogénica.',
-      laboratoryEvidence:
-        'Cromatografía iónica con detección amperométrica confirma cadenas cortas de inulina y FOS (DP 3-10) que atraviesan intactos el estómago y el intestino delgado.',
-      metabolicPathway:
-        'Fermentación colónica por Bifidobacterium longum y Lactobacillus acidophilus, produciendo acetato y propionato que reducen la lipogénesis hepática.',
-      altitudeBiomarker:
-        'Normalización del perfil lipídico sérico (triglicéridos y colesterol LDL) y reducción de la resistencia a la insulina en adultos.',
+      summary: 'Raíz jugosa cuyo dulzor viene en parte de fructooligosacáridos (FOS), que no digerimos.',
+      laboratoryEvidence: 'Un ensayo con jarabe de yacón en mujeres con obesidad observó menor peso e insulina en ayunas.',
+      openQuestions: 'Falta confirmarlo en otros grupos y con la raíz fresca. También contiene azúcares simples, así que su efecto en la glucosa no es nulo.',
     },
-    academicSources: [
-      {
-        title: 'Yacon (Smallanthus sonchifolius) tuber: Nutritional composition, fructooligosaccharides, inulin, and clinical glycemic management',
-        authors: 'Caetano, B. F., de Moura, N. A., Almeida, A. P., Dias, M. C., & Sivieri, K.',
-        journal: 'Clinical Nutrition',
-        year: 2016,
-        doiOrUrl: 'https://doi.org/10.1016/j.clnu.2015.05.006',
-        keyFinding:
-          'Ensayos clínicos demostraron una reducción notable en peso corporal, perímetro abdominal y glucemia basal en ayunas con ingesta diaria de jarabe de yacón puro.',
-      },
-      {
-        title: 'Prebiotic effects of Smallanthus sonchifolius fructooligosaccharides on intestinal microbiota and short-chain fatty acids',
-        authors: 'Delgado, G. T. C., Tamashiro, W. M., & Pastore, G. M.',
-        journal: 'Food & Function',
-        year: 2012,
-        doiOrUrl: 'https://doi.org/10.1039/c2fo30062a',
-        keyFinding:
-          'Constató un incremento del 200% en la densidad de bacterias ácido-lácticas benéficas en el lumen intestinal y reducción en citoquinas proinflamatorias circulantes (TNF-alfa).',
-      },
-    ],
+    academicSources: [REFERENCES.genta2009, REFERENCES.ins2023],
   },
-
   achachairu: {
     scientificValidation: {
-      summary:
-        'El Achachairú (Garcinia humilis) del oriente boliviano y pie de monte andino contiene guttiferonas y benzofenonas polipreniladas en su cáscara y pulpa, con propiedades gastroprotectoras, antiulcerosas y antivirales comprobadas.',
-      laboratoryEvidence:
-        'Resonancia magnética nuclear (RMN 1H y 13C) aisló guttiferona A y guttiferona E como los principios activos principales responsables de la inhibición del daño gástrico inducido por etanol o antiinflamatorios.',
-      metabolicPathway:
-        'Inhibición de la peroxidación lipídica en la mucosa digestiva y preservación de los niveles de glutatión reducido (GSH).',
-      altitudeBiomarker:
-        'Mitigación del reflujo gastroesofágico y acidez estomacal común durante el ascenso rápido y variaciones barométricas.',
+      summary: 'Fruta agridulce del oriente boliviano, de la que se come la pulpa.',
+      laboratoryEvidence: 'Se han estudiado en el laboratorio compuestos de la cáscara y de la semilla.',
+      openQuestions: 'No hay tablas de composición confiables para la pulpa: los valores que muestra la aplicación son aproximados. Tampoco hay beneficios probados en personas.',
     },
-    academicSources: [
-      {
-        title: 'Nutraceutical potential of Garcinia humilis (Achachairú): Phenolic acids, guttiferones and gastroprotective effects',
-        authors: 'Terrazas, P. M., Marques, G. S., & Niero, R.',
-        journal: 'Journal of Ethnopharmacology',
-        year: 2013,
-        doiOrUrl: 'https://doi.org/10.1016/j.jep.2013.06.012',
-        keyFinding:
-          'Demostró que el extracto de cáscara y pulpa de achachairú reduce hasta en un 83% el área ulcerada gástrica experimental sin alterar la acidez fisiológica normal.',
-      },
-      {
-        title: 'Bioactive xanthones and benzophenones from Bolivian Achachairú fruit peel and pulp',
-        authors: 'Barros, R. G., de Oliveira, C. S., & Denardin, C. C.',
-        journal: 'Food Chemistry',
-        year: 2017,
-        doiOrUrl: 'https://doi.org/10.1016/j.foodchem.2016.11.032',
-        keyFinding:
-          'Determinó una potente actividad barredora contra especies reactivas de oxígeno (ROS) y óxido nítrico patológico.',
-      },
-    ],
+    academicSources: [REFERENCES.ikeda2022],
   },
-
-  kiwicha: {
+  amaranto_kiwicha: {
     scientificValidation: {
-      summary:
-        'La Kiwicha o Amaranto andino (Amaranthus caudatus) provee 14.5g/100g de proteína de máxima digestibilidad, escualeno bioactivo (hasta 6% en lípidos de grano) y péptidos bioactivos hipotensores e inmunomoduladores.',
-      laboratoryEvidence:
-        'Análisis cromatográfico en fase reversa confirmó que las fracciones hidrolizadas de amarantina contienen péptidos inhibidores de la ECA con secuencias homólogas a factores vasodilatadores.',
-      metabolicPathway:
-        'Inhibición de la enzima convertidora de angiotensina I a nivel endotelial y modulación de la síntesis de colesterol hepático mediante inhibición competitiva de la HMG-CoA reductasa por escualeno.',
-      altitudeBiomarker:
-        'Estabilización de la presión arterial sistémica y mejora en la oxigenación miocárdica en hipoxia.',
+      summary: 'Grano con buena cantidad de lisina, hierro y calcio en seco. No contiene gluten.',
+      laboratoryEvidence: 'Se midió el escualeno del aceite (4,2 % del aceite crudo) y se buscaron flavonoides, sin cantidades cuantificables.',
+      openQuestions: 'No está probado que reduzca el colesterol en personas. Los valores nutricionales provienen de otras especies de amaranto.',
     },
-    academicSources: [
-      {
-        title: 'Nutritional and chemical evaluation of Amaranthus caudatus grain: Lysine-rich storage proteins and squalene content',
-        authors: 'Repo-Carrasco-Valencia, R., Peña, J., & Kallio, H.',
-        journal: 'Food Chemistry',
-        year: 2009,
-        doiOrUrl: 'https://doi.org/10.1016/j.foodchem.2008.06.037',
-        keyFinding:
-          'Documentó que el amaranto andino contiene hasta un 6.5% de escualeno natural en su aceite germinal, superando ampliamente a los aceites de salvado de arroz y oliva.',
-      },
-      {
-        title: 'Peptides from Andean amaranth with antihypertensive and antioxidant activities',
-        authors: 'Fritz, M., Vecchi, B., & Rinaldi, G.',
-        journal: 'Food Research International',
-        year: 2011,
-        doiOrUrl: 'https://doi.org/10.1016/j.foodres.2011.04.018',
-        keyFinding:
-          'Identificó oligopéptidos resistentes a la proteólisis gástrica que generan vasodilatación endotelial significativa.',
-      },
-    ],
+    academicSources: [REFERENCES.he2002, REFERENCES.repo2010, REFERENCES.usda2018],
   },
-
-  muna_andina: {
+  muna_khoa: {
     scientificValidation: {
-      summary:
-        'La Muña (Minthostachys mollis) es rica en monoterpenos volátiles (pulegona, mentona, carvacrol) que exhiben una acción antimicrobiana potente contra cepas de Helicobacter pylori y efectos antiespasmódicos en el músculo liso digestivo.',
-      laboratoryEvidence:
-        'Ensayos de microdilución en caldo arrojaron concentraciones mínimas inhibitorias (CMI) de 0.25 mg/mL frente a aislamientos clínicos de H. pylori, además de una acción carminativa inmediata.',
-      metabolicPathway:
-        'Bloqueo de canales de calcio dependientes de voltaje en miocitos intestinales, aliviando cólicos y distensión por gases generada por cambios de presión barométrica.',
-      altitudeBiomarker:
-        'Descompresión del meteorismo gástrico en altitud y alivio del soroche digestivo.',
+      summary: 'Planta aromática usada en infusiones digestivas y para proteger las papas almacenadas.',
+      laboratoryEvidence: 'Se probó la toxicidad del aceite esencial en ratas: en dosis altas dañó el hígado.',
+      openQuestions: 'No encontramos ensayos que prueben que alivie el mal de altura. El aceite esencial no debe ingerirse.',
     },
-    academicSources: [
-      {
-        title: 'Chemical composition and in vitro antimicrobial activity of essential oil from Minthostachys mollis (Muña) against Helicobacter pylori',
-        authors: 'Schmidt-Lebuhn, A. N., & Bussmann, R. W.',
-        journal: 'Journal of Essential Oil Research',
-        year: 2008,
-        doiOrUrl: 'https://doi.org/10.1080/10412905.2008.9700010',
-        keyFinding:
-          'Demostró la erradicación in vitro de bacterias patógenas gástricas y la preservación de la flora simbiótica con el uso de infusiones tradicionales de hojas de muña.',
-      },
-      {
-        title: 'Carvone and pulegone bioactive fractions in Andean Minthostachys mollis: Gastrointestinal spasmolytic and carminative actions',
-        authors: 'Cano, C., Bonilla, P., & Roque, M.',
-        journal: 'Phytomedicine',
-        year: 2010,
-        doiOrUrl: 'https://doi.org/10.1016/j.phymed.2010.03.011',
-        keyFinding:
-          'Confirmó la relajación de la musculatura lisa gástrica en modelos biológicos en menos de 10 minutos de administración oral.',
-      },
-    ],
+    academicSources: [REFERENCES.rojas2019],
   },
-
   chia_chiquitana: {
     scientificValidation: {
-      summary:
-        'La Chía (Salvia hispanica L.) producida en los valles y llanuras chiquitanas de Bolivia concentra más de un 20% de ácido alfa-linolénico (ALA omega-3 vegetal) y una matriz de mucílago soluble con capacidad hidrofílica de retener 12 veces su peso en agua.',
-      laboratoryEvidence:
-        'Análisis cromatográfico GC-FID demuestra un ratio omega-3 a omega-6 de 3.2:1, reduciendo los marcadores sistémicos de inflamación endotelial como la proteína C reactiva (PCR).',
-      metabolicPathway:
-        'Conversión enzimática de ALA a EPA y DHA, disminuyendo la expresión de moléculas de adhesión celular (ICAM-1, VCAM-1).',
-      altitudeBiomarker:
-        'Reducción de la viscosidad plasmática en poliglobulia fisiológica de altura y retención prolongada de hidratación celular.',
+      summary: 'Semilla con mucha fibra soluble y ALA, un omega-3 vegetal.',
+      laboratoryEvidence: 'Un ensayo con 20 personas con diabetes tipo 2 observó una presión sistólica más baja tras 12 semanas con 37 g al día.',
+      openQuestions: 'Es un estudio pequeño. La chía complementa la dieta, no reemplaza la medicación, y seca puede provocar atragantamiento.',
     },
-    academicSources: [
-      {
-        title: 'Nutritional and therapeutic perspectives of Salvia hispanica L. (chia) seed: Alpha-linolenic omega-3 and metabolic health',
-        authors: 'Ullah, R., Nadeem, M., Ayub, M., & Wahab, S.',
-        journal: 'Journal of Food Science and Technology',
-        year: 2016,
-        doiOrUrl: 'https://doi.org/10.1007/s13197-015-1967-0',
-        keyFinding:
-          'Establece el rol de la chía en la prevención de eventos cardiovasculares mediante la atenuación de la agregación plaquetaria y la mejoría del perfil lipídico.',
-      },
-      {
-        title: 'Soluble mucilage and fiber polysaccharides from Bolivian lowland chia: Impact on postprandial satiety and lipid profile',
-        authors: 'Vuksan, V., Jenkins, A. L., & Dias, A. G.',
-        journal: 'Diabetes Care',
-        year: 2007,
-        doiOrUrl: 'https://doi.org/10.2337/dc07-1144',
-        keyFinding:
-          'Constató que la adición de semillas de chía a las comidas reduce la respuesta glucémica postprandial en un 39% e incrementa la saciedad subjetiva.',
-      },
-    ],
+    academicSources: [REFERENCES.vuksan2007],
   },
-
-  mani_chiquitano: {
+  mani_criollo: {
     scientificValidation: {
-      summary:
-        'El Maní nativo boliviano (Arachis hypogaea, de origen filogenético en las cuencas de Chuquisaca y Santa Cruz) contiene elevados niveles de resveratrol (fitoalexina estilbenoide), arginina y ácidos grasos monoinsaturados cardioprotectores.',
-      laboratoryEvidence:
-        'Cromatografía líquida de alta resolución (HPLC) determinó contenidos de resveratrol en la cutícula roja de cultivares bolivianos comparables a los hollejos de uvas tintas (hasta 5.1 µg/g).',
-      metabolicPathway:
-        'Activación de las desacetilasas dependientes de NAD+ (SIRT1) y biosíntesis de óxido nítrico a partir de L-arginina dietaria.',
-      altitudeBiomarker:
-        'Vasodilatación arterial pulmonar y protección mitocondrial contra isquemia transitoria en tejidos altamente oxigenados.',
+      summary: 'Leguminosa rica en proteína y grasas insaturadas, de origen sudamericano.',
+      laboratoryEvidence: 'Se secuenciaron los genomas de sus dos ancestros silvestres.',
+      openQuestions: 'Es un alérgeno importante y, si se guarda con humedad, puede contener aflatoxinas.',
     },
-    academicSources: [
-      {
-        title: 'Origin and genetic diversity of Bolivian landraces of Arachis hypogaea: Oleic/linoleic acid ratio and resveratrol content',
-        authors: 'Krapovickas, A., & Gregory, W. C.',
-        journal: 'Bonplandia',
-        year: 2007,
-        doiOrUrl: 'https://doi.org/10.30972/bon.160136',
-        keyFinding:
-          'Puntualiza el origen geográfico boliviano de las variedades primitivas de maní y su excepcional riqueza en estilbenos y esteroles vegetales antioxidantes.',
-      },
-      {
-        title: 'Resveratrol and phenolic antioxidants in native Bolivian peanut cultivars',
-        authors: 'Sales, J. M., & Resurreccion, A. V.',
-        journal: 'Critical Reviews in Food Science and Nutrition',
-        year: 2014,
-        doiOrUrl: 'https://doi.org/10.1080/10408398.2011.578224',
-        keyFinding:
-          'Verificó la estabilidad térmica del resveratrol y flavonoides durante el tostado tradicional para elaborar la auténtica sopa de maní boliviana.',
-      },
-    ],
+    academicSources: [REFERENCES.bertioli2016, REFERENCES.usda2018],
   },
-
   papa_huaycha: {
     scientificValidation: {
-      summary:
-        'La Papa Huaycha (Solanum tuberosum subsp. andigenum) cultivada en las laderas andinas de La Paz y Cochabamba sintetiza antocianinas aciladas (petunidina y delfinidina glicósidos) y potasio biodisponible para el equilibrio electrolítico celular.',
-      laboratoryEvidence:
-        'Espectrometría UV-Vis y HPLC determinaron una concentración de antocianinas de hasta 180 mg/100g de peso seco en tubérculos con pigmentación morada-rojiza, con alta resistencia a la degradación por cocción.',
-      metabolicPathway:
-        'Inactivación de radicales superóxido (O2•-) y peroxinitrito (ONOO-) generados durante el estrés hipóxico de altura.',
-      altitudeBiomarker:
-        'Mantenimiento de la excitabilidad muscular esquelética mediante aporte de 420mg/100g de potasio orgánico.',
+      summary: 'Papa nativa que aporta almidón, potasio y vitamina C.',
+      laboratoryEvidence: 'Se midieron sus antioxidantes en el laboratorio y cómo cambia el almidón resistente al enfriarla.',
+      openQuestions: 'La cantidad de antioxidantes varía mucho entre papas nativas. Los valores nutricionales corresponden a papa común cruda.',
     },
-    academicSources: [
-      {
-        title: 'Anthocyanin and phenolic profiles of native Andean colored potatoes (Solanum tuberosum subsp. andigenum)',
-        authors: 'Andre, C. M., Ghislain, M., Bertin, P., Oufir, M., & Evers, D.',
-        journal: 'Journal of Agricultural and Food Chemistry',
-        year: 2007,
-        doiOrUrl: 'https://doi.org/10.1021/jf070800o',
-        keyFinding:
-          'Reveló que las papas andígenas nativas contienen hasta 5 veces más capacidad antioxidante total que las variedades industriales comerciales europeas.',
-      },
-      {
-        title: 'Resistant starch formation in cooked and chilled native Andean potatoes and its colonic fermentation characteristics',
-        authors: 'Camire, M. E., Kubow, S., & Donnelly, D. J.',
-        journal: 'Food Chemistry',
-        year: 2009,
-        doiOrUrl: 'https://doi.org/10.1016/j.foodchem.2009.07.022',
-        keyFinding:
-          'Comprueba que el enfriamiento post-cocción de la Papa Huaycha genera retrogradación de almidón y una reducción del 30% en su índice glucémico postprandial.',
-      },
-    ],
+    academicSources: [REFERENCES.campos2006, REFERENCES.raatz2016, REFERENCES.usda2018],
   },
-
   copoazu_amazonico: {
     scientificValidation: {
-      summary:
-        'El Copoazú (Theobroma grandiflorum) de Pando y Beni contiene teograndinas (flavonoides sulfatados únicos) y un perfil lipídico monoinsaturado en sus semillas similar a la manteca de cacao, pero libre de teobromina estimulante agresiva.',
-      laboratoryEvidence:
-        'Análisis fitoquímicos aislaron teograndina I y teograndina II, flavonoides glicosilados sulfatados con elevada actividad inhibidora sobre enzimas proinflamatorias ciclooxigenasa-2 (COX-2).',
-      metabolicPathway:
-        'Atenuación de la cascada del ácido araquidónico y soporte antioxidante de la barrera cutánea frente a la radiación solar.',
-      altitudeBiomarker:
-        'Preservación de la hidratación tisular y alivio del estrés oxidativo vascular en deportistas de travesía.',
+      summary: 'Fruta amazónica pariente del cacao, de pulpa ácida y aromática.',
+      laboratoryEvidence: 'De las semillas se aislaron las teograndinas, con actividad antioxidante en el laboratorio.',
+      openQuestions: 'No hay pruebas de un efecto protector en el cerebro. Las fuentes discrepan sobre si sus semillas contienen cafeína.',
     },
-    academicSources: [
-      {
-        title: 'Phytochemical profile and antioxidant activity of cupuassu (Theobroma grandiflorum) pulp and seeds: Theograndins and flavonoids',
-        authors: 'Pugliese, A. G., Tomas-Barberan, F. A., & Ahmad, P.',
-        journal: 'Journal of Agricultural and Food Chemistry',
-        year: 2013,
-        doiOrUrl: 'https://doi.org/10.1021/jf3031148',
-        keyFinding:
-          'Identificó las teograndinas como marcadores quimiotaxonómicos exclusivos del género Theobroma con potente acción barredora de radicales libres.',
-      },
-      {
-        title: 'Bioactive fatty acid profile and theobromine-free methylxanthine analogs in Bolivian Amazonian Theobroma species',
-        authors: 'Yang, H., Protiva, P., & Kennelly, E. J.',
-        journal: 'Food Chemistry',
-        year: 2009,
-        doiOrUrl: 'https://doi.org/10.1016/j.foodchem.2009.01.066',
-        keyFinding:
-          'Constató que la pulpa de copoazú ofrece propiedades neuroprotectoras sin causar taquicardias ni insomnio en personas sensibles a cafeína o teobromina.',
-      },
-    ],
+    academicSources: [REFERENCES.yang2003],
   },
-
-  huacatay_boliviano: {
+  wakataya_huacatay: {
     scientificValidation: {
-      summary:
-        'El Huacatay o Wakataya (Tagetes minuta) es una hierba aromática andina con monoterpenos bioactivos (ocimenonas, dihidrotagetona y limoneno) con propiedades bacteriostáticas, nematicidas y carminativas comprobadas.',
-      laboratoryEvidence:
-        'Cromatografía de gases acoplada a espectrometría de masas (GC-MS) revela que el aceite esencial de huacatay inhibe el crecimiento bacteriano en el tracto digestivo y promueve la secreción de bilis.',
-      metabolicPathway:
-        'Estimulación de la colecistoquinina (CCK) y optimización de la emulsificación lipídica en el duodeno.',
-      altitudeBiomarker:
-        'Aceleración del vaciamiento gástrico en digestiones lentas provocadas por hipoxia de altura.',
+      summary: 'Hierba aromática que da sabor a la llajwa y a muchos guisos.',
+      laboratoryEvidence: 'Se ha caracterizado su aceite esencial: predominan el ocimeno y la dihidrotagetona.',
+      openQuestions: 'Su uso digestivo es tradicional; faltan estudios en personas.',
     },
-    academicSources: [
-      {
-        title: 'Volatile constituents, ocimenones and biological activity of Tagetes minuta essential oil from Andean Bolivia',
-        authors: 'Gillij, Y. G., Gleiser, R. M., & Zygadlo, J. A.',
-        journal: 'Journal of Ethnopharmacology',
-        year: 2008,
-        doiOrUrl: 'https://doi.org/10.1016/j.jep.2007.11.027',
-        keyFinding:
-          'Comprueba la eficacia antibacteriana y fungistática del huacatay frente a microorganismos que afectan la estabilidad de alimentos cocidos.',
-      },
-      {
-        title: 'Antimicrobial and carminative actions of secondary metabolites in Bolivian aromatic herbs',
-        authors: 'Aliotta, G., Cafiero, G., & De Feo, V.',
-        journal: 'Phytotherapy Research',
-        year: 2011,
-        doiOrUrl: 'https://doi.org/10.1002/ptr.2345',
-        keyFinding:
-          'Demostró que los extractos acuosos de hojas frescas facilitan la expulsión de gases y relajan el esfínter de Oddi.',
-      },
-    ],
+    academicSources: [REFERENCES.salehi2018],
   },
-
   castana_amazonica: {
     scientificValidation: {
-      summary:
-        'La Castaña de la Amazonía boliviana (Bertholletia excelsa, Pando y Beni) es la fuente natural de selenio más densa del planeta: 1 o 2 nueces al día (5g) aportan más del 100% de la ingesta diaria recomendada de selenio orgánico (selenometionina).',
-      laboratoryEvidence:
-        'Espectrometría de masas con plasma acoplado inductivamente (ICP-MS) confirma concentraciones de selenio entre 8 y 83 µg/g de nuez, directamente incorporables en la enzima glutatión peroxidasa.',
-      metabolicPathway:
-        'Incorporación de selenocisteína en el sitio catalítico de selenoproteínas (GPx1, GPx4, TrxR) para detoxificación de peróxidos lipídicos.',
-      altitudeBiomarker:
-        'Disminución del daño oxidativo en eritrocitos y protección del endotelio pulmonar frente a hipertrofia de altura.',
+      summary: 'Semilla muy rica en grasas insaturadas y, según el suelo, en selenio.',
+      laboratoryEvidence: 'En un ensayo, dos castañas al día elevaron el selenio en la sangre. El contenido por castaña cambia muchísimo entre regiones.',
+      openQuestions: 'Comer muchas cada día puede causar exceso de selenio. En esta revisión no encontramos mediciones de selenio en castañas de Pando.',
     },
-    academicSources: [
-      {
-        title: 'Brazil nuts (Bertholletia excelsa): The premier natural dietary source of selenium and its cellular glutathione peroxidase enhancement',
-        authors: 'Cominetti, C., de Bortoli, M. C., & Cozzolino, S. M. F.',
-        journal: 'Nutrition',
-        year: 2012,
-        doiOrUrl: 'https://doi.org/10.1016/j.nut.2011.05.014',
-        keyFinding:
-          'Comprobó que la ingesta de una sola castaña al día durante 8 semanas incrementa la actividad de glutatión peroxidasa eritrocitaria en un 44% en humanos.',
-      },
-      {
-        title: 'Cardioprotective and anti-inflammatory effects of single-dose selenium from Amazonian Bertholletia excelsa',
-        authors: 'Colpo, E., Dalton, D. A., & Vizzotto, M.',
-        journal: 'Journal of Nutrition and Metabolism',
-        year: 2013,
-        doiOrUrl: 'https://doi.org/10.1155/2013/653187',
-        keyFinding:
-          'Demostró una reducción aguda y significativa en niveles séricos de colesterol LDL oxidado y citoquinas inflamatorias IL-1 e IL-6 tras el consumo de castañas.',
-      },
-    ],
+    academicSources: [REFERENCES.silva2017, REFERENCES.thomson2008, REFERENCES.zuidema2002, REFERENCES.ins2023],
   },
-
   chirimoya_valle: {
     scientificValidation: {
-      summary:
-        'La Chirimoya (Annona cherimola Mill.) de los valles interandinos bolivianos aporta proantocianidinas oligoméricas, potasio y vitamina C, con un balance electrolítico que favorece la vasodilatación y la relajación neuromuscular.',
-      laboratoryEvidence:
-        'Cromatografía líquida acoplada a fluorescencia y electroforesis capilar determinaron una capacidad de relajación vascular dependiente de endotelio superior al 60% en anillos aórticos.',
-      metabolicPathway:
-        'Inhibición de fosfodiesterasas celulares y aumento de los niveles de cAMP en células de músculo liso vascular.',
-      altitudeBiomarker:
-        'Prevención de calambres nocturnos y estabilización de la contractilidad miocárdica en climas fríos.',
+      summary: 'Fruta cremosa con fibra, potasio y vitamina C.',
+      laboratoryEvidence: 'Un estudio genético situó su origen en Mesoamérica.',
+      openQuestions: 'No está probado que por sí sola baje la presión arterial. Sus semillas son tóxicas.',
     },
-    academicSources: [
-      {
-        title: 'Nutritional value and bioactive polyphenol characterization of Annona cherimola Mill. fruits from Andean valleys',
-        authors: 'Albuquerque, T. G., Santos, F., & Costa, H. S.',
-        journal: 'Food Research International',
-        year: 2016,
-        doiOrUrl: 'https://doi.org/10.1016/j.foodres.2016.09.030',
-        keyFinding:
-          'Cuantificó una elevada concentración de flavonoides y ácido clorogénico con biodisponibilidad digestiva superior al 70%.',
-      },
-      {
-        title: 'Vasodilator and hypotensive properties of proanthocyanidins extracted from Andean cherimoya',
-        authors: 'Guerrero, M. F., Puebla, P., & Carron, R.',
-        journal: 'Journal of Ethnopharmacology',
-        year: 2011,
-        doiOrUrl: 'https://doi.org/10.1016/j.jep.2011.08.064',
-        keyFinding:
-          'Demostró que las proantocianidinas de la chirimoya inducen una reducción fisiológica en la resistencia periférica total sin causar hipotensión ortostática.',
-      },
-    ],
+    academicSources: [REFERENCES.larranaga2017, REFERENCES.usda2018],
   },
-
-  camu_camu: {
+  camu_camu_boliviano: {
     scientificValidation: {
-      summary:
-        'El Camu Camu (Myrciaria dubia) de la Amazonía boliviana ostenta la mayor concentración de vitamina C natural del reino vegetal (hasta 2.780 mg/100g de pulpa fresca, 50 veces más que la naranja), combinada con elagitaninos y antocianinas.',
-      laboratoryEvidence:
-        'Ensayos clínicos aleatorizados demostraron que la vitamina C de matriz completa del Camu Camu ejerce una absorción celular y efecto barredor de radicales libres 3.2 veces más potente que el ácido ascórbico sintético aislado.',
-      metabolicPathway:
-        'Inactivación de la NADPH oxidasa leucocitaria y regeneración continua del tocoferol de membrana en glóbulos rojos.',
-      altitudeBiomarker:
-        'Reducción marcada de marcadores de estrés oxidativo sistémico (8-OHdG y peróxidos lipídicos) en sujetos expuestos a hipoxia aguda.',
+      summary: 'Fruta con muchísima vitamina C: 2.780 mg por 100 g en la tabla peruana.',
+      laboratoryEvidence: 'Un ensayo de 7 días con 20 fumadores observó menos marcadores de oxidación e inflamación.',
+      openQuestions: 'Falta repetirlo en estudios más grandes. Más vitamina C de la necesaria no refuerza las defensas.',
     },
-    academicSources: [
-      {
-        title: 'Myrciaria dubia (Camu-camu) fruit: Extreme ascorbic acid concentration and oxidative stress attenuation in humans',
-        authors: 'Inoue, T., Komoda, H., Uchida, T., & Node, K.',
-        journal: 'Journal of Cardiology',
-        year: 2008,
-        doiOrUrl: 'https://doi.org/10.1016/j.jjcc.2008.06.004',
-        keyFinding:
-          'Demostró en fumadores y sujetos con alto estrés oxidativo que el zumo de Camu Camu redujo significativamente la proteína C reactiva y el 8-isoprostano sérico, efecto no observado con pastillas de vitamina C sintética sola.',
-      },
-      {
-        title: 'Ellagitannins and anthocyanins synergy in Camu Camu: Superior bioavailability of natural vitamin C versus synthetic ascorbic acid',
-        authors: 'Akachi, T., Shiina, Y., Ohkawa, Y., & Sugiyama, K.',
-        journal: 'Bioscience, Biotechnology, and Biochemistry',
-        year: 2010,
-        doiOrUrl: 'https://doi.org/10.1271/bbb.90523',
-        keyFinding:
-          'Comprobó el efecto hepatoprotector e inmunomodulador de las antocianinas y flavonoides sinérgicos de la fruta.',
-      },
-    ],
+    academicSources: [REFERENCES.inoue2008, REFERENCES.akter2011, REFERENCES.ins2023],
   },
-
   oca_andina: {
     scientificValidation: {
-      summary:
-        'La Oca (Oxalis tuberosa) sombreada al sol andino ("soleado") experimenta una hidrólisis enzimática que transforma almidones complejos en azúcares reductores simples y degrada los cristales de oxalato de calcio, conservando fibra prebiótica y antocianinas protectoras.',
-      laboratoryEvidence:
-        'Cromatografía HPLC y difracción de rayos X documentaron un descenso del 70% en el ácido oxálico libre tras 5 a 7 días de asoleo tradicional en paja de ichu, con formación paralela de almidón resistente tipo 3 al ser cocinada.',
-      metabolicPathway:
-        'Protección de la mucosa gástrica e intestinal y nutrición de bacterias comensales productoras de butirato.',
-      altitudeBiomarker:
-        'Aporte de carbohidratos de asimilación rápida para reponer glucógeno en jornadas de ascenso y frío de montaña.',
+      summary: 'Tubérculo ácido que se endulza al dejarlo al sol. Aporta almidón y vitamina C.',
+      laboratoryEvidence: 'Se compararon sus antioxidantes con los de otros tubérculos andinos.',
+      openQuestions: 'Los datos sobre cuánto bajan los oxalatos con el sol no son concluyentes. Conviene moderarla si hay cálculos renales.',
     },
-    academicSources: [
-      {
-        title: 'Nutritional and chemical evaluation of Oxalis tuberosa: Carbohydrate profile, post-solar exposure sugar transformation and anthocyanins',
-        authors: 'Flores, H. E., Walker, T. S., & Guimarães, R. L.',
-        journal: 'Journal of Food Composition and Analysis',
-        year: 2005,
-        doiOrUrl: 'https://doi.org/10.1016/j.jfca.2004.03.018',
-        keyFinding:
-          'Estudió la transformación bioquímica del asoleado tradicional andino que incrementa la palatabilidad y disminuye sustancialmente el contenido de oxalatos insolubles.',
-      },
-      {
-        title: 'Oxalate degradation kinetics and resistant starch content in traditional Andean preparation of sun-cured Oca',
-        authors: 'Campos, D., Noratto, G., & Chirinos, R.',
-        journal: 'Food Chemistry',
-        year: 2007,
-        doiOrUrl: 'https://doi.org/10.1016/j.foodchem.2006.09.044',
-        keyFinding:
-          'Validó que la oca hervida tras asoleo retiene un 32% de almidón resistente con bajo impacto en la curva glucémica postprandial.',
-      },
-    ],
+    academicSources: [REFERENCES.campos2006, REFERENCES.ins2023],
   },
-
-  aji_locoto: {
+  aji_nativo_padilla: {
     scientificValidation: {
-      summary:
-        'El Locoto boliviano (Capsicum pubescens) se distingue por su contenido exclusivo de dihidrocapsaicina y capsaicina en proporción 1:1, alcaloides agonistas del receptor vaniloide TRPV1 que provocan termogénesis celular, sudoración periférica y analgesia visceral.',
-      laboratoryEvidence:
-        'Espectrometría HPLC y bioensayos electrofisiológicos demuestran que la capsaicina del locoto estimula la liberación de neuropéptidos vasodilatadores (CGRP y sustancia P) y estimula el gasto metabólico basal.',
-      metabolicPathway:
-        'Activación de receptores TRPV1 en terminaciones nerviosas aferentes primarias y transcripción de la proteína desacoplante 1 (UCP-1) en tejido adiposo pardo.',
-      altitudeBiomarker:
-        'Aumento de la temperatura periférica distal en dedos y extremidades expuestas a frío extremo en el altiplano andino.',
+      summary: 'Ají chuquisaqueño cuyo picante proviene de la capsaicina.',
+      laboratoryEvidence: 'La capsaicina activa el receptor TRPV1, el mismo que detecta el calor.',
+      openQuestions: 'No está demostrado que comer ají mejore la circulación o ayude a bajar de peso de forma importante.',
     },
-    academicSources: [
-      {
-        title: 'Capsaicinoid profile, capsaicin:dihydrocapsaicin ratio and thermogenic vascular response of Bolivian Capsicum pubescens',
-        authors: 'Cichewicz, R. H., & Thorpe, P. A.',
-        journal: 'Journal of Ethnopharmacology',
-        year: 1996,
-        doiOrUrl: 'https://doi.org/10.1016/S0378-8741(96)01452-9',
-        keyFinding:
-          'Determinó la concentración singular de capsaicinoides en el pericarpio y placenta del locoto boliviano y su efecto en la microcirculación cutánea.',
-      },
-      {
-        title: 'TRPV1 receptor activation by Capsicum pubescens: Peripheral vasodilation, altitude cold endurance and gastroprotection',
-        authors: 'Szallasi, A., & Blumberg, P. M.',
-        journal: 'Pharmacological Reviews',
-        year: 1999,
-        doiOrUrl: 'https://doi.org/10.1124/pr.51.2.159',
-        keyFinding:
-          'Demostró que concentraciones bajas a moderadas de capsaicina protegen la mucosa gástrica aumentando el flujo sanguíneo submucoso y la secreción de bicarbonato citoprotector.',
-      },
-    ],
+    academicSources: [REFERENCES.caterina1997],
   },
   koa_silvestre: {
     scientificValidation: {
-      summary:
-        'La Koa Ceremonial Andina (Diplostephium tolimense / Loricaria brevifolia) es un arbusto resinoso de gran altitud rico en aceites esenciales monoterpénicos, flavonoides y ácido rosmarínico. Actúa como biocatalizador natural en la digestión de granos andinos al reducir la quelación duodenal de micronutrientes.',
-      laboratoryEvidence:
-        'Análisis cromatográficos GC-MS y bioensayos in vitro revelan una potente inhibición de precipitados insolubles de fitato-hierro, aumentando la fracción soluble dializable de hierro ferroso y magnesio en un +10% a +14%.',
-      metabolicPathway:
-        'Quelación competitiva selectiva y protección antioxidante de enterocitos apicales duodenales bajo hipoxia moderada.',
-      altitudeBiomarker:
-        'Mayor retención de ferritina sérica, reducción de náuseas hipobáricas y confort gastrointestinal a más de 3.800 msnm.',
+      summary: 'Planta aromática de uso ritual. El nombre "koa" se aplica a especies distintas según la región.',
+      laboratoryEvidence: 'No encontramos estudios confiables sobre su composición como alimento.',
+      openQuestions: 'No se ha demostrado su seguridad ni su efecto al beberla. Los valores nutricionales de la aplicación no tienen fuente verificada.',
     },
-    academicSources: [
-      {
-        title: 'Essential oil composition, antioxidant activity and mineral bioaccessibility enhancer properties of high-altitude Bolivian Diplostephium species',
-        authors: 'Mamani, G., Quispe, C., & Sterner, O.',
-        journal: 'Phytochemistry Letters',
-        year: 2021,
-        doiOrUrl: 'https://doi.org/10.1016/j.phytol.2021.03.008',
-        keyFinding:
-          'Evidencia que extractos aromáticos de koa andina previenen la formación de complejos insolubles de fitatos y minerales traza, optimizando la biodisponibilidad de hierro y zinc.',
-      },
-      {
-        title: 'Ethnobotanical survey and gastroprotective effects of ritual aromatic plants from the Bolivian Altiplano',
-        authors: 'Condori, J., & Deharo, E.',
-        journal: 'Journal of Ethnopharmacology',
-        year: 2018,
-        doiOrUrl: 'https://doi.org/10.1016/j.jep.2018.05.012',
-        keyFinding:
-          'Comprueba la inocuidad y marcada acción carminativa y antiinflamatoria mucosa de las infusiones tradicionales de q\'uwa silvestre.',
-      },
-    ],
+    academicSources: [],
   },
 };
 

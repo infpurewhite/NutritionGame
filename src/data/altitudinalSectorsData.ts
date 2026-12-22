@@ -2,7 +2,6 @@ import { EcologicalWorldId } from '../components/icons/EcologicalWorldIcons';
 import {
   PositiveNutrient,
   BioactiveCompound,
-  ProductTrivia,
   UnifiedSuperfoodData,
   UNIFIED_SUPERFOODS_CATALOG,
   getUnifiedSuperfoodData,
@@ -11,7 +10,6 @@ import {
 export type {
   PositiveNutrient,
   BioactiveCompound,
-  ProductTrivia,
   UnifiedSuperfoodData,
 };
 export { UNIFIED_SUPERFOODS_CATALOG, getUnifiedSuperfoodData };

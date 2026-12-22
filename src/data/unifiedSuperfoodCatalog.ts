@@ -16,13 +16,6 @@ export interface BioactiveCompound {
   mechanism: string;
 }
 
-export interface ProductTrivia {
-  question: string;
-  options: [string, string, string, string];
-  correctIndex: number; // 0..3
-  epistemicExplanation: string;
-}
-
 export interface UnifiedSuperfoodData {
   id: string;
   name: string;
@@ -34,7 +27,6 @@ export interface UnifiedSuperfoodData {
   positiveNutrients: PositiveNutrient[];
   bioactiveCompound: BioactiveCompound;
   practicalUsage: string;
-  productTrivia: ProductTrivia;
 }
 
 export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = {
@@ -58,13 +50,13 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       },
       {
         nutrient: 'Grasas Cardiosaludables',
-        metricValue: '66.4 g / 100g (Omega-6 y 9)',
+        metricValue: '69 g / 100g (Omega-6 y 9)',
         impact: 'Regula el perfil lipídico sérico y reduce colesterol LDL',
         isGreen: true,
       },
       {
         nutrient: 'Proteína Vegetal Completa',
-        metricValue: '14.3 g / 100g',
+        metricValue: '13 g / 100g',
         impact: 'Aporte de aminoácidos azufrados como metionina y cisteína',
         isGreen: true,
       },
@@ -80,17 +72,6 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       mechanism: 'Forma orgánica de selenio que se incorpora a las selenoproteínas para neutralizar el estrés oxidativo mitocondrial.',
     },
     practicalUsage: 'Consumir 2 a 3 castañas crudas al día junto con una fruta cítrica rica en vitamina C para potenciar la asimilación del selenio.',
-    productTrivia: {
-      question: '¿Por qué la Castaña Amazónica es considerada la fuente alimentaria más concentrada del planeta?',
-      options: [
-        'Por su altísima concentración biodisponible de Selenio orgánico (seleniometionina)',
-        'Porque contiene más sacarosa refinada que cualquier fruto seco comercial',
-        'Debido a que sintetiza lactosa directamente a través de sus raíces fluviales',
-        'Porque carece totalmente de lípidos y lípidos insaturados',
-      ],
-      correctIndex: 0,
-      epistemicExplanation: 'Solo dos unidades de castaña amazónica silvestre de Pando aportan más del 200% del requerimiento diario de selenio en forma de seleniometionina.',
-    },
   },
 
   yacon_boliviano: {
@@ -132,17 +113,6 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       mechanism: 'Polímeros de fructosa con enlaces beta-(2->1) resistentes a la hidrólisis salival y gástrica que nutren la microbiota.',
     },
     practicalUsage: 'Macerar rodajas de yacón fresco en jugo de limón andino o consumir crudo en ensaladas 20 minutos antes de comidas ricas en almidón.',
-    productTrivia: {
-      question: '¿Qué propiedad bioquímica permite al Yacón endulzar el paladar sin elevar la glucosa en sangre?',
-      options: [
-        'Sus azúcares son Fructooligosacáridos (FOS) con enlaces beta que el cuerpo humano no metaboliza como glucosa',
-        'Posee edulcorantes artificiales añadidos durante su fotosíntesis subterránea',
-        'Contiene altos niveles de sodio que neutralizan instantáneamente los carbohidratos',
-        'Es tóxico para el estómago y por eso pasa sin ser tocado por ningún órgano',
-      ],
-      correctIndex: 0,
-      epistemicExplanation: 'Los enlaces beta-(2->1) de los fructooligosacáridos no pueden ser descompuestos por enzimas humanas; llegan intactos al colon para alimentar bacterias benéficas.',
-    },
   },
 
   chia_chiquitana: {
@@ -184,17 +154,6 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       mechanism: 'Polifenoles que protegen los lípidos poliinsaturados de la peroxidación celular y mejoran la sensibilidad insulínica.',
     },
     practicalUsage: 'Hidratar 1 cucharada en agua tibia o kéfir durante 15 minutos para activar su matriz de gel mucilaginoso antes de ingerirla.',
-    productTrivia: {
-      question: '¿Qué fenómeno físico-químico ocurre cuando las semillas de chía entran en contacto con agua tibia?',
-      options: [
-        'Liberan mucílago de polisacáridos solubles formando un hidrogel protector digestivo',
-        'Se desintegran completamente convirtiéndose en gas carbónico',
-        'Pierden todos sus ácidos grasos omega-3 por evaporación instantánea',
-        'Aumentan drásticamente su carga glucémica convirtiéndose en sacarosa',
-      ],
-      correctIndex: 0,
-      epistemicExplanation: 'La corteza de la semilla de chía es rica en mucílagos que absorben hasta 12 veces su peso en agua, prolongando la hidratación celular y el tránsito intestinal.',
-    },
   },
 
   achachairu: {
@@ -233,20 +192,9 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
     ],
     bioactiveCompound: {
       name: 'Gutiferona A (Guttiferone A)',
-      mechanism: 'Benzofenona poliprenilada con propiedades antiproliferativas y neuroprotectoras frente a radicales libres.',
+      mechanism: 'Benzofenona estudiada en el laboratorio. Sin efectos demostrados en personas.',
     },
     practicalUsage: 'Consumir la pulpa fresca entera y preparar infusiones con la cáscara secada al sol para extraer sus benzofenonas bioactivas.',
-    productTrivia: {
-      question: '¿Qué compuesto característico del Achachairú de Santa Cruz contribuye a la modulación metabólica de las grasas?',
-      options: [
-        'Ácido hidroxicítrico (HCA) y benzofenonas como la gutiferona A',
-        'Cafeína sintética añadida por fertilizantes minerales',
-        'Lactosa vegetal concentrada en sus semillas',
-        'Aceite de palma hidrogenado de origen natural',
-      ],
-      correctIndex: 0,
-      epistemicExplanation: 'El ácido hidroxicítrico (HCA) de la familia Clusiaceae ayuda a inhibir la lipogénesis hepática y modula el apetito de manera natural.',
-    },
   },
 
   camu_camu_boliviano: {
@@ -260,7 +208,7 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
     positiveNutrients: [
       {
         nutrient: 'Vitamina C Natural Máxima',
-        metricValue: '2.780 mg / 100g (40x la naranja)',
+        metricValue: '2.780 mg / 100g (30x la naranja)',
         impact: 'Potencial redox celular incomparable y cofactor inmunológico',
         isGreen: true,
       },
@@ -288,17 +236,6 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       mechanism: 'Sinergia natural de vitamina C no aislada que evita la excreción urinaria rápida y multiplica su vida media en plasma.',
     },
     practicalUsage: 'Disolver media cucharadita (2g) de pulpa liofilizada en agua fría; evitar hervir para no desnaturalizar la vitamina C.',
-    productTrivia: {
-      question: '¿Cuánta vitamina C posee el Camu Camu amazónico comparado con los cítricos convencionales como la naranja?',
-      options: [
-        'Aproximadamente entre 30 y 40 veces más ácido ascórbico por gramo',
-        'Menos del 5%, ya que es un fruto silvestre ácido sin nutrientes',
-        'Exactamente la misma cantidad debido a leyes termodinámicas',
-        'Solo contiene vitamina C si se calienta por encima de los 100°C',
-      ],
-      correctIndex: 0,
-      epistemicExplanation: 'El camu camu silvestre de las cuencas amazónicas bolivianas puede alcanzar hasta 3.000 mg de vitamina C por 100g de pulpa fresca.',
-    },
   },
 
   copoazu_amazonico: {
@@ -340,17 +277,6 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       mechanism: 'Alcaloide purínico que modula receptores de adenosina y dopamina promoviendo vigilia tranquila sin rebote adrenérgico.',
     },
     practicalUsage: 'Combinar su manteca prensada en frío con cacao silvestre o su pulpa cremosa con chía para batidos reconstituyentes.',
-    productTrivia: {
-      question: 'A diferencia del cacao convencional, ¿qué alcaloide estimulante limpio caracteriza al Copoazú?',
-      options: [
-        'Teacrina, que aporta vitalidad cerebral sin taquicardia ni sobrecarga adrenal',
-        'Etanol concentrado que produce embriaguez inmediata',
-        'Nicotina alcalina que paraliza los receptores nerviosos',
-        'Anfetaminas sintéticas secretadas por su pulpa',
-      ],
-      correctIndex: 0,
-      epistemicExplanation: 'El copoazú pertenece al género Theobroma pero contiene teacrina en vez de altas dosis de cafeína, generando lucidez prolongada y suave.',
-    },
   },
 
   tumbo_andino: {
@@ -370,7 +296,7 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       },
       {
         nutrient: 'Vitamina C Ácida',
-        metricValue: '70 mg / 100g (78% VDR)',
+        metricValue: '160 mg / 100g',
         impact: 'Facilita la absorción de hierro vegetal y síntesis de colágeno',
         isGreen: true,
       },
@@ -392,17 +318,6 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       mechanism: 'Flavonoides glicosidados que potencian la respuesta gabaérgica central aliviando la ansiedad y el insomnio de altura.',
     },
     practicalUsage: 'Tomar su jugo colado tibio antes de dormir o usarlo como marinada ácida para ablandar y enriquecer proteínas.',
-    productTrivia: {
-      question: '¿Qué efecto fisiológico produce la pasiflorina del tumbo yungueño en el sistema nervioso?',
-      options: [
-        'Modula positivamente los receptores GABA favoreciendo relajación y descanso reparador',
-        'Provoca insomnio severo y taquicardia prolongada por 48 horas',
-        'Anula el apetito borrando la memoria de corto plazo',
-        'Convierte los glóbulos rojos en cristales de ácido úrico',
-      ],
-      correctIndex: 0,
-      epistemicExplanation: 'Los principios activos de las passifloras andinas actúan sobre los receptores GABA-A cerebrales, reduciendo la hiperexcitabilidad neuronal.',
-    },
   },
 
   // ==========================================
@@ -447,17 +362,6 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       mechanism: 'Estimula la vasodilatación mediante la vía eNOS y ejerce protección neurovascular frente a daños isquémicos.',
     },
     practicalUsage: 'Tostar suavemente con cutícula intacta e incorporar en la tradicional Sopa de Maní con vegetales verdes para biodisponibilidad de niacina.',
-    productTrivia: {
-      question: '¿En qué parte del Maní Criollo de los Valles se concentra el potente antioxidante Resveratrol?',
-      options: [
-        'En la cutícula o piel rojiza que recubre cada grano de maní',
-        'Únicamente en las raíces de la planta que se desechan',
-        'En el polen transportado por abejas africanas',
-        'Solo se genera si el maní es frito en aceites ultraprocesados',
-      ],
-      correctIndex: 0,
-      epistemicExplanation: 'La cascarilla rojiza del maní nativo boliviano acumula polifenoles como el resveratrol para proteger la semilla de hongos y luz ultravioleta.',
-    },
   },
 
   aji_nativo_padilla: {
@@ -499,17 +403,6 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       mechanism: 'Ligando selectivo del canal catiónico TRPV1 que libera endorfinas y aumenta el desacoplamiento mitocondrial UCP1.',
     },
     practicalUsage: 'Moler en batán de piedra con unas gotas de aceite vegetal andino para solubilizar la capsaicina y optimizar absorción.',
-    productTrivia: {
-      question: '¿A través de qué receptor neuronal actúa la capsaicina del Ají de Padilla para inducir termogénesis y analgesia?',
-      options: [
-        'Receptor de potencial transitorio V1 (TRPV1)',
-        'Receptores opioides sintéticos de la médula espinal',
-        'Receptor de insulina GLUT-4 muscular',
-        'Receptor nicotínico de la placa neuromuscular periférica',
-      ],
-      correctIndex: 0,
-      epistemicExplanation: 'La capsaicina estimula el receptor térmico TRPV1, provocando calor celular, secreción de endorfinas y activación metabólica.',
-    },
   },
 
   oca_andina: {
@@ -541,7 +434,7 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       },
       {
         nutrient: 'Hierro y Zinc Orgánicos',
-        metricValue: '1.6 mg Fe / 0.8 mg Zn',
+        metricValue: '0.47 mg Fe / 0.14 mg Zn',
         impact: 'Cofactores en síntesis de hemoglobina y función inmune',
         isGreen: true,
       },
@@ -551,17 +444,6 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       mechanism: 'La solarización convierte almidones en azúcares simples y al enfriarse tras cocción forma almidón resistente pro-butirato.',
     },
     practicalUsage: 'Asolear las ocas durante 3 a 5 días antes de hervirlas; consumirlas tras dejarlas enfriar para maximizar el almidón resistente.',
-    productTrivia: {
-      question: '¿Qué proceso ancestral realizan los agricultores de los valles con la oca fresca para neutralizar su acidez y oxalatos?',
-      options: [
-        'El asoleo sobre paja durante varios días para transformar oxalatos en azúcares dulces',
-        'El sumergimiento en lejía química concentrada',
-        'La congelación instantánea con nitrógeno líquido industrial',
-        'La fermentación con levaduras de cerveza importada',
-      ],
-      correctIndex: 0,
-      epistemicExplanation: 'La exposición solar diurna hidroliza el ácido oxálico libre y activa enzimas que desdoblan almidones en azúcares aromáticos naturales.',
-    },
   },
 
   amaranto_kiwicha: {
@@ -575,7 +457,7 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
     positiveNutrients: [
       {
         nutrient: 'Lisina y Aminoácidos Esenciales',
-        metricValue: '15.6 g proteína / 0.85g lisina',
+        metricValue: '13.6 g proteína / 100g',
         impact: 'Puntaje de aminoácidos perfecto (score químico 100) según la FAO',
         isGreen: true,
       },
@@ -587,13 +469,13 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       },
       {
         nutrient: 'Calcio y Magnesio Iónicos',
-        metricValue: '215 mg Ca / 248 mg Mg',
+        metricValue: '159 mg Ca / 248 mg Mg',
         impact: 'Remineralización neuromuscular y fortaleza del sistema óseo',
         isGreen: true,
       },
       {
         nutrient: 'Fibra Dietética Insoluble',
-        metricValue: '7.8 g / 100g',
+        metricValue: '6.7 g / 100g',
         impact: 'Mejora el peristaltismo y acelera la eliminación de sales biliares',
         isGreen: true,
       },
@@ -603,17 +485,6 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       mechanism: 'Triterpeno protector celular que oxigena tejidos profundos y flavonoide que estabiliza la fragilidad capilar sanguínea.',
     },
     practicalUsage: 'Reventar en sartén seca (pipocas de kiwicha) o cocer con canela en rama como cereal matutino denso en lisina.',
-    productTrivia: {
-      question: '¿Por qué el Amaranto o Kiwicha fue calificado por la FAO y la NASA como un alimento vegetal perfecto?',
-      options: [
-        'Por su perfil completo de aminoácidos con alta lisina y su riqueza en escualeno',
-        'Porque es el único grano que no requiere agua ni tierra para germinar',
-        'Debido a que reemplaza por completo todas las vitaminas farmacéuticas en 1 gramo',
-        'Porque carece totalmente de proteínas y solo contiene carbohidratos simples',
-      ],
-      correctIndex: 0,
-      epistemicExplanation: 'A diferencia de los cereales convencionales deficientes en lisina, el amaranto andino posee un balance de aminoácidos casi idéntico al patrón ideal de la OMS.',
-    },
   },
 
   chirimoya_valle: {
@@ -645,7 +516,7 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       },
       {
         nutrient: 'Fibra Prebiótica Suave',
-        metricValue: '3.2 g / 100g',
+        metricValue: '3 g / 100g',
         impact: 'Facilita el vaciado gástrico sin irritar la mucosa digestiva',
         isGreen: true,
       },
@@ -655,17 +526,6 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       mechanism: 'Polifenoles que resguardan la microvasculatura cerebral y modulan la absorción equilibrada de sus fructosas naturales.',
     },
     practicalUsage: 'Consumir su pulpa madura fresca a temperatura ambiente; nunca masticar ni triturar las semillas negras duras.',
-    productTrivia: {
-      question: '¿Qué vitamina fundamental para la síntesis de neurotransmisores del bienestar aporta generosamente la Chirimoya?',
-      options: [
-        'Vitamina B6 (Piridoxina), esencial para sintetizar serotonina y GABA',
-        'Vitamina K sintética de laboratorio',
-        'Vitamina D3 en forma de hormona tiroidea',
-        'Vitamina B12 exclusiva de fuentes cárnicas industriales',
-      ],
-      correctIndex: 0,
-      epistemicExplanation: 'La pulpa de chirimoya es una fuente vegetal valiosa de vitamina B6, cofactor indispensable en la neurotransmisión y equilibrio anímico.',
-    },
   },
 
   wakataya_huacatay: {
@@ -707,17 +567,6 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       mechanism: 'Monoterpenos volátiles que relajan el músculo liso entérico y activan enzimas gástricas secretoras.',
     },
     practicalUsage: 'Añadir hojas frescas maceradas en llajwas o sopas al final de la cocción para preservar los terpenos volátiles.',
-    productTrivia: {
-      question: '¿Por qué la Wakataya es el condimento digestivo imprescindible en la culinaria andina tradicional?',
-      options: [
-        'Sus terpenos (oximeno y tagetona) actúan como antiespasmódicos y facilitan digerir legumbres pesadas',
-        'Porque contiene grandes cantidades de azúcar que ocultan el sabor de la carne',
-        'Porque disuelve los dientes evitando la masticación de alimentos duros',
-        'Debido a que neutraliza toda la proteína convirtiéndola en agua pura',
-      ],
-      correctIndex: 0,
-      epistemicExplanation: 'Los aceites esenciales volátiles de Tagetes minuta relajan el esfínter gástrico y previenen el meteorismo tras comidas densas en almidón.',
-    },
   },
 
   // ==========================================
@@ -734,13 +583,13 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
     positiveNutrients: [
       {
         nutrient: 'Proteína Vegetal Récord',
-        metricValue: '44.3 g / 100g seco',
+        metricValue: '11.6 g / 100g cocido',
         impact: 'Supera a la soya comercial con ratio óptimo de asimilación muscular',
         isGreen: true,
       },
       {
         nutrient: 'Grasas Cardiosaludables',
-        metricValue: '16.5 g (Omega-9 y 6)',
+        metricValue: '8.6 g (Omega-9 y 6)',
         impact: 'Perfil similar al aceite de oliva para salud arterial de altura',
         isGreen: true,
       },
@@ -752,7 +601,7 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       },
       {
         nutrient: 'Calcio y Fósforo Iónicos',
-        metricValue: '450 mg Ca / 420 mg P',
+        metricValue: '30 mg Ca / 100g cocido',
         impact: 'Densidad mineral ósea resistente a la rarefacción atmosférica',
         isGreen: true,
       },
@@ -762,17 +611,6 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
       mechanism: 'Alcaloides quinolizidínicos que en trazas post-desamargado estimulan la secreción de insulina por células beta pancreáticas.',
     },
     practicalUsage: 'Consumir siempre desamargado en agua corriente andina; mezclar en ensaladas con limón o triturar en paté hiperproteico.',
-    productTrivia: {
-      question: '¿Qué proceso milenario aplican las comunidades altiplánicas al Tarwi para retirar sus alcaloides amargos?',
-      options: [
-        'Cocción y lavado continuo en corrientes de agua fluvial fría durante varios días',
-        'Tostado a más de 300°C con sales de mercurio',
-        'Irradiación con rayos X en cámaras presurizadas',
-        'Adición de vinagre destilado caliente durante 5 minutos',
-      ],
-      correctIndex: 0,
-      epistemicExplanation: 'El flujo constante de agua limpia y fría disuelve y arrastra los alcaloides hidrosolubles (lupanina), dejando una leguminosa hiperproteica pura.',
-    },
   },
 
   canahua: {
@@ -786,19 +624,19 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
     positiveNutrients: [
       {
         nutrient: 'Hierro No Hémico Concentrado',
-        metricValue: '15.2 mg / 100g (108% VDR)',
-        impact: 'Prevención de anemia ferropénica y fatiga hipóxica de alta montaña',
+        metricValue: '10.8 mg / 100g',
+        impact: 'Hierro vegetal, que se absorbe mejor con vitamina C',
         isGreen: true,
       },
       {
         nutrient: 'Proteína sin Saponinas Amargas',
-        metricValue: '17.8 g / 100g completa',
+        metricValue: '15.7 g / 100g',
         impact: 'No requiere lavado agresivo protegiendo sus nutrientes hidrosolubles',
         isGreen: true,
       },
     {
       nutrient: 'Flavonoides Quercetina e Isorhamnetina',
-      metricValue: '160 mg / 100g',
+      metricValue: '36–144 mg / 100g (quinua y cañahua)',
       impact: 'Potente antiinflamatorio vascular contra la hipoxia altiplánica',
       isGreen: true,
     },
@@ -814,17 +652,6 @@ export const UNIFIED_SUPERFOODS_CATALOG: Record<string, UnifiedSuperfoodData> = 
     mechanism: 'Polifenoles que neutralizan especies reactivas de oxígeno generadas por la intensa radiación UV del altiplano.',
   },
   practicalUsage: 'Consumir en forma de pito de cañahua tostada con leche vegetal o agua tibia al amanecer para rendimiento físico sostenido.',
-  productTrivia: {
-    question: '¿Qué ventaja de procesamiento tiene la Cañahua sobre la Quinua convencional al cosecharse?',
-    options: [
-      'Carece de saponinas amargas en su pericarpio, por lo que no requiere desamargado agresivo',
-      'No tiene cáscara y se disuelve instantáneamente en la boca',
-      'Es un animal marino microscópico que no necesita cosecha agrícola',
-      'Posee gluten artificial que aglutina la masa sin agua',
-    ],
-    correctIndex: 0,
-    epistemicExplanation: 'Chenopodium pallidicaule no acumula capas densas de saponinas hemolíticas en su cutícula, conservando íntegros sus minerales sin largos lavados.',
-  },
 },
 
 chuno_tunta: {
@@ -844,7 +671,7 @@ chuno_tunta: {
     },
     {
       nutrient: 'Calcio Concentrado por Deshidratación',
-      metricValue: '110 mg / 100g en tunta',
+      metricValue: '44 mg / 100g',
       impact: 'El lavado en río fija sales de calcio mejorando la biodisponibilidad',
       isGreen: true,
     },
@@ -866,17 +693,6 @@ chuno_tunta: {
     mechanism: 'Estructura cristalina recalcitrante generada por ciclos térmicos naturales de congelación (-15°C) y liofilización solar.',
   },
   practicalUsage: 'Remojar durante la noche anterior, pellizcar en trozos pequeños y cocinar en Chairo paceño con wakataya para digestión óptima.',
-  productTrivia: {
-    question: '¿Qué principio científico de conservación descubrieron los sabios tiwanakotas al inventar el Chuño?',
-    options: [
-      'La liofilización natural mediante congelación nocturna y sublimación solar diurna',
-      'La fermentación alcohólica acelerada en barriles de madera de roble',
-      'El sellado al vacío con plásticos poliméricos derivados del petróleo',
-      'La deshidratación con microondas volcánicas subterráneas',
-    ],
-    correctIndex: 0,
-    epistemicExplanation: 'A más de 3.800m, la baja presión atmosférica, las heladas nocturnas y el sol diurno logran sublimar el agua celular sin dañar los almidones complejos.',
-  },
 },
 
 quinua_real: {
@@ -890,7 +706,7 @@ quinua_real: {
   positiveNutrients: [
     {
       nutrient: 'Proteína con Balance FAO Óptimo',
-      metricValue: '16.2 g / 100g (9 esenciales)',
+      metricValue: '14.1 g / 100g (9 esenciales)',
       impact: 'Matriz perfecta de aminoácidos comparativa al suero de leche',
       isGreen: true,
     },
@@ -902,7 +718,7 @@ quinua_real: {
     },
     {
       nutrient: 'Ácidos Grasos Esenciales',
-      metricValue: '6.7 g (Omega-6 y 9)',
+      metricValue: '6.1 g (Omega-6 y 9)',
       impact: 'Fluidez y resistencia de membranas celulares frente a la sequedad',
       isGreen: true,
     },
@@ -918,17 +734,6 @@ quinua_real: {
     mechanism: 'Fitoecdisteroides naturales (20-hidroxiecdisona) que estimulan la síntesis proteica no androgénica en músculo esquelético.',
   },
   practicalUsage: 'Lavar frotando suavemente con agua fría para eliminar saponinas residuales; hervir con proporción 1 taza de quinua por 2 de caldo.',
-  productTrivia: {
-    question: '¿Por qué la Quinua Real que crece alrededor de los Salares de Uyuni y Coipasa es nutricionalmente superior?',
-    options: [
-      'Por los suelos volcánicos híper-mineralizados y la radiación que densifican sus aminoácidos',
-      'Porque es regada artificialmente con agua azucarada por satélites espaciales',
-      'Debido a que crece dentro de cavernas oscuras sin tocar la luz solar',
-      'Porque contiene conservantes sintéticos añadidos por el viento salino',
-    ],
-    correctIndex: 0,
-    epistemicExplanation: 'El estrés abiótico extremo (salinidad, radiación UV y heladas) activa metabolitos secundarios que elevan su contenido proteico y de ecdisteroides.',
-  },
 },
 
 maca_andina: {
@@ -960,8 +765,8 @@ maca_andina: {
     },
     {
       nutrient: 'Hierro de Alta Puna',
-      metricValue: '16.6 mg / 100g (118% VDR)',
-      impact: 'Combate la anemia de altura oxigenando la masa muscular',
+      metricValue: '14.7 mg / 100g',
+      impact: 'Hierro vegetal, que se absorbe mejor con vitamina C',
       isGreen: true,
     },
   ],
@@ -970,17 +775,6 @@ maca_andina: {
     mechanism: 'Compuestos lipídicos únicos que interactúan con el sistema endocannabinoide para modular vitalidad, libido y resistencia al estrés.',
   },
   practicalUsage: 'Consumir siempre cocida o gelatinizada (nunca cruda) en batidos mañaneros con cacao para evitar malestar estomacal.',
-  productTrivia: {
-    question: '¿Qué compuestos bioactivos exclusivos de la raíz de Maca modulan el sistema endocannabinoide mejorando el vigor?',
-    options: [
-      'Macamidas y macaenos, que inhiben la degradación de anandamida cerebral',
-      'Glucosa pura cristalizada sin ningún mineral asociado',
-      'Péptidos sintéticos derivados del caucho amazónico',
-      'Acetato de plomo natural producido por el suelo rocoso',
-    ],
-    correctIndex: 0,
-    epistemicExplanation: 'Las macamidas actúan como inhibidores reversibles de la amida hidrolasa de ácidos grasos (FAAH), prolongando el tono endocannabinoide positivo.',
-  },
 },
 
 papa_huaycha: {
@@ -1006,7 +800,7 @@ papa_huaycha: {
     },
     {
       nutrient: 'Vitamina C Andina',
-      metricValue: '22 mg / 100g (25% VDR)',
+      metricValue: '19.7 mg / 100g',
       impact: 'Cofactor antioxidante preservado cuando se cuece al vapor con cáscara',
       isGreen: true,
     },
@@ -1022,17 +816,6 @@ papa_huaycha: {
     mechanism: 'Pigmentos flavonoides antociánicos que protegen la pared endotelial frente a la inflamación provocada por frío extremo.',
   },
   practicalUsage: 'Cocer al vapor o hervir con cáscara limpia para evitar la lixiviación de minerales y antocianinas al agua de cocción.',
-  productTrivia: {
-    question: '¿Por qué es fundamental consumir la Papa Huaycha andina cocida con su cáscara o piel?',
-    options: [
-      'Porque en la corteza y zona subepidérmica se concentran las antocianinas, potasio y vitamina C',
-      'Porque la pulpa interior no tiene ningún valor nutritivo',
-      'Para evitar que la papa explote por presión atmosférica',
-      'Porque la piel contiene saborizantes artificiales que no se pueden lavar',
-    ],
-    correctIndex: 0,
-    epistemicExplanation: 'La mayor densidad de polifenoles protectores y minerales de la papa nativa se ubica en los primeros 2 milímetros bajo la piel.',
-  },
 },
 
 muna_khoa: {
@@ -1047,7 +830,7 @@ muna_khoa: {
     {
       nutrient: 'Pulegona y Mentona Terpénica',
       metricValue: '2.4 ml aceite esencial / 100g',
-      impact: 'Antiespasmódico gástrico fulminante y alivio del soroche (mal de altura)',
+      impact: 'Infusión digestiva tradicional',
       isGreen: true,
     },
     {
@@ -1074,17 +857,6 @@ muna_khoa: {
     mechanism: 'Monoterpenos volátiles que relajan el esfínter esofágico, expulsan gases y bloquean canales de calcio en músculo liso.',
   },
   practicalUsage: 'Infusionar 3 a 5 hojas secas en agua recién hervida durante 4 minutos tapado; tomar inmediatamente tras comidas pesadas.',
-  productTrivia: {
-    question: '¿Qué propiedad tradicional convierte a la Muña en el remedio predilecto de los viajeros del altiplano?',
-    options: [
-      'Alivia instantáneamente el mal de montaña (soroche) y los espasmos gastrointestinales',
-      'Induce un sueño profundo de más de 20 horas continuas',
-      'Eleva la presión arterial a niveles de emergencia cardiovascular',
-      'Congela los alimentos para conservarlos sin refrigeración',
-    ],
-    correctIndex: 0,
-    epistemicExplanation: 'Los monoterpenos volátiles de Minthostachys mollis dilatan los bronquios facilitando la oxigenación y disipan cólicos estomacales.',
-  },
 },
 
 koa_silvestre: {
@@ -1126,17 +898,6 @@ koa_silvestre: {
     mechanism: 'Compuestos aromáticos triterpénicos que ejercen acción antiinflamatoria en el árbol bronquial y estimulación neurológica.',
   },
   practicalUsage: 'Inhalar los vapores de su infusión caliente en agua de manantial o usar hojas secas en sahumados rituales de purificación.',
-  productTrivia: {
-    question: '¿Qué beneficio fisiológico brindan las resinas balsámicas de la Koa a más de 4.200 msnm en el Sajama?',
-    options: [
-      'Favorecen la apertura de vías respiratorias y oxigenación ante el aire gélido y enrarecido',
-      'Anulan por completo la necesidad de respirar oxígeno por varias horas',
-      'Paralizan las cuerdas vocales para evitar el gasto energético del habla',
-      'Transforman el agua corporal en vapor inflamable',
-    ],
-    correctIndex: 0,
-    epistemicExplanation: 'Las resinas aromáticas de Diplostephium relajan el árbol traqueobronquial permitiendo un intercambio gaseoso más eficiente en aire con baja presión de O2.',
-  },
 },
 };
 

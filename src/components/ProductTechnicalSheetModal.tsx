@@ -15,7 +15,7 @@ import { haptics } from '../utils/haptics';
 import { useRewardedAd } from '../hooks/useRewardedAd';
 import { EpistemicGatekeeper } from './EpistemicGatekeeper';
 import { TriviaQuestion } from '../types/epistemicTrivia';
-import { ETHNOBOTANICAL_TRIVIA_CORPUS } from '../data/ethnobotanicalTriviaCorpus';
+import { getProductTrivia } from '../data/superfoodQuizzes';
 import { getSuperfoodNutritionalProfile } from '../data/superfoodNutritionalProfiles';
 import { getUnifiedSuperfoodData } from '../data/unifiedSuperfoodCatalog';
 import { UnifiedProductCardCascade } from './UnifiedProductCardCascade';
@@ -79,52 +79,8 @@ export const ProductTechnicalSheetModal: React.FC<ProductTechnicalSheetModalProp
   const pantryStockGrams = state.pantryStock[ingredientId] || 0;
   const unifiedData = useMemo(() => getUnifiedSuperfoodData(ingredientId), [ingredientId]);
 
-  // Question generator for Trivia challenge - specifically tailored to the product
-  const triviaQuestion: TriviaQuestion = (() => {
-    if (unifiedData && unifiedData.productTrivia) {
-      const pt = unifiedData.productTrivia;
-      return {
-        id: `trivia_unified_${unifiedData.id}`,
-        question: pt.question,
-        correctAnswer: pt.options[pt.correctIndex],
-        distractors: pt.options.filter((_, idx) => idx !== pt.correctIndex) as [string, string, string],
-        explanation: pt.epistemicExplanation,
-      };
-    }
-
-    if (product && sectorData) {
-      const corpusMatch = ETHNOBOTANICAL_TRIVIA_CORPUS.find((q) =>
-        q.id.includes(product.ingredientId)
-      );
-      if (corpusMatch) return corpusMatch;
-
-      const chal = sectorData.triviaChallenge;
-      const correct = chal.options[chal.correctIndex] || chal.options[0];
-      const distractors = chal.options.filter((_, idx) => idx !== chal.correctIndex);
-      return {
-        id: `trivia_${product.ingredientId}_${sectorData.id}`,
-        question: chal.question,
-        correctAnswer: correct,
-        distractors: [
-          distractors[0] || 'Deducción errónea sobre el metabolismo vegetal',
-          distractors[1] || 'Mito nutricional popular sin sustento empírico',
-          distractors[2] || 'Suposición fisiológicamente falsa',
-        ],
-        explanation: chal.explanation.slice(0, 80) || 'Sinergia andina empíricamente comprobada.',
-      };
-    }
-    return {
-      id: 'trivia_fallback',
-      question: `¿Cuál es la principal adaptación biológica de ${productName}?`,
-      correctAnswer: 'Alta concentración de fitoquímicos y micronutrientes biodisponibles',
-      distractors: [
-        'Crecimiento acelerado únicamente mediante riego con azúcar',
-        'Pérdida de todos sus minerales al contacto con el aire',
-        'Incapacidad de metabolizar almidones complejos',
-      ],
-      explanation: 'Las condiciones de altitud y clima concentran sus compuestos bioactivos.',
-    };
-  })();
+  // Repaso con una pregunta del mismo quiz del alimento
+  const triviaQuestion: TriviaQuestion = useMemo(() => getProductTrivia(ingredientId), [ingredientId]);
 
   // Handle Video Ad Unlock (Sabiduría del Amauta)
   const handleUnlockWithVideo = async () => {

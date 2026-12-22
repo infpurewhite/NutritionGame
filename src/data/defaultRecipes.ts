@@ -38,7 +38,7 @@ export const BOLIVIAN_INTERACTIVE_RECIPES: AndeanRecipe[] = [
         technique: 'batan',
         actionText: 'Moler o procesar el Tarwi cocido hasta obtener una pasta lechosa sedosa y nutritiva.',
         durationSeconds: 8,
-        tipAndino: 'La leche de tarwi aporta emulsionantes naturales y un 45% de proteína limpia sin grasa saturada.',
+        tipAndino: 'La leche de tarwi desamargado aporta proteína y grasas insaturadas, y espesa la preparación.',
       },
       {
         order: 4,
@@ -59,7 +59,7 @@ export const BOLIVIAN_INTERACTIVE_RECIPES: AndeanRecipe[] = [
     servings: 4,
     description: 'La reina de la gastronomía boliviana. Caldo reconfortante de maní fresco molido en batán, enriquecido con pito de cañahua tostada para una inyección masiva de hierro biodisponible.',
     culturalHistory: 'Reconocida como patrimonio gastronómico de Bolivia, la sopa de maní es el plato de honor en celebraciones familiares y domingos de kermesse en todo el país.',
-    geneticBenefitsSummary: 'El maní criollo aporta grasas monoinsaturadas y niacina que favorecen la termogénesis celular, mientras la cañahua aporta 13mg de hierro por 100g para prevenir la hipoxemia tisular.',
+    geneticBenefitsSummary: 'El maní criollo aporta grasas monoinsaturadas y niacina, y la cañahua, hierro vegetal (10,8 mg por 100 g en seco).',
     healthGoalsTargeted: ['oxigenacion_altura', 'fuerza_vital', 'longevidad_antioxidante'],
     requiredIngredients: [
       { ingredientId: 'mani_criollo', amountGrams: 100, isKeySuperfood: true },
@@ -93,7 +93,7 @@ export const BOLIVIAN_INTERACTIVE_RECIPES: AndeanRecipe[] = [
         technique: 'tostado',
         actionText: 'Espolvorear el pito de cañahua tostada y finalizar con un toque de gotas de jugo fresco de tumbo antes de servir.',
         durationSeconds: 10,
-        tipAndino: 'La vitamina C del tumbo quintuplica la asimilación del hierro de la cañahua en el organismo.',
+        tipAndino: 'La vitamina C del tumbo ayuda a absorber el hierro de la cañahua.',
       },
     ],
   },

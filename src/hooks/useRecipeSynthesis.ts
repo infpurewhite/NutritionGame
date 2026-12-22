@@ -199,7 +199,7 @@ export const BOLIVIAN_SUPERFOOD_GEOGRAPHY: Record<string, GeographicIngredientCl
     biomeEmoji: '🌱',
     mapSectorId: 'sector_mizque_cliza',
     mapWorldNumber: 2,
-    hintMessage: 'El gigante proteico de los Andes (45% proteína). Explora los valles fértiles de Mizque en el Mundo 2.',
+    hintMessage: 'El gigante proteico de los Andes. Explora los valles fértiles de Mizque en el Mundo 2.',
   },
   mani_criollo: {
     region: 'Valles',
@@ -269,7 +269,7 @@ export const BOLIVIAN_SUPERFOOD_GEOGRAPHY: Record<string, GeographicIngredientCl
     biomeEmoji: '🍈',
     mapSectorId: 'sector_coroico_caranavi',
     mapWorldNumber: 3,
-    hintMessage: 'Bomba de Vitamina C que quintuplica la absorción de hierro. Explora las laderas templadas del Mundo 2 y 3.',
+    hintMessage: 'Muy rico en vitamina C, que ayuda a absorber el hierro vegetal. Explora las laderas templadas del Mundo 2 y 3.',
   },
   yacon_boliviano: {
     region: 'Valles',
@@ -279,7 +279,7 @@ export const BOLIVIAN_SUPERFOOD_GEOGRAPHY: Record<string, GeographicIngredientCl
     biomeEmoji: '🥕',
     mapSectorId: 'sector_coroico_caranavi',
     mapWorldNumber: 3,
-    hintMessage: 'Dulzura pura de FOS prebióticos con índice glucémico cero. Crece en el límite entre Valles y Yungas.',
+    hintMessage: 'Dulzura con FOS prebióticos. Crece en el límite entre Valles y Yungas.',
   },
   amaranto_kiwicha: {
     region: 'Valles',
@@ -371,7 +371,7 @@ export const BOLIVIAN_SUPERFOOD_GEOGRAPHY: Record<string, GeographicIngredientCl
     biomeEmoji: '🍊',
     mapSectorId: 'sector_chiquitos_pantanal',
     mapWorldNumber: 4,
-    hintMessage: 'Fruta endémica boliviana de pulpa agridulce con gutiferonas anticancerígenas. En las tierras cálidas de Moxos.',
+    hintMessage: 'Fruta boliviana de pulpa agridulce. En las tierras cálidas del oriente.',
   },
   baru_chiquitano: {
     region: 'Amazonía',
