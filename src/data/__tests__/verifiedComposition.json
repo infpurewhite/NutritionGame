@@ -1,0 +1,218 @@
+{
+  "dataset": "Andean crops nutrient composition dataset",
+  "version": "0.15.0",
+  "basis": "100 g de porción comestible",
+  "ingredients": {
+    "quinua_real": {
+      "crop": "quinoa",
+      "food": "Quinoa, uncooked",
+      "source": "usda-sr-legacy-2018",
+      "values": {
+        "calories": 368,
+        "protein": 14.12,
+        "carbohydrates": 64.16,
+        "fiber": 7.0,
+        "fats": 6.07,
+        "ironMg": 4.57,
+        "calciumMg": 47,
+        "zincMg": 3.1
+      }
+    },
+    "canahua": {
+      "crop": "canihua",
+      "food": "Seed, dry (yellow variety)",
+      "source": "ins-2023-tpca",
+      "values": {
+        "calories": 381,
+        "protein": 15.7,
+        "carbohydrates": 62.5,
+        "fats": 7.5,
+        "ironMg": 10.8,
+        "calciumMg": 87,
+        "vitaminCMg": 2.2
+      }
+    },
+    "tarwi_chocho": {
+      "crop": "tarwi",
+      "food": "Seed, cooked with the seed coat",
+      "source": "ins-2023-tpca",
+      "values": {
+        "calories": 140,
+        "protein": 11.6,
+        "carbohydrates": 9.5,
+        "fiber": 2.8,
+        "fats": 8.6,
+        "ironMg": 1.4,
+        "calciumMg": 30,
+        "zincMg": 1.38,
+        "vitaminCMg": 0.0
+      }
+    },
+    "chuno_tunta": {
+      "crop": "chuno",
+      "food": "Black chuño (freeze-dried potato)",
+      "source": "ins-2023-tpca",
+      "values": {
+        "calories": 333,
+        "protein": 4.0,
+        "carbohydrates": 79.4,
+        "fats": 0.2,
+        "ironMg": 0.9,
+        "calciumMg": 44,
+        "vitaminCMg": 1.7
+      }
+    },
+    "tumbo_andino": {
+      "crop": "tumbo",
+      "food": "Fruit without the rind, fresh",
+      "source": "ins-2023-tpca",
+      "values": {
+        "calories": 37,
+        "protein": 2.1,
+        "carbohydrates": 12.1,
+        "fiber": 4.8,
+        "fats": 0.4,
+        "ironMg": 0.28,
+        "calciumMg": 8,
+        "vitaminCMg": 159.94
+      }
+    },
+    "maca_andina": {
+      "crop": "maca",
+      "food": "Hypocotyl, dried",
+      "source": "ins-2023-tpca",
+      "values": {
+        "calories": 301,
+        "protein": 11.8,
+        "carbohydrates": 66.3,
+        "fats": 1.6,
+        "ironMg": 14.7,
+        "calciumMg": 247,
+        "vitaminCMg": 2.5
+      }
+    },
+    "yacon_boliviano": {
+      "crop": "yacon",
+      "food": "Storage root, fresh",
+      "source": "ins-2023-tpca",
+      "values": {
+        "calories": 51,
+        "protein": 0.3,
+        "carbohydrates": 12.5,
+        "fats": 0.3,
+        "ironMg": 0.3,
+        "calciumMg": 23,
+        "vitaminCMg": 13.1
+      }
+    },
+    "amaranto_kiwicha": {
+      "crop": "kiwicha",
+      "food": "Amaranth grain, uncooked (species not specified by the source)",
+      "source": "usda-sr-legacy-2018",
+      "values": {
+        "calories": 371,
+        "protein": 13.56,
+        "carbohydrates": 65.25,
+        "fiber": 6.7,
+        "fats": 7.02,
+        "ironMg": 7.61,
+        "calciumMg": 159,
+        "zincMg": 2.87,
+        "vitaminCMg": 4.2
+      }
+    },
+    "mani_criollo": {
+      "crop": "peanut",
+      "food": "Peanuts, all types, raw",
+      "source": "usda-sr-legacy-2018",
+      "values": {
+        "calories": 567,
+        "protein": 25.8,
+        "carbohydrates": 16.13,
+        "fiber": 8.5,
+        "fats": 49.24,
+        "ironMg": 4.58,
+        "calciumMg": 92,
+        "zincMg": 3.27,
+        "vitaminCMg": 0.0
+      }
+    },
+    "papa_huaycha": {
+      "crop": "potato",
+      "food": "Potatoes, flesh and skin, raw",
+      "source": "usda-sr-legacy-2018",
+      "values": {
+        "calories": 77,
+        "protein": 2.05,
+        "carbohydrates": 17.49,
+        "fiber": 2.1,
+        "fats": 0.09,
+        "ironMg": 0.81,
+        "calciumMg": 12,
+        "zincMg": 0.3,
+        "vitaminCMg": 19.7
+      }
+    },
+    "castana_amazonica": {
+      "crop": "brazil-nut",
+      "food": "Seed (shelled nut)",
+      "source": "ins-2023-tpca",
+      "values": {
+        "calories": 647,
+        "protein": 13.0,
+        "carbohydrates": 10.7,
+        "fiber": 4.7,
+        "fats": 69.0,
+        "ironMg": 2.1,
+        "calciumMg": 144,
+        "zincMg": 4.06,
+        "vitaminCMg": 2.7
+      }
+    },
+    "chirimoya_valle": {
+      "crop": "cherimoya",
+      "food": "Cherimoya, raw",
+      "source": "usda-sr-legacy-2018",
+      "values": {
+        "calories": 75,
+        "protein": 1.57,
+        "carbohydrates": 17.71,
+        "fiber": 3.0,
+        "fats": 0.68,
+        "ironMg": 0.27,
+        "calciumMg": 10,
+        "zincMg": 0.16,
+        "vitaminCMg": 12.6
+      }
+    },
+    "camu_camu_boliviano": {
+      "crop": "camu-camu",
+      "food": "Fruit pulp, fresh",
+      "source": "ins-2023-tpca",
+      "values": {
+        "calories": 24,
+        "protein": 0.5,
+        "carbohydrates": 5.9,
+        "fats": 0.1,
+        "ironMg": 0.5,
+        "calciumMg": 28,
+        "vitaminCMg": 2780.0
+      }
+    },
+    "oca_andina": {
+      "crop": "oca",
+      "food": "Tuber, peeled, fresh",
+      "source": "ins-2023-tpca",
+      "values": {
+        "calories": 53,
+        "protein": 0.7,
+        "carbohydrates": 15.6,
+        "fiber": 2.4,
+        "fats": 0.0,
+        "ironMg": 0.47,
+        "zincMg": 0.14,
+        "vitaminCMg": 23.92
+      }
+    }
+  }
+}

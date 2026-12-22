@@ -102,7 +102,7 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
         phytochemical: 'Complejo Bioflavonoide de Ácido Ascórbico',
         biochemicalClass: 'Vitamina C ligada a rutina y quercetina',
         biologicalTarget: 'Enzima Prolil-4-hidroxilasa y sistema inmune',
-        cellularBenefit: 'Triplica la absorción de hierro vegetal y cataliza la formación de colágeno en tendones.',
+        cellularBenefit: 'Ayuda a absorber el hierro vegetal; la vitamina C también participa en la formación de colágeno.',
       },
       {
         phytochemical: 'Antocianinas (Cianidina-3-glucósido)',
@@ -278,7 +278,7 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       effectIfNotNeutralized: 'Intensa amargura, hipotensión y posible neurotoxicidad si se consume sin desamargar.',
       ancestralNeutralizationTechnique: 'Cocción inicial breve y desamargado en costales bajo corriente de agua de río durante 5 a 7 días.',
       traditionalEquipment: 'Costales de fibra de llama o cáñamo sumergidos en corrientes de agua limpia',
-      scientificBioavailabilityGain: 'Elimina el 99.7% de los alcaloides, convirtiendo al tarwi en un concentrado de 50% de proteína inocua.',
+      scientificBioavailabilityGain: 'Retira los alcaloides tóxicos y deja una leguminosa segura y rica en proteína.',
     },
     phytochemicalDeepDive: [
       {
@@ -458,7 +458,7 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       effectIfNotNeutralized: 'Sensación de aspereza dental y reflujo leve en estómagos hipersensibles.',
       ancestralNeutralizationTechnique: 'Consumo junto a harinas andinas tostadas (pito de cañahua) o en batidos con agua de canela.',
       traditionalEquipment: 'Colador de tela de algodón o consumo directo masticando la pulpa con las semillas',
-      scientificBioavailabilityGain: 'El medio ácido triplica la solubilidad del hierro presente en granos acompañantes.',
+      scientificBioavailabilityGain: 'El medio ácido ayuda a mantener soluble el hierro de los granos acompañantes.',
     },
     phytochemicalDeepDive: [
       {
@@ -529,14 +529,14 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
         'Tostado en seco directo a fuego vivo en tiesto de barro con movimiento circular continuo y posterior molienda en batán de piedra.',
       traditionalEquipment: 'Tiesto de barro andino (k´analla) y batán de granito andino',
       scientificBioavailabilityGain:
-        'Despierta aromas tostados únicos y deja el 100% de los 13mg de hierro no hemo listos para digestión inmediata.',
+        'Despierta aromas tostados únicos y deja el grano listo para comer.',
     },
     phytochemicalDeepDive: [
       {
         phytochemical: 'Hierro No Hemo Biodisponible y Zinc Iónico',
         biochemicalClass: 'Cationes minerales divalentes (Fe²⁺ / Zn²⁺)',
         biologicalTarget: 'Eritroblastos de la médula ósea y hemoglobina',
-        cellularBenefit: 'Estimula la producción de glóbulos rojos combatiendo el soroche y la fatiga por hipoxia.',
+        cellularBenefit: 'Aporta hierro vegetal, que se absorbe mejor con vitamina C.',
       },
       {
         phytochemical: 'Procianidinas y Monómeros de Flavanol',
@@ -635,7 +635,7 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
         phytochemical: 'Antocianinas Petunidinas y Malvidinas',
         biochemicalClass: 'Flavonoides pigmentarios de la cáscara',
         biologicalTarget: 'Pared endotelial y presión arterial sistémica',
-        cellularBenefit: 'Acción antihipertensiva natural y reducción del estrés oxidativo vascular.',
+        cellularBenefit: 'Aporta potasio y compuestos fenólicos dentro de una dieta variada.',
       },
     ],
   },

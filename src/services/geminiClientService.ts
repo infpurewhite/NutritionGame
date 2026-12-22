@@ -50,14 +50,14 @@ function generateOfflineFallbackEvaluation(
     synergies.push({
       pair: 'Tumbo (Ácido Ascórbico / Vitamina C) + Granos Andinos (Hierro No Hemo)',
       mechanism:
-        'El ácido ascórbico del tumbo reduce el catión férrico (Fe3+) a ferroso (Fe2+) soluble en el lumen duodenal, quelando el hierro y contrarrestando la inhibición por fitatos para triplicar la absorción biodisponible.',
+        'La vitamina C del tumbo mantiene el hierro vegetal en forma soluble (Fe2+) y contrarresta en parte a los fitatos, lo que mejora su absorción en esa comida.',
       tier: 'Supported',
     });
   }
 
   if (hasTarwi && (hasQuinoa || hasCanahua)) {
     synergies.push({
-      pair: 'Tarwi (Leguminosa 45% Proteína) + Quinua/Cañahua (Pseudocereal)',
+      pair: 'Tarwi (leguminosa) + Quinua/Cañahua (pseudocereal)',
       mechanism:
         'Complementariedad proteica perfecta: el tarwi aporta lisina y arginina en altas concentraciones, mientras que la quinua y cañahua completan los aminoácidos azufrados (metionina y cisteína), logrando un PDCAAS cercano a 1.0.',
       tier: 'Supported',

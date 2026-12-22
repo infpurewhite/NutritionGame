@@ -5,6 +5,7 @@ import {
   Sparkles,
   Mountain,
   Zap,
+  AlertTriangle,
   Lock,
   Unlock,
   Scale,
@@ -169,10 +170,9 @@ export const SuperfoodDetailModal: React.FC<SuperfoodDetailModalProps> = ({
     if (!ingredient) return null;
     return SUPERFOOD_ACADEMIC_DATA[ingredient.id] || {
       scientificValidation: ingredient.scientificValidation || {
-        summary: `Estudios de caracterización bioquímica en ${ingredient.name} (${ingredient.scientificName}) avalan su alto valor biológico y densidad de micronutrientes esenciales.`,
-        laboratoryEvidence: 'Evaluaciones cromatográficas confirman la estabilidad de sus fitoquímicos y macronutrientes.',
-        metabolicPathway: 'Modulación de la captación de glucosa celular y soporte mitocondrial.',
-        altitudeBiomarker: 'Optimización del equilibrio electrolítico y resistencia celular.',
+        summary: `Aún no hay un resumen verificado para ${ingredient.name}.`,
+        laboratoryEvidence: 'Sin evidencia verificada en la aplicación.',
+        openQuestions: 'No hay beneficios para la salud confirmados con una fuente verificada.',
       },
       academicSources: ingredient.academicSources || [],
     };
@@ -840,7 +840,7 @@ export const SuperfoodDetailModal: React.FC<SuperfoodDetailModalProps> = ({
                             <Sparkles className="w-4 h-4" />
                           </div>
                           <span className="text-xs font-bold text-sky-300 uppercase tracking-wider">
-                            Resumen Bioquímico de Adaptación Andina
+                            Qué sabemos de este alimento
                           </span>
                         </div>
                         <p className="text-xs text-stone-200 leading-relaxed">
@@ -851,34 +851,22 @@ export const SuperfoodDetailModal: React.FC<SuperfoodDetailModalProps> = ({
                       {/* Laboratory Evidence & Analytical Methods */}
                       <div className="p-3.5 rounded-2xl bg-stone-950 border border-stone-800 space-y-2">
                         <span className="text-xs font-bold text-stone-300 uppercase tracking-wider block">
-                          🔬 Evidencia Experimental de Laboratorio
+                          🔬 Qué se ha estudiado
                         </span>
                         <div className="text-xs text-stone-300 leading-relaxed bg-[#14110f] p-3 rounded-xl border border-[#2a221d]">
                           {academicData?.scientificValidation.laboratoryEvidence}
                         </div>
                       </div>
 
-                      {/* Cellular Pathway & Altitude Biomarkers */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        <div className="p-3 rounded-xl bg-stone-950 border border-stone-800 space-y-1.5">
-                          <strong className="text-amber-300 block flex items-center gap-1">
-                            <Zap className="w-3.5 h-3.5 text-amber-400" />
-                            Vía Metabólica Celular:
-                          </strong>
-                          <p className="text-stone-300 text-[11px] leading-relaxed">
-                            {academicData?.scientificValidation.metabolicPathway}
-                          </p>
-                        </div>
-
-                        <div className="p-3 rounded-xl bg-stone-950 border border-stone-800 space-y-1.5">
-                          <strong className="text-emerald-300 block flex items-center gap-1">
-                            <Mountain className="w-3.5 h-3.5 text-emerald-400" />
-                            Biomarcador de Altura:
-                          </strong>
-                          <p className="text-stone-300 text-[11px] leading-relaxed">
-                            {academicData?.scientificValidation.altitudeBiomarker}
-                          </p>
-                        </div>
+                      {/* Lo que la evidencia aún no demuestra */}
+                      <div className="p-3 rounded-xl bg-stone-950 border border-stone-800 space-y-1.5 text-xs">
+                        <strong className="text-amber-300 flex items-center gap-1">
+                          <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+                          Lo que aún no se sabe:
+                        </strong>
+                        <p className="text-stone-300 text-[11px] leading-relaxed">
+                          {academicData?.scientificValidation.openQuestions}
+                        </p>
                       </div>
 
                       {/* CTA to Step to Layer 5: Fuentes Académicas */}
@@ -889,7 +877,7 @@ export const SuperfoodDetailModal: React.FC<SuperfoodDetailModalProps> = ({
                             Nivel 5: Fuentes Académicas (Artículos Científicos)
                           </span>
                           <p className="text-[11px] text-stone-300">
-                            Publicaciones revisadas por pares, títulos formales y enlaces DOI / PubMed oficiales.
+                            Referencias verificadas, con enlace a la publicación o a la tabla de composición.
                           </p>
                         </div>
                         <button
@@ -930,10 +918,12 @@ export const SuperfoodDetailModal: React.FC<SuperfoodDetailModalProps> = ({
                       <div className="p-3.5 rounded-2xl bg-gradient-to-r from-rose-950/40 to-stone-950 border border-rose-600/40 space-y-1">
                         <h4 className="text-xs font-bold text-rose-200 uppercase tracking-wider flex items-center gap-1.5">
                           <BookOpen className="w-3.5 h-3.5 text-rose-400" />
-                          Evidencia Académica Indexada: {ingredient.name}
+                          Fuentes verificadas: {ingredient.name}
                         </h4>
                         <p className="text-xs text-stone-300 leading-relaxed">
-                          La información nutricional y los mecanismos biológicos presentados en NutriAndina están fundamentados en investigaciones científicas publicadas en revistas internacionales revisadas por pares (Peer-Reviewed).
+                          {academicData?.academicSources.length
+                            ? 'Comprobamos que cada publicación existe y resumimos solo lo que dice. No respaldan por sí solas un beneficio para la salud.'
+                            : 'Todavía no encontramos una fuente verificada para este alimento. Trata sus beneficios como tradición, no como evidencia.'}
                         </p>
                       </div>
 
@@ -948,7 +938,7 @@ export const SuperfoodDetailModal: React.FC<SuperfoodDetailModalProps> = ({
                             >
                               <div className="flex items-start justify-between gap-2">
                                 <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-300 border border-rose-500/30">
-                                  Artículo #{sIdx + 1} • {source.year}
+                                  Fuente #{sIdx + 1} • {source.year}
                                 </span>
                                 <button
                                   type="button"
@@ -987,8 +977,8 @@ export const SuperfoodDetailModal: React.FC<SuperfoodDetailModalProps> = ({
 
                               {/* Key Finding Box */}
                               <div className="text-xs text-stone-300 leading-relaxed bg-[#130f0d] p-3 rounded-xl border border-stone-800/80">
-                                <strong className="text-amber-400 block mb-1">Hallazgo Clave del Estudio:</strong>
-                                "{source.keyFinding}"
+                                <strong className="text-amber-400 block mb-1">Qué dice la fuente:</strong>
+                                {source.keyFinding}
                               </div>
 
                               {/* Clickable Academic Link / DOI Button */}

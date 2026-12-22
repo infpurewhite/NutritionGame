@@ -338,7 +338,7 @@ export const OnboardingOverlay: React.FC<OnboardingOverlayProps> = ({
                     >
                       <span className="text-base block">🌾</span>
                       <span className="text-[11px] font-bold block">Cañahua</span>
-                      <span className="text-[9px] text-amber-300 block font-mono">13mg Hierro</span>
+                      <span className="text-[9px] text-amber-300 block font-mono">10,8 mg Hierro</span>
                     </button>
 
                     <button
@@ -352,7 +352,7 @@ export const OnboardingOverlay: React.FC<OnboardingOverlayProps> = ({
                     >
                       <span className="text-base block">🌱</span>
                       <span className="text-[11px] font-bold block">Tarwi</span>
-                      <span className="text-[9px] text-sky-300 block font-mono">51% Proteína</span>
+                      <span className="text-[9px] text-sky-300 block font-mono">11,6 g Proteína</span>
                     </button>
 
                     <button
@@ -378,7 +378,7 @@ export const OnboardingOverlay: React.FC<OnboardingOverlayProps> = ({
                     )}
                     {selectedPantrySample === 'tarwi' && (
                       <p>
-                        🌱 <strong className="text-sky-300">Tarwi (Chocho):</strong> Lupino andino con índice glucémico prácticamente plano. Ideal para regular la glucosa y generar saciedad prolongada.
+                        🌱 <strong className="text-sky-300">Tarwi (Chocho):</strong> Lupino andino con mucha proteína y fibra. Cómelo siempre desamargado.
                       </p>
                     )}
                     {selectedPantrySample === 'chuno' && (

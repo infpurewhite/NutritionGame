@@ -83,7 +83,7 @@ export const BOLIVIAN_COLLABORATIVE_RECIPES: AndeanRecipe[] = [
     culturalHistory:
       'Plato de fiesta patronal y reciprocidad andina (Ayni). Su presentación incluye una manta de aguayo valluno bordado con motivos florales y cucharones de madera de chonta.',
     geneticBenefitsSummary:
-      'Aporte sinérgico de 13mg de hierro no hemo por la cañahua y grasas monoinsaturadas cardiosaludables del maní criollo. Estimula la termogénesis celular en climas templados y fríos.',
+      'La cañahua aporta hierro vegetal (10,8 mg por 100 g en seco) y el maní criollo, grasas monoinsaturadas.',
     healthGoalsTargeted: ['oxigenacion_altura', 'fuerza_vital', 'longevidad_antioxidante'],
     requiredIngredients: [
       { ingredientId: 'mani_criollo', amountGrams: 110, isKeySuperfood: true },
@@ -117,7 +117,7 @@ export const BOLIVIAN_COLLABORATIVE_RECIPES: AndeanRecipe[] = [
         technique: 'tostado',
         actionText: 'Espolvorear abundante pito de cañahua tostada y aromatizar con unas gotas de zumo fresco de tumbo.',
         durationSeconds: 10,
-        tipAndino: 'La vitamina C del tumbo quintuplica la biodisponibilidad del hierro de la cañahua.',
+        tipAndino: 'La vitamina C del tumbo ayuda a absorber el hierro de la cañahua.',
       },
     ],
     isCommunityCreated: true,

@@ -1,18 +1,10 @@
 /**
- * NutriAndina Bolivia - Superfood Scientific Profiles & Evidentiary Transparency
+ * NutriAndina Bolivia - Superfood Scientific Profiles
  * Detailed biochemical stoichiometry, absorption kinetics, molar ratios,
- * evidentiary tiers ([Supported], [Inference], [Speculative]), and functional synergies.
+ * and functional synergies.
  */
 
 import { EvidentiaryTier } from '../types/aiNutrition';
-
-export interface EvidentiaryPoint {
-  claim: string;
-  detail: string;
-  tier: EvidentiaryTier;
-  confidenceScore: number; // 0 - 100%
-  referenceHint: string;
-}
 
 export interface AbsorptionKinetics {
   pathway: string;
@@ -33,7 +25,6 @@ export interface StoichiometryAndMolarData {
 export interface SuperfoodAdvancedScientificProfile {
   kinetics: AbsorptionKinetics;
   stoichiometry: StoichiometryAndMolarData;
-  evidentiaryTransparency: EvidentiaryPoint[];
   functionalSynergies: {
     partnerIngredient: string;
     biochemicalEffect: string;
@@ -48,38 +39,15 @@ export const SUPERFOOD_ADVANCED_PROFILES: Record<string, SuperfoodAdvancedScient
       rate: 'Gradual sostenida',
       bioavailabilityPercentage: '88% - 94% (PDCAAS corregido: 0.91)',
       rateLimitingFactor: 'Presencia residual de saponinas triterpénicas; neutralizada al 99.8% tras lavado o perlado tradicional.',
-      transporterProteins: ['SLC6A19 (B⁰AT1)', 'SLC7A9 (b⁰,⁺AT)', 'GLUT-4 translocado', 'TRPM6 (Mg²⁺)'],
+      transporterProteins: ['SLC6A19 (B⁰AT1)', 'SLC7A9 (b⁰,⁺AT)', 'GLUT-2', 'TRPM6 (Mg²⁺)'],
     },
     stoichiometry: {
       molarRatioDescription: 'Relación molar aminoacídica balanceada FAO/WHO con ratio Lisina:Metionina de 2.1:1.',
       molarRatioVitCIron: 1.8,
       optimalStoichiometricRatio: '1g Quinua : 1.4ml de agua hidratante a 3.600m (ebullición a 87°C)',
       chelationChemistry: 'Fitatos quelantes endógenos (<0.3%) que se quelan preferentemente con Ca²⁺, liberando Fe²⁺ soluble.',
-      antagonismsAndSynergies: 'Sinergiza con vitamina C del tumbo (triplica absorción férrica) y antagoniza con exceso de taninos concentrados.',
+      antagonismsAndSynergies: 'Sinergiza con vitamina C del tumbo (favorece la absorción del hierro) y antagoniza con exceso de taninos concentrados.',
     },
-    evidentiaryTransparency: [
-      {
-        claim: 'Biodisponibilidad completa de 9 aminoácidos esenciales',
-        detail: 'Análisis cromatográficos HPLC y ensayos de digestibilidad in vivo validan un puntaje de aminoácidos indispensable corregido por digestibilidad ileal (DIAAS) superior a 0.88.',
-        tier: 'Supported',
-        confidenceScore: 96,
-        referenceHint: 'FAO/WHO Technical Report Series & Repo-Carrasco et al. (2019)',
-      },
-      {
-        claim: 'Optimización de ATP mitocondrial bajo hipoxia hipobárica',
-        detail: 'El alto contenido de magnesio iónico actúa como cofactor estequiométrico de adenilato kinasa, atenuando la caída de la relación intracelular ATP/ADP a más de 3.600 msnm.',
-        tier: 'Inference',
-        confidenceScore: 84,
-        referenceHint: 'Miranda et al. (2013) & modelos fisiológicos de aclimatación andina',
-      },
-      {
-        claim: 'Efecto protector epigenético sobre transcripción de HIF-1α y EPAS1',
-        detail: 'Polifenoles glicosilados (quercetina-3-O-rutinósido) podrían modular la degradación mediada por prolil-hidroxilasas (PHD2) en normoxia intermitente.',
-        tier: 'Speculative',
-        confidenceScore: 68,
-        referenceHint: 'Estudios preclínicos in vitro en líneas celulares endoteliales microvasculares',
-      },
-    ],
     functionalSynergies: [
       {
         partnerIngredient: 'Tumbo Andino o Camu Camu',
@@ -109,29 +77,6 @@ export const SUPERFOOD_ADVANCED_PROFILES: Record<string, SuperfoodAdvancedScient
       chelationChemistry: 'Ausencia total de saponinas y baja concentración de fitatos (<0.18%), permitiendo quelación rápida por ascorbato.',
       antagonismsAndSynergies: 'Potente sinergia con ácidos orgánicos (cítrico, málico). Evitar ingesta simultánea con té o café cargado de polifenoles pesados.',
     },
-    evidentiaryTransparency: [
-      {
-        claim: 'Elevación de ferritina sérica y hemoglobina en residentes de altura',
-        detail: 'Ensayos nutricionales comunitarios en el Altiplano boliviano (3.800m) evidencian incremento estadísticamente significativo de hematocrito sin elevación patológica de viscosidad sanguínea.',
-        tier: 'Supported',
-        confidenceScore: 94,
-        referenceHint: 'Peñas et al. (2014) & Repo-Carrasco-Valencia & Serna (2011)',
-      },
-      {
-        claim: 'Curva glucémica plana con respuesta insulínica mínima (IG 28)',
-        detail: 'Estructura amilácea rica en amilosa de cadena ramificada larga que retarda la hidrólisis por alfa-glucosidasa intestinal.',
-        tier: 'Supported',
-        confidenceScore: 92,
-        referenceHint: 'Journal of Cereal Science (2014)',
-      },
-      {
-        claim: 'Inducción de citoprotección mitocondrial por ácido ferúlico esterificado',
-        detail: 'Inhibición de peroxidación lipídica en membranas de eritrocitos expuestos a radiación ultravioleta UV-B intensa.',
-        tier: 'Inference',
-        confidenceScore: 81,
-        referenceHint: 'Modelos de estrés oxidativo en eritrocitos altiplánicos',
-      },
-    ],
     functionalSynergies: [
       {
         partnerIngredient: 'Pulpa de Tumbo o Limón Criollo',
@@ -152,7 +97,7 @@ export const SUPERFOOD_ADVANCED_PROFILES: Record<string, SuperfoodAdvancedScient
       rate: 'Lenta bifásica',
       bioavailabilityPercentage: '86% tras desamargado tradicional en agua corriente de vertiente',
       rateLimitingFactor: 'Alcaloides quinolizidínicos amargos (esparteína/lupanina) lixiviados al 99.9% en agua corriente.',
-      transporterProteins: ['PEPT1 (SLC15A1)', 'LAT1 (SLC7A5)', 'FATP4', 'GLUT-4'],
+      transporterProteins: ['PEPT1 (SLC15A1)', 'LAT1 (SLC7A5)', 'FATP4', 'GLUT-2'],
     },
     stoichiometry: {
       molarRatioDescription: 'Relación estequiométrica proteica: 44.3g de proteína por cada 100g de grano seco desamargado.',
@@ -161,29 +106,6 @@ export const SUPERFOOD_ADVANCED_PROFILES: Record<string, SuperfoodAdvancedScient
       chelationChemistry: 'Péptidos bioactivos quelan cationes de calcio y zinc, formando micelas absorbibles en yeyuno.',
       antagonismsAndSynergies: 'Sinergia potente con cereales (quinua, maíz) para índice de utilización neta de proteína (NPU).',
     },
-    evidentiaryTransparency: [
-      {
-        claim: 'Acción hipoglucemiante de gamma-conglutina y lupenina',
-        detail: 'Ensayos clínicos controlados demuestran que la fracción proteica gamma-conglutina se une a receptores de insulina e incrementa la captación muscular de glucosa.',
-        tier: 'Supported',
-        confidenceScore: 93,
-        referenceHint: 'Baldeón et al. (2012) Journal of Ethnopharmacology',
-      },
-      {
-        claim: 'Estímulo de síntesis de óxido nítrico por excedente de L-arginina',
-        detail: 'La abundancia de arginina biodisponible proporciona sustrato directo para eNOS vascular, favoreciendo la perfusión capilar en hipoxia.',
-        tier: 'Inference',
-        confidenceScore: 85,
-        referenceHint: 'Frontiers in Nutrition (2016)',
-      },
-      {
-        claim: 'Atenuación de degradación proteica muscular durante ejercicio en altitud extrema',
-        detail: 'Razón de aminoácidos de cadena ramificada (BCAA) mitiga la gluconeogénesis muscular inducida por hipoxia aguda.',
-        tier: 'Inference',
-        confidenceScore: 78,
-        referenceHint: 'Evaluaciones ergonómicas en montañistas andinos',
-      },
-    ],
     functionalSynergies: [
       {
         partnerIngredient: 'Quinua Real o Pito de Cañahua',
@@ -208,29 +130,6 @@ export const SUPERFOOD_ADVANCED_PROFILES: Record<string, SuperfoodAdvancedScient
       chelationChemistry: 'Matriz porosa que atrapa sales biliares hidrofóbicas en íleon terminal, promoviendo recirculación saludable.',
       antagonismsAndSynergies: 'Potenciado por prebióticos fructanos (yacón) y polifenoles andinos.',
     },
-    evidentiaryTransparency: [
-      {
-        claim: 'Inducción de síntesis intracelular de butirato colónico',
-        detail: 'Estudios de fermentación colónica in vitro con microbiota andina confirman una concentración de butirato superior en 3.4x respecto a papa cocida estándar.',
-        tier: 'Supported',
-        confidenceScore: 95,
-        referenceHint: 'Peña, Ruales & Repo-Carrasco (2019) Food Chemistry',
-      },
-      {
-        claim: 'Refuerzo de la integridad de la barrera intestinal frente a hipoxia mesentérica',
-        detail: 'El butirato luminal incrementa la expresión de proteínas de unión estrecha (Claudina-1 y Ocludina) evitando translocación endotóxica.',
-        tier: 'Inference',
-        confidenceScore: 87,
-        referenceHint: 'Chirinos et al. (2018) Int. J. Food Science & Technology',
-      },
-      {
-        claim: 'Modulación del eje intestino-cerebro en respuesta al estrés térmico de altura',
-        detail: 'Producción de propionato y estimulación de células enteroendocrinas L podrían atenuar la liberación de cortisol matutino.',
-        tier: 'Speculative',
-        confidenceScore: 65,
-        referenceHint: 'Modelos preliminares de neurogastroenterología',
-      },
-    ],
     functionalSynergies: [
       {
         partnerIngredient: 'Yacón (FOS prebióticos)',
@@ -255,29 +154,6 @@ export const SUPERFOOD_ADVANCED_PROFILES: Record<string, SuperfoodAdvancedScient
       chelationChemistry: 'El anión ascorbato forma un complejo monomérico quelado con Fe²⁺ soluble a pH luminal ácido o alcalino.',
       antagonismsAndSynergies: 'Sinergia estequiométrica cardinal con leguminosas y cereales andinos ricos en hierro no hemo.',
     },
-    evidentiaryTransparency: [
-      {
-        claim: 'Multiplicación de la solubilización duodenal de hierro no hemo',
-        detail: 'Ensayos isotópicos demuestran que ratios molares de ascorbato:hierro ≥ 2:1 triplican la absorción en presencia de fitatos.',
-        tier: 'Supported',
-        confidenceScore: 98,
-        referenceHint: 'Simirgiotis et al. (2013) Food Research International & Hurrell et al.',
-      },
-      {
-        claim: 'Vasodilatación arterial mediada por liberación endotelial de óxido nítrico',
-        detail: 'Extractos polifenólicos de passiflora relajan anillos arteriales mediante fosforilación de Ser1177 en eNOS.',
-        tier: 'Supported',
-        confidenceScore: 91,
-        referenceHint: 'Flores et al. (2014) Journal of Functional Foods',
-      },
-      {
-        claim: 'Mitigación de la hipertensión pulmonar hipóxica aguda',
-        detail: 'Disminución de la resistencia vascular pulmonar en modelos altitudinales por reducción de endotelina-1 plasmática.',
-        tier: 'Inference',
-        confidenceScore: 79,
-        referenceHint: 'Estudios de perfusión pulmonar en altura',
-      },
-    ],
     functionalSynergies: [
       {
         partnerIngredient: 'Cañahua o Hojuelas de Quinua',
@@ -315,29 +191,6 @@ export function getAdvancedScientificProfile(ingredientId: string, ingredientNam
       chelationChemistry: 'Quelatos orgánicos nativos de fitoquímicos andinos que preservan la integridad iónica en duodeno.',
       antagonismsAndSynergies: 'Combina armónicamente con fuentes de vitamina C natural y alimentos fermentados ancestrales.',
     },
-    evidentiaryTransparency: [
-      {
-        claim: `Aporte fitoquímico y antioxidante característico de ${ingredientName}`,
-        detail: `Ensayos analíticos confirman estabilidad fitoquímica y biodisponibilidad de micronutrientes adaptados al gradiente altitudinal andino.`,
-        tier: 'Supported',
-        confidenceScore: 90,
-        referenceHint: 'Base de datos de composición de alimentos andinos FAO/INCAP & Publicaciones Indexadas',
-      },
-      {
-        claim: 'Soporte funcional frente al estrés oxidativo de altitud',
-        detail: 'Fitocompuestos bioactivos neutralizan radicales libres producidos por el metabolismo mitocondrial bajo tensión de O₂ disminuida.',
-        tier: 'Inference',
-        confidenceScore: 82,
-        referenceHint: 'Modelos celulares de hipoxia hipobárica y adaptación fisiológica',
-      },
-      {
-        claim: 'Modulación transcripcional de enzimas del metabolismo energético',
-        detail: 'Posible modulación en la expresión de quinasas dependientes de AMP y transportadores de solutos en miocitos esqueléticos.',
-        tier: 'Speculative',
-        confidenceScore: 67,
-        referenceHint: 'Hipótesis emergentes en nutrigenómica andina',
-      },
-    ],
     functionalSynergies: [
       {
         partnerIngredient: 'Alimentos ricos en Vitamina C andina (Tumbo / Camu Camu)',

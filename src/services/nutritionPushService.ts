@@ -85,8 +85,8 @@ export function getDailyGoalReminderContent(
     case 'oxigenacion_altura':
       return {
         title: `🏔️ Recordatorio de Altura (${altitudeMeters}m)`,
-        body: `${namePrefix}para optimizar tu oxigenación y hemoglobina, incluye hoy Quinua Real o Cañahua en tu comida. Su hierro bioactivo y quercetina previenen la fatiga del soroche.`,
-        tip: 'Tip andino: Añade jugo de tumbo o limón para triplicar la biodisponibilidad del hierro vegetal.',
+        body: `${namePrefix}incluye hoy Quinua Real o Cañahua en tu comida: aportan proteína, fibra y hierro vegetal.`,
+        tip: 'Tip andino: añade jugo de tumbo o limón, que ayuda a absorber el hierro vegetal.',
         tag: 'nutriandina-oxigenacion',
         recommendedSuperfoods: ['Quinua Real', 'Cañahua', 'Tumbo'],
         targetPath: '/?tab=pantry',
@@ -125,7 +125,7 @@ export function getDailyGoalReminderContent(
     case 'control_glucemico':
       return {
         title: '⚖️ Energía Estable: Control Glucémico',
-        body: `${namePrefix}evita picos de insulina: la Cañahua y el Yacón tienen índice glucémico bajo y proveen fibra soluble que estabiliza tu energía durante el día.`,
+        body: `${namePrefix}la Cañahua y el Yacón aportan fibra, que hace más lenta la digestión de la comida.`,
         tip: 'Tip andino: Consume una cucharada de pito de cañahua con agua tibia antes de las comidas pesadas.',
         tag: 'nutriandina-glucosa',
         recommendedSuperfoods: ['Cañahua', 'Yacón', 'Quinua'],

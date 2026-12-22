@@ -71,7 +71,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
       {
         id: 'healthy_fats',
         nutrientName: 'Grasas Cardiosaludables',
-        metricValue: '66.4g / 100g (Omega 6 y 9)',
+        metricValue: '69g / 100g (Omega 6 y 9)',
         impactLabel: 'Soporte vascular y fluidez neuronal',
         status: 'green',
         biologicalMechanism: 'Reduce la concentración plasmática de LDL oxidado y preserva la integridad estructural de las membranas neuronales.',
@@ -159,7 +159,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
       {
         id: 'fats_light',
         nutrientName: 'Grasas & Calorías',
-        metricValue: '0.2g grasas • 42 kcal',
+        metricValue: '0.3g grasas • 51 kcal',
         impactLabel: 'Hidratación tisular con alto potasio',
         status: 'green',
         biologicalMechanism: 'Matriz vegetal acuosa hipermineralizada que favorece el equilibrio osmótico celular sin carga lipídica.',
@@ -293,7 +293,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
         metricValue: '38 µg / 100g',
         impactLabel: 'Renovación y metilación de ADN celular',
         status: 'green',
-        biologicalMechanism: 'Fundamental en la eritropoyesis y en la síntesis de purinas, previniendo anemias megaloblásticas en actividad física.',
+        biologicalMechanism: 'El folato participa en la formación de glóbulos rojos.',
         category: 'micronutrients',
       },
       {
@@ -317,7 +317,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
     ],
     ancestralSynergy: {
       headline: 'Sinergia Culinaria Ancestral',
-      recommendation: 'Acompañar platos con legumbres o frutos secos; sus ácidos orgánicos triplican la absorción del hierro vegetal no-hemo.',
+      recommendation: 'Acompañar platos con legumbres o granos: su vitamina C ayuda a absorber el hierro vegetal.',
       pairEmoji: '🥜',
     },
     culinaryTraditionSnippet: 'Fruta emblemática de Porongo y Santa Cruz, recolectada silvestre en huertos tradicionales.',
@@ -342,10 +342,10 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
       {
         id: 'vitamin_c_world_record',
         nutrientName: 'Vitamina C Pura Ancestral',
-        metricValue: '2.780 mg / 100g (3000% VRN)',
+        metricValue: '2.780 mg / 100g',
         impactLabel: 'El alimento con mayor vitamina C del planeta',
         status: 'green',
-        biologicalMechanism: 'Ácido L-ascórbico enlazado a bioflavonoides que impiden su oxidación enzimática rápida, quintuplicando su retención en plasma.',
+        biologicalMechanism: 'Vitamina C natural. El exceso se elimina por la orina.',
         category: 'micronutrients',
       },
       {
@@ -482,7 +482,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
       {
         id: 'vitamin_c_tumbo',
         nutrientName: 'Vitamina C Orgánica',
-        metricValue: '130 mg / 100g',
+        metricValue: '160 mg / 100g',
         impactLabel: 'Regenerador de glutatión y absorción férrica',
         status: 'green',
         biologicalMechanism: 'Mantiene el hierro no-hemo en estado ferroso soluble (Fe2+) facilitando su transporte por la proteína DMT1 intestinal.',
@@ -704,7 +704,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
       {
         id: 'vitamin_c_oca',
         nutrientName: 'Vitamina C & Minerales',
-        metricValue: '38 mg / 100g Vit C • 22 mg Calcio',
+        metricValue: '23.9 mg / 100g Vit C • 22 mg Calcio',
         impactLabel: 'Cicatrización endotelial e hidratación',
         status: 'green',
         biologicalMechanism: 'Aporta cofactores hidrosolubles que protegen los tejidos del valle frente a la resequedad climática.',
@@ -713,7 +713,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
       {
         id: 'soluble_fiber',
         nutrientName: 'Fibra Soluble & Mucílagos',
-        metricValue: '3.2g / 100g',
+        metricValue: '2.4g / 100g',
         impactLabel: 'Tránsito intestinal suave y confortable',
         status: 'green',
         biologicalMechanism: 'Genera un bolo fecal emoliente que alivia el estreñimiento típico de zonas áridas de altitud media.',
@@ -765,7 +765,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
       {
         id: 'lysine_rich_protein',
         nutrientName: 'Proteína & Lisina Abundante',
-        metricValue: '15.8g / 100g (Doble de lisina que el trigo)',
+        metricValue: '13.6g / 100g (rica en lisina)',
         impactLabel: 'Puntuación aminoacídica de valor biológico 100',
         status: 'green',
         biologicalMechanism: 'Aporta lisina, el aminoácido limitante en la mayoría de cereales, permitiendo el ensamblaje completo de proteínas musculares.',
@@ -783,7 +783,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
       {
         id: 'calcium_magnesium_ratio',
         nutrientName: 'Calcio & Magnesio',
-        metricValue: '214 mg Calcio • 248 mg Magnesio',
+        metricValue: '159 mg Calcio • 248 mg Magnesio',
         impactLabel: 'Relación 1:1 óptima para absorción ósea',
         status: 'green',
         biologicalMechanism: 'La paridad entre cationes divalentes previene la saturación del transportador TRPV6 en el enterocito.',
@@ -853,16 +853,16 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
       {
         id: 'vitamin_c_clean',
         nutrientName: 'Vitamina C Activa',
-        metricValue: '22 mg / 100g',
+        metricValue: '12.6 mg / 100g',
         impactLabel: 'Defensa hidrosoluble celular',
         status: 'green',
-        biologicalMechanism: 'Previene la oxidación de lípidos circulantes y preserva la elasticidad del endotelio vascular.',
+        biologicalMechanism: 'Aporta compuestos con actividad antioxidante medida en el laboratorio.',
         category: 'micronutrients',
       },
       {
         id: 'prebiotic_cream',
         nutrientName: 'Fibra Prebiótica Suave',
-        metricValue: '3.4g / 100g',
+        metricValue: '3g / 100g',
         impactLabel: 'Digestibilidad aterciopelada no irritante',
         status: 'green',
         biologicalMechanism: 'Emulsión de celulosa y pectinas que forma una película calmante sobre el epitelio gastrointestinal.',
@@ -978,7 +978,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
       {
         id: 'protein_world_record',
         nutrientName: 'Proteína Vegetal Concentrada',
-        metricValue: '44.3g / 100g (La mayor del reino vegetal)',
+        metricValue: '11.6g / 100g (cocido y desamargado)',
         impactLabel: 'Alto impacto muscular y biodisponibilidad',
         status: 'green',
         biologicalMechanism: 'Contiene una densidad proteica superior a la soja y carne con un perfil rico en lisina y aminoácidos ramificados BCAA.',
@@ -995,9 +995,9 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
       },
       {
         id: 'lupenine_glucose',
-        nutrientName: 'Lupanina & Pinitol Activo',
-        metricValue: 'Modulador activo de glucosa',
-        impactLabel: 'Sensibilizador de transportadores celulares GLUT4',
+        nutrientName: 'Fibra Dietaria',
+        metricValue: '2.8g / 100g de fibra (cocido)',
+        impactLabel: 'Fibra y proteína',
         status: 'green',
         biologicalMechanism: 'Estimula la captación de glucosa en el tejido muscular por vías independientes de la insulina.',
         category: 'micronutrients',
@@ -1005,7 +1005,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
       {
         id: 'omega9_fatty_acids',
         nutrientName: 'Grasas Saludables (Omega-9)',
-        metricValue: '16.5g / 100g (Similar al aceite de oliva)',
+        metricValue: '8.6g / 100g (cocido)',
         impactLabel: 'Cardioprotección y energía limpia mitocondrial',
         status: 'green',
         biologicalMechanism: 'Rico en ácido oleico que nutre las membranas celulares y modula positivamente el perfil lipoproteico plasmático.',
@@ -1048,7 +1048,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
       {
         id: 'iron_hypoxia',
         nutrientName: 'Hierro Biodisponible',
-        metricValue: '14.2 mg / 100g (101% VRN)',
+        metricValue: '10.8 mg / 100g',
         impactLabel: 'Oxigenación crítica contra la hipoxia de altura',
         status: 'green',
         biologicalMechanism: 'Estimula la producción de eritrocitos y síntesis de hemoglobina, mejorando la afinidad por el oxígeno en baja presión barométrica.',
@@ -1136,7 +1136,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
       {
         id: 'calcium_reconcentrated',
         nutrientName: 'Calcio Biofijado',
-        metricValue: '92 mg / 100g (Tunta lavada en río)',
+        metricValue: '44 mg / 100g',
         impactLabel: 'Mineralización ósea por agua de deshielo',
         status: 'green',
         biologicalMechanism: 'El lavado prolongado en ríos de deshielo fija cationes de calcio en los microporos de la matriz de almidón.',
@@ -1200,7 +1200,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
         metricValue: '197 mg Magnesio • 457 mg Fósforo',
         impactLabel: 'Resíntesis celular de ATP y equilibrio nervioso',
         status: 'green',
-        biologicalMechanism: 'Absorbidos de las cenizas volcánicas del Salar de Uyuni; previenen la hipomagnesemia y cefaleas de altura.',
+        biologicalMechanism: 'El magnesio participa en la función muscular y nerviosa.',
         category: 'micronutrients',
       },
       {
@@ -1276,7 +1276,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
       {
         id: 'iron_copper_boost',
         nutrientName: 'Hierro & Cobre Bioactivo',
-        metricValue: '15.4 mg Hierro • 6 mg Cobre',
+        metricValue: '14.7 mg Hierro • 6 mg Cobre',
         impactLabel: 'Cofactores de oxigenación en hipoxia',
         status: 'green',
         biologicalMechanism: 'El cobre participa en la síntesis de ceruloplasmina, permitiendo la movilización rápida de depósitos de ferritina.',
@@ -1399,7 +1399,7 @@ export const SUPERFOOD_NUTRITIONAL_PROFILES: Record<string, SuperfoodNutritional
         id: 'pulegone_menthone',
         nutrientName: 'Pulegona & Mentona',
         metricValue: '540 mg / 100g aceites esenciales',
-        impactLabel: 'Apertura bronquial y alivio de sorojchi',
+        impactLabel: 'Aroma mentolado',
         status: 'green',
         biologicalMechanism: 'Estimula termorreceptores TRPM8 produciendo sensación de expansión respiratoria y relajando el cardias gástrico.',
         category: 'micronutrients',

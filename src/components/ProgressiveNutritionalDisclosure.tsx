@@ -14,7 +14,6 @@
  * 
  * Level 3: Rigor Científico (Especializado - Expandable from Level 2)
  *   - Absorption kinetics, transport pathways, stoichiometry & molar ratios (e.g. Vit C : Fe).
- *   - Evidentiary Transparency with mandatory [Supported], [Inference], [Speculative] badges.
  *   - "Aviso de Orientación Nutricional" (non-diagnostic medical disclaimer).
  */
 
@@ -36,7 +35,6 @@ import {
   ArrowRight,
   GraduationCap,
   ExternalLink,
-  BookOpen,
   Copy,
   Check,
   Clock,
@@ -44,7 +42,6 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { AndeanIngredient, AcademicSource } from '../types/nutrition';
-import { EvidentiaryTier } from '../types/aiNutrition';
 import { getAdvancedScientificProfile } from '../data/superfoodScientificProfiles';
 import { SUPERFOOD_ACADEMIC_DATA } from '../data/superfoodAcademicSources';
 import { haptics } from '../utils/haptics';
@@ -60,12 +57,12 @@ export const ProgressiveNutritionalDisclosure: React.FC<ProgressiveNutritionalDi
 }) => {
   // Expansion states:
   // isLevel2Open: reveals Functional Nutrition (Macros, Micros, Food Synergies, GI/RS3)
-  // isLevel3Open: reveals Scientific Rigor (Kinetics, Stoichiometry, Evidentiary Tiers, Disclaimer)
+  // isLevel3Open: reveals Scientific Rigor (Kinetics, Stoichiometry, Sources, Disclaimer)
   const [isLevel2Open, setIsLevel2Open] = useState<boolean>(false);
   const [isLevel3Open, setIsLevel3Open] = useState<boolean>(false);
   const [copiedDoi, setCopiedDoi] = useState<string | null>(null);
 
-  // Retrieve advanced scientific data (kinetics, stoichiometry, evidentiary points)
+  // Retrieve advanced scientific data (kinetics, stoichiometry)
   const scientificProfile = getAdvancedScientificProfile(
     ingredient.id,
     ingredient.name,
@@ -438,7 +435,7 @@ export const ProgressiveNutritionalDisclosure: React.FC<ProgressiveNutritionalDi
                           Nivel 3: Rigor Científico Especializado
                         </span>
                         <span className="text-[11px] text-stone-400 hidden sm:inline">
-                          Cinética, estequiometría y transparencia probatoria
+                          Cinética, estequiometría y fuentes
                         </span>
                       </div>
                     </div>
@@ -525,73 +522,13 @@ export const ProgressiveNutritionalDisclosure: React.FC<ProgressiveNutritionalDi
                       </div>
                     </div>
 
-                    {/* 3. Evidentiary Transparency (Con [Supported], [Inference], [Speculative]) */}
-                    <div className="p-3.5 rounded-2xl bg-stone-950 border border-stone-800 space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-stone-200 uppercase tracking-wider flex items-center gap-1.5">
-                          <BookOpen className="w-3.5 h-3.5 text-rose-400" />
-                          Evidentiary Transparency (Jerarquía Probatoria)
-                        </span>
-                        <span className="text-[10px] text-stone-400">
-                          Estándar Científico NutriAndina
-                        </span>
-                      </div>
-
-                      <div className="space-y-2.5">
-                        {scientificProfile.evidentiaryTransparency.map((point, pIdx) => {
-                          const isSupported = point.tier === 'Supported';
-                          const isInference = point.tier === 'Inference';
-
-                          return (
-                            <div
-                              key={pIdx}
-                              className="p-3 rounded-xl bg-[#14100e] border border-stone-800 space-y-1.5"
-                            >
-                              <div className="flex items-start justify-between gap-2">
-                                <div className="flex items-center gap-2">
-                                  {isSupported ? (
-                                    <span className="px-2 py-0.5 rounded-md bg-emerald-950 border border-emerald-500/50 text-emerald-300 font-bold text-[10px] shrink-0">
-                                      [Supported]
-                                    </span>
-                                  ) : isInference ? (
-                                    <span className="px-2 py-0.5 rounded-md bg-amber-950 border border-amber-500/50 text-amber-300 font-bold text-[10px] shrink-0">
-                                      [Inference]
-                                    </span>
-                                  ) : (
-                                    <span className="px-2 py-0.5 rounded-md bg-purple-950 border border-purple-500/50 text-purple-300 font-bold text-[10px] shrink-0">
-                                      [Speculative]
-                                    </span>
-                                  )}
-                                  <h5 className="text-xs font-bold text-stone-100">
-                                    {point.claim}
-                                  </h5>
-                                </div>
-                                <span className="text-[10px] font-mono text-stone-400 shrink-0">
-                                  {point.confidenceScore}% conf.
-                                </span>
-                              </div>
-
-                              <p className="text-[11px] text-stone-300 leading-relaxed pl-1">
-                                {point.detail}
-                              </p>
-
-                              <div className="text-[10px] text-stone-400 italic pl-1 flex items-center gap-1">
-                                <span>Ref:</span>
-                                <span>{point.referenceHint}</span>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* 4. Academic Sources Quick Citations (Peer-Reviewed) */}
+                    {/* 3. Academic Sources Quick Citations (Peer-Reviewed) */}
                     {academicSources.length > 0 && (
                       <div className="p-3.5 rounded-2xl bg-stone-950 border border-stone-800 space-y-2.5">
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-bold text-rose-300 uppercase tracking-wider flex items-center gap-1.5">
                             <GraduationCap className="w-3.5 h-3.5 text-rose-400" />
-                            Publicaciones Científicas Indexadas ({academicSources.length})
+                            Fuentes verificadas ({academicSources.length})
                           </span>
                           {onOpenAcademicSources && (
                             <button
@@ -646,7 +583,7 @@ export const ProgressiveNutritionalDisclosure: React.FC<ProgressiveNutritionalDi
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center gap-1 text-[10.5px] text-amber-400 hover:text-amber-300 underline font-mono"
                                   >
-                                    <span>Acceder vía DOI / PubMed</span>
+                                    <span>Abrir la fuente</span>
                                     <ExternalLink className="w-3 h-3" />
                                   </a>
                                 </div>

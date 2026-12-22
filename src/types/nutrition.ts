@@ -69,6 +69,13 @@ export interface BenefitDefinition {
   scientificFocus: string;
 }
 
+export interface ScientificValidation {
+  summary: string;
+  laboratoryEvidence: string;
+  /** Lo que la evidencia todavía no demuestra, y las precauciones. */
+  openQuestions: string;
+}
+
 export interface AcademicSource {
   title: string;
   authors: string;
@@ -107,12 +114,7 @@ export interface AndeanIngredient {
   imageEmoji: string;
   imageUrl: string;
   specificBenefits: AndeanBenefitCategory[];
-  scientificValidation?: {
-    summary: string;
-    laboratoryEvidence: string;
-    metabolicPathway: string;
-    altitudeBiomarker: string;
-  };
+  scientificValidation?: ScientificValidation;
   academicSources?: AcademicSource[];
 }
 
@@ -171,7 +173,7 @@ export interface QuizQuestion {
   options: string[];
   correctIndex: number;
   explanation: string;
-  geneticLink: string;
+  geneticLink?: string;
   relatedIngredientId?: string;
   dailyLifeScenario?: string;
   dailyLifeTip?: string;

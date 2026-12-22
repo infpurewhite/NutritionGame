@@ -67,7 +67,7 @@ export const RADAR_AXES: RadarAxis[] = [
     shortLabel: 'Lípidos',
     unit: 'g',
     maxRef: 50, // Sacha Inchi ~49g / 100g
-    description: 'Ácidos grasos insaturados Omega 3-6-9 y neuroprotección',
+    description: 'Ácidos grasos insaturados Omega 3-6-9',
     color: '#ec4899', // Rose/Pink
   },
   {
