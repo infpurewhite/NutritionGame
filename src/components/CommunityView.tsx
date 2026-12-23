@@ -761,13 +761,13 @@ export const CommunityView: React.FC<CommunityViewProps> = ({ onNavigateToKitche
 
               <div>
                 <label className="text-stone-300 font-semibold block mb-1">
-                  Impacto Genético & Beneficio de Altura
+                  Aporte Nutricional
                 </label>
                 <input
                   type="text"
                   value={formBenefits}
                   onChange={(e) => setFormBenefits(e.target.value)}
-                  placeholder="Ej: Aporte concentrado de hierro no hemo y vasodilatación mitocondrial a más de 3.600m."
+                  placeholder="Ej: La cañahua aporta hierro vegetal y el tumbo, vitamina C que ayuda a absorberlo."
                   className="w-full rounded-xl bg-stone-950 border border-stone-800 px-3.5 py-2 text-stone-200 focus:border-amber-500 focus:outline-none"
                 />
               </div>

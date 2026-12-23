@@ -246,11 +246,11 @@ export const ArtisanalDishModal: React.FC<ArtisanalDishModalProps> = ({
             </div>
           )}
 
-          {/* Sinergia Genética y de Altura */}
+          {/* Aporte nutricional */}
           <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-800/40 space-y-2">
             <h4 className="text-xs font-bold text-emerald-400 flex items-center gap-1.5 uppercase tracking-wider">
               <Flame className="w-4 h-4 text-emerald-400" />
-              <span>Sinergia Nutricional y Biológica en Altura</span>
+              <span>Aporte Nutricional</span>
             </h4>
             <p className="text-xs text-stone-300 leading-relaxed">
               {recipe.geneticBenefitsSummary}

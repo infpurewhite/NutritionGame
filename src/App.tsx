@@ -335,7 +335,18 @@ const MainContent: React.FC = () => {
                 onNavigateTab={handleTabChange}
               />
             )}
-            {activeTab === 'challenges' && <ChallengesView />}
+            {activeTab === 'challenges' && (
+              <ChallengesView
+                onOpenRecipe={(recipeId) => {
+                  setSelectedRecipeForKitchen(recipeId);
+                  handleTabChange('kitchen');
+                }}
+                onOpenIngredient={(ingredientId) => {
+                  setSelectedIngredientForPantry(ingredientId);
+                  handleTabChange('pantry');
+                }}
+              />
+            )}
             {activeTab === 'community' && (
               <CommunityView
                 onNavigateToKitchen={(recipeId) => {

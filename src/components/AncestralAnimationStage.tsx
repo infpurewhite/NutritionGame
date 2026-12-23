@@ -354,7 +354,7 @@ export const AncestralAnimationStage: React.FC<AncestralAnimationStageProps> = (
             <div className="mt-3 text-[11px] text-emerald-300 font-mono flex items-center gap-1.5">
               <Wind className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
               <span>
-                Purificación manual ancestral: 0% impurezas, 100% biodisponibilidad
+                Limpieza manual tradicional
               </span>
             </div>
           </div>

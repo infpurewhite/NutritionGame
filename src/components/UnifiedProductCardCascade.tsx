@@ -438,7 +438,7 @@ export const UnifiedProductCardCascade: React.FC<UnifiedProductCardCascadeProps>
                 {profile.ancestralSynergy.headline}
               </span>
               <span className="text-[9.5px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-mono font-bold">
-                BIODISPONIBILIDAD
+                COMBINACIÓN
               </span>
             </div>
             <p className="text-xs text-stone-200 leading-snug break-words whitespace-normal">
@@ -448,7 +448,7 @@ export const UnifiedProductCardCascade: React.FC<UnifiedProductCardCascadeProps>
         </div>
       </section>
 
-      {/* 1.4 ENLACE / BOTÓN SECUNDARIO: "Mayor información / Ver desglose bioactivo →" */}
+      {/* 1.4 ENLACE / BOTÓN SECUNDARIO: "Mayor información / Ver detalle →" */}
       <div className="pt-0.5">
         <button
           type="button"
@@ -456,7 +456,7 @@ export const UnifiedProductCardCascade: React.FC<UnifiedProductCardCascadeProps>
           className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-[#191410] hover:bg-[#231c17] border border-amber-500/30 hover:border-amber-400/50 text-amber-300 hover:text-amber-200 font-bold text-xs flex items-center justify-center gap-2 transition cursor-pointer active:scale-98 shadow-sm group touch-manipulation"
         >
           <BookOpen className="w-4 h-4 text-amber-400 group-hover:scale-110 transition-transform" />
-          <span>Mayor información / Ver desglose bioactivo</span>
+          <span>Mayor información / Ver detalle</span>
           <ArrowRight className="w-3.5 h-3.5 text-amber-400 group-hover:translate-x-1 transition-transform" />
         </button>
       </div>
@@ -717,7 +717,7 @@ export const UnifiedProductCardCascade: React.FC<UnifiedProductCardCascadeProps>
                   type="button"
                   onClick={handleCloseDeepModal}
                   className="p-1.5 rounded-xl bg-stone-900/80 hover:bg-stone-800 text-stone-400 hover:text-white border border-stone-700/60 transition cursor-pointer"
-                  aria-label="Cerrar desglose bioactivo"
+                  aria-label="Cerrar detalle"
                 >
                   <X className="w-4 h-4" />
                 </button>

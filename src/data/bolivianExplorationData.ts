@@ -139,23 +139,23 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                   name: 'Magnesio',
                   amount: '197 mg',
                   dailyValue: '49%',
-                  biologicalRole: 'Relaja la musculatura lisa vascular y favorece la síntesis de ATP en hipoxia.',
+                  biologicalRole: 'El magnesio participa en la función muscular y nerviosa.',
                 },
                 {
-                  name: 'Hierro Biodisponible',
+                  name: 'Hierro Vegetal',
                   amount: '4.6 mg',
                   dailyValue: '26%',
-                  biologicalRole: 'Sustrato esencial para la síntesis de hemoglobina y transporte de O2.',
+                  biologicalRole: 'Aporta hierro vegetal, que se absorbe mejor con vitamina C en la misma comida.',
                 },
                 {
                   name: 'Zinc',
                   amount: '3.1 mg',
                   dailyValue: '28%',
-                  biologicalRole: 'Refuerza la inmunidad celular frente a las bajas temperaturas de montaña.',
+                  biologicalRole: 'El zinc participa en la función inmunitaria.',
                 },
               ],
               biologicalMechanism:
-                'Posee los 9 aminoácidos esenciales en un balance idéntico al patrón de referencia de la FAO. Sus fitoecdisteroides estimulan la síntesis proteica miofibrilar sin alterar los receptores androgénicos.',
+                'Contiene los nueve aminoácidos esenciales, además de fibra, hierro y magnesio.',
               altitudeAdaptation:
                 'Aporta proteína completa para mantener la masa muscular dentro de una dieta variada.',
               traditionalPreparation:
@@ -186,23 +186,23 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                   name: 'Almidón Resistente Tipo 3',
                   amount: '12.4 g',
                   dailyValue: 'Prebiótico',
-                  biologicalRole: 'Genera ácidos grasos de cadena corta (butirato) en el colon reduciendo inflamación.',
+                  biologicalRole: 'El almidón resistente llega al colon y allí lo fermentan las bacterias.',
                 },
                 {
                   name: 'Calcio',
                   amount: '44 mg',
                   dailyValue: '9%',
-                  biologicalRole: 'Mantenimiento del tono osteomuscular en altura.',
+                  biologicalRole: 'El calcio forma parte de los huesos y los dientes.',
                 },
                 {
                   name: 'Potasio',
                   amount: '410 mg',
                   dailyValue: '12%',
-                  biologicalRole: 'Equilibrio hidroelectrolítico celular.',
+                  biologicalRole: 'El potasio participa en el equilibrio de líquidos y en la contracción muscular.',
                 },
               ],
               biologicalMechanism:
-                'El choque térmico extremo (congelamiento nocturno y secado al sol) reestructura las cadenas de amilopectina, convirtiéndolo en un prebiótico que nutre a bifidobacterias protectoras.',
+                'Al congelar y secar la papa, una parte del almidón se vuelve más resistente a la digestión.',
               altitudeAdaptation:
                 'Se prepara tradicionalmente en caldos calientes y reconfortantes.',
               traditionalPreparation:
@@ -257,29 +257,29 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                   name: 'Hierro No Hemo',
                   amount: '10.8 mg',
                   dailyValue: '85%',
-                  biologicalRole: 'Aporte masivo de hierro vegetal para prevenir el agotamiento y la hipoxemia.',
+                  biologicalRole: 'Aporta hierro vegetal, que se absorbe mejor con vitamina C en la misma comida. No reemplaza el tratamiento de una anemia.',
                 },
                 {
                   name: 'Flavonoides (Rutina y Quercetina)',
                   amount: '142 mg',
                   dailyValue: 'Antioxidante',
-                  biologicalRole: 'Protección endotelial y estabilización de la microcirculación capilar.',
+                  biologicalRole: 'Tiene actividad antioxidante en el laboratorio; no se ha demostrado un beneficio concreto en personas.',
                 },
                 {
                   name: 'Calcio',
                   amount: '87 mg',
                   dailyValue: '11%',
-                  biologicalRole: 'Contracción muscular y señalización celular en bajas temperaturas.',
+                  biologicalRole: 'El calcio forma parte de los huesos y los dientes.',
                 },
               ],
               biologicalMechanism:
-                'Es el cereal andino con mayor densidad de hierro vegetal bioasimilable y antioxidantes fenólicos. Reduce el daño oxidativo provocado por la radiación UV.',
+                'Tiene más hierro que la quinua: 10,8 mg por 100 g en seco. Se absorbe mejor con vitamina C.',
               altitudeAdaptation:
-                'Su altísima concentración de hierro potencia la síntesis de hemoglobina en alturas superiores a 3.800m.',
+                'Aporta hierro vegetal para la dieta de altura. La dieta no reemplaza la aclimatación.',
               traditionalPreparation:
                 'Tostado suave en tiesto de arcilla hasta reventar el grano, molido en batán fino para obtener el aromático "pito de cañahua".',
               ancestralHealingLore:
-                'El alimento de marcha de los chasquis y guerreros andinos; disuelto en agua pura para resistir jornadas de 40 kilómetros a pie.',
+                'Alimento de viaje de los caminantes andinos, disuelto en agua.',
             },
           },
           {
@@ -304,29 +304,29 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                   name: 'Proteína Vegetal Completa',
                   amount: '11.6 g',
                   dailyValue: '88%',
-                  biologicalRole: 'Máxima concentración proteica del reino vegetal andino para masa muscular magra.',
+                  biologicalRole: 'La legumbre más proteica de los Andes.',
                 },
                 {
                   name: 'Lupenina y Fitoesteroles',
                   amount: '2.4 g',
-                  dailyValue: 'Regulador',
-                  biologicalRole: 'Sensibiliza los receptores de insulina reduciendo la glicemia posprandial.',
+                  dailyValue: 'Fibra',
+                  biologicalRole: 'Un ensayo pequeño vio menos glucosa en personas con diabetes tipo 2. No reemplaza ningún tratamiento.',
                 },
                 {
                   name: 'Ácidos Grasos Omega-3 y 9',
                   amount: '4.8 g',
-                  dailyValue: 'Cardioprotector',
-                  biologicalRole: 'Regulación del colesterol y protección del endotelio vascular.',
+                  dailyValue: 'Insaturadas',
+                  biologicalRole: 'Aporta grasas insaturadas, recomendables en lugar de las saturadas.',
                 },
               ],
               biologicalMechanism:
                 'Leguminosa con tanta proteína como la soya cuando está seca. Cocida y desamargada aporta 11,6 g por 100 g.',
               altitudeAdaptation:
-                'Sustenta la regeneración celular y la fuerza muscular en el altiplano sin requerir carne animal.',
+                'Aporta proteína vegetal en el altiplano. No se ha demostrado que mejore la adaptación a la altura.',
               traditionalPreparation:
-                'Desamargado en corriente continua de agua fría durante 5 días para purgar alcaloides amargos; luego molido en leche espesa.',
+                'Se cuece y se desamarga en agua corriente durante días para retirar los alcaloides tóxicos; luego se muele.',
               ancestralHealingLore:
-                'Legumbre sagrada empleada para curar la fatiga crónica y como pesticida ecológico natural mediante el agua del primer lavado.',
+                'Legumbre andina muy antigua. El agua amarga del primer lavado se usa por tradición contra plagas del cultivo.',
             },
           },
           {
@@ -351,29 +351,29 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                   name: 'Pulegona y Mentol',
                   amount: '3.8 ml/kg',
                   dailyValue: 'Aceite Esencial',
-                  biologicalRole: 'Broncodilatación y alivio de espasmos gástricos por altura.',
+                  biologicalRole: 'Su uso digestivo es tradicional; faltan ensayos en personas.',
                 },
                 {
                   name: 'Calcio',
                   amount: '220 mg',
                   dailyValue: '22%',
-                  biologicalRole: 'Densidad mineral ósea y tonicidad muscular.',
+                  biologicalRole: 'Una infusión usa muy poca hoja, así que aporta poco calcio.',
                 },
                 {
                   name: 'Flavonoides Protectores',
                   amount: '45 mg',
                   dailyValue: 'Antioxidante',
-                  biologicalRole: 'Acción carminativa y antiinflamatoria en la mucosa gástrica.',
+                  biologicalRole: 'Tiene actividad antioxidante en el laboratorio.',
                 },
               ],
               biologicalMechanism:
-                'Los terpenos volátiles de la muña relajan el músculo liso bronquial y gástrico, contrarrestando la indigestión provocada por la baja presión de aire.',
+                'Su aroma viene del aceite esencial. El uso digestivo es tradicional; faltan ensayos en personas.',
               altitudeAdaptation:
-                'Aporta energía, proteína y hierro vegetal para las jornadas de altura.',
+                'No se ha demostrado que alivie el mal de altura.',
               traditionalPreparation:
                 'Infusión de hojas frescas recolectadas al amanecer, o aromatizante final en sopas tradicionales.',
               ancestralHealingLore:
-                'Hierba sagrada de los curanderos Kallawayas utilizada como conservante natural de tubérculos en silos de piedra.',
+                'Hierba usada por los Kallawayas y para conservar tubérculos almacenados.',
             },
           },
         ],
@@ -441,32 +441,32 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
               },
               keyMicronutrients: [
                 {
-                  name: 'Resveratrol Bioactivo',
+                  name: 'Resveratrol',
                   amount: '4.2 mg',
-                  dailyValue: 'Longevidad',
-                  biologicalRole: 'Activa sirtuinas celulares y mitocondriales reduciendo el estrés oxidativo.',
+                  dailyValue: 'Trazas',
+                  biologicalRole: 'La cantidad es muy pequeña y no se ha demostrado un beneficio en personas.',
                 },
                 {
                   name: 'Ácido Fólico (B9)',
                   amount: '240 mcg',
                   dailyValue: '60%',
-                  biologicalRole: 'Eritropoyesis y síntesis de ADN en ambientes con baja concentración de oxígeno.',
+                  biologicalRole: 'El folato participa en la formación de glóbulos rojos.',
                 },
                 {
                   name: 'Niacina (B3)',
                   amount: '12.1 mg',
                   dailyValue: '75%',
-                  biologicalRole: 'Reparación del ADN y respiración celular.',
+                  biologicalRole: 'La niacina participa en la obtención de energía de los alimentos.',
                 },
               ],
               biologicalMechanism:
-                'Es una variedad de semilla roja ancestral de alta densidad oleica con fitoesteroles que equilibran el perfil lipídico sin generar inflamación endotelial.',
+                'Semilla rica en proteína y en grasas insaturadas. Es un alérgeno importante.',
               altitudeAdaptation:
-                'Aporte denso de calorías limpias y grasas monoinsaturadas que sostienen la temperatura corporal en frío.',
+                'Aporta mucha energía en poco volumen.',
               traditionalPreparation:
                 'Tostado en arena caliente de río para distribuir el calor parejo, pelado a mano y licuado en sopa de maní tradicional boliviana.',
               ancestralHealingLore:
-                'Ofrenda funeraria en tumbas prehispánicas de Mizque; alimento de regeneración física para mujeres parturientas.',
+                'Se han encontrado ofrendas de maní en tumbas prehispánicas.',
             },
           },
           {
@@ -491,25 +491,25 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                   name: 'Vitamina C Natural',
                   amount: '23.9 mg',
                   dailyValue: '48%',
-                  biologicalRole: 'Antioxidante y cofactor en la síntesis de carnitina.',
+                  biologicalRole: 'La vitamina C participa en la formación de colágeno y ayuda a absorber el hierro vegetal.',
                 },
                 {
                   name: 'Fósforo',
                   amount: '36 mg',
                   dailyValue: '5%',
-                  biologicalRole: 'Metabolismo energético óseo y tisular.',
+                  biologicalRole: 'El fósforo forma parte de los huesos.',
                 },
                 {
                   name: 'Hierro',
                   amount: '0.47 mg',
                   dailyValue: '10%',
-                  biologicalRole: 'Transporte de oxígeno.',
+                  biologicalRole: 'Aporta hierro vegetal, que se absorbe mejor con vitamina C en la misma comida.',
                 },
               ],
               biologicalMechanism:
-                'Al "asolearse" durante 5 a 8 días sobre techos de paja, la radiación solar hidroliza el ácido oxálico amargo convirtiéndolo en glucosa y fructosa natural dulce.',
+                'Al sol, parte del almidón pasa a azúcares y la oca se endulza. Conviene moderarla si hay cálculos renales.',
               altitudeAdaptation:
-                'Carbohidratos de absorción suave y rápida recarga de glucógeno.',
+                'Aporta carbohidratos para reponer energía.',
               traditionalPreparation:
                 'Horneada en rescoldo de leña o asada al sol en qhatawina con queso criollo.',
               ancestralHealingLore:
@@ -561,8 +561,8 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                 {
                   name: 'Capsaicina Pura',
                   amount: '2.8 mg',
-                  dailyValue: 'Termogénico',
-                  biologicalRole: 'Estimula receptores TRPV1 induciendo termogénesis y vasodilatación periférica.',
+                  dailyValue: 'Picante',
+                  biologicalRole: 'Activa el receptor TRPV1, el mismo que detecta el calor.',
                 },
                 {
                   name: 'Vitamina C (Ácido Ascórbico)',
@@ -574,17 +574,17 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                   name: 'Carotenoides (Capsantina)',
                   amount: '38 mg',
                   dailyValue: 'Antioxidante',
-                  biologicalRole: 'Protección celular frente al fotoenvejecimiento y daño solar.',
+                  biologicalRole: 'Son los pigmentos que le dan el color rojo.',
                 },
               ],
               biologicalMechanism:
-                'La capsaicina estimula la secreción de jugos gástricos, mejora la digestibilidad de legumbres pesadas y genera calor metabólico interno contra el frío andino.',
+                'Activa el receptor TRPV1, el mismo que detecta el calor. Por eso se siente como una quemadura.',
               altitudeAdaptation:
-                'Mejora la circulación distal en manos y pies previniendo el congelamiento en alturas extremas.',
+                'No está demostrado que mejore la circulación ni que evite el congelamiento.',
               traditionalPreparation:
                 'Despepitado a mano, tostado leve en brasa para realzar notas ahumadas y molido en batán de piedra con gotas de agua caliente.',
               ancestralHealingLore:
-                'Elemento de purificación espiritual en mesas rituales; bactericida natural que protegía los alimentos antes de la refrigeración.',
+                'Se usa en mesas rituales y para sazonar.',
             },
           },
           {
@@ -609,29 +609,29 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                   name: 'Potasio',
                   amount: '287 mg',
                   dailyValue: '8%',
-                  biologicalRole: 'Regulación de la presión arterial sistémica.',
+                  biologicalRole: 'El potasio participa en el equilibrio de líquidos y en la contracción muscular.',
                 },
                 {
                   name: 'Vitamina C',
                   amount: '12.6 mg',
                   dailyValue: '16%',
-                  biologicalRole: 'Cofactor en defensas inmunitarias.',
+                  biologicalRole: 'La vitamina C participa en la formación de colágeno y ayuda a absorber el hierro vegetal.',
                 },
                 {
                   name: 'Vitamina B6 (Piridoxina)',
                   amount: '0.26 mg',
                   dailyValue: '20%',
-                  biologicalRole: 'Síntesis de neurotransmisores del bienestar.',
+                  biologicalRole: 'La vitamina B6 participa en el metabolismo de las proteínas y en la formación de hemoglobina.',
                 },
               ],
               biologicalMechanism:
-                'Sus azúcares naturales van acompañados de fibra soluble de pectina que amortigua su absorción, brindando saciedad dulce y calma digestiva.',
+                'Aporta fibra, potasio y vitamina C.',
               altitudeAdaptation:
                 'Aporta agua, potasio y carbohidratos después del esfuerzo.',
               traditionalPreparation:
-                'Consumida al natural bien madura con cuchara de madera, o macerada con jugo de limón criollo.',
+                'Se come la pulpa bien madura con cuchara. Las semillas son tóxicas y se descartan.',
               ancestralHealingLore:
-                'Denominada por los cronistas como "la joya de las frutas andinas", calmante de fiebres e irritaciones estomacales.',
+                'Es una de las frutas más apreciadas de los valles.',
             },
           },
         ],
@@ -702,29 +702,29 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                   name: 'Vitamina C (Ácido Ascórbico)',
                   amount: '160 mg',
                   dailyValue: '75%',
-                  biologicalRole: 'Multiplica x5 la absorción del hierro vegetal y estimula síntesis de colágeno.',
+                  biologicalRole: 'Ayuda a absorber el hierro vegetal de la misma comida.',
                 },
                 {
                   name: 'Passiflorina y Flavonoides',
                   amount: '2.5 mg',
-                  dailyValue: 'Sedante',
-                  biologicalRole: 'Relajante del sistema nervioso central y regulador del ritmo circadiano.',
+                  dailyValue: 'En estudio',
+                  biologicalRole: 'No hay pruebas de un efecto calmante del fruto.',
                 },
                 {
                   name: 'Vitamina A',
                   amount: '1.200 UI',
                   dailyValue: '24%',
-                  biologicalRole: 'Integridad de mucosas respiratorias y digestivas.',
+                  biologicalRole: 'El cuerpo los convierte en vitamina A, necesaria para la vista y las mucosas.',
                 },
               ],
               biologicalMechanism:
                 'La vitamina C de la misma comida ayuda a absorber el hierro vegetal.',
               altitudeAdaptation:
-                'Al consumirse junto a la quinua o la cañahua, maximiza el transporte de oxígeno en sangre contrarrestando la hipoxemia.',
+                'Junto a la quinua o la cañahua, ayuda a absorber su hierro. No se ha demostrado que mejore la adaptación a la altura.',
               traditionalPreparation:
                 'Exprimido fresco con lienzo para extraer el zumo ácido aromático, mezclado con infusión de muña o sobre caldos.',
               ancestralHealingLore:
-                'Remedio predilecto de las comadronas andinas para aliviar cólicos, fiebres y serenar el espíritu de los caminantes fatigados.',
+                'Fruta de uso tradicional en los valles andinos.',
             },
           },
           {
@@ -752,26 +752,26 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                   biologicalRole: 'Aporta acidez y aroma a la comida.',
                 },
                 {
-                  name: 'Polifenoles Protectores',
+                  name: 'Polifenoles',
                   amount: '65 mg',
                   dailyValue: 'Antioxidante',
-                  biologicalRole: 'Protección de la barrera mucosa gástrica.',
+                  biologicalRole: 'Tiene actividad antioxidante en el laboratorio.',
                 },
                 {
                   name: 'Calcio y Hierro',
                   amount: '85 mg',
                   dailyValue: '8%',
-                  biologicalRole: 'Mineralización complementaria.',
+                  biologicalRole: 'En las cantidades que se usan, su aporte es pequeño.',
                 },
               ],
               biologicalMechanism:
-                'Sus aceites esenciales ejercen un efecto antimicrobiano selectivo contra bacterias patógenas entéricas mientras preservan la microbiota comensal.',
+                'Sus aceites esenciales le dan su aroma intenso. No trata parásitos ni infecciones.',
               altitudeAdaptation:
-                'Alivia la pesadez estomacal provocada por comidas hipercalóricas en ambientes de baja presión.',
+                'Da sabor a sopas y guisos con pocas calorías.',
               traditionalPreparation:
                 'Hojas frescas molidas en batán con ají y maní para salsas llajwas aromáticas.',
               ancestralHealingLore:
-                'Hierba ritual que ahuyenta pesadillas y limpia las vías respiratorias en vaporizaciones.',
+                'Hierba de uso ritual y culinario.',
             },
           },
         ],
@@ -820,29 +820,29 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                   name: 'Fructooligosacáridos (FOS)',
                   amount: '7.8 g',
                   dailyValue: 'Prebiótico',
-                  biologicalRole: 'Fibra soluble que nutre a bifidobacterias con carga glucémica 0.',
+                  biologicalRole: 'Los FOS llegan al colon y allí los fermentan las bacterias.',
                 },
                 {
                   name: 'Polifenoles Ácido Clorogénico',
                   amount: '48 mg',
                   dailyValue: 'Antioxidante',
-                  biologicalRole: 'Inhibe la absorción hepática excesiva de glucosa.',
+                  biologicalRole: 'Tiene actividad antioxidante en el laboratorio; no se ha demostrado un beneficio concreto en personas.',
                 },
                 {
                   name: 'Potasio',
                   amount: '228 mg',
                   dailyValue: '6%',
-                  biologicalRole: 'Regulación del balance electrolítico celular.',
+                  biologicalRole: 'El potasio participa en el equilibrio de líquidos y en la contracción muscular.',
                 },
               ],
               biologicalMechanism:
-                'Sus azúcares son principalmente fructooligosacáridos (FOS) que no se absorben en el intestino delgado; llegan al colon como prebiótico puro reduciendo la resistencia a la insulina.',
+                'Parte de su dulzor son fructooligosacáridos (FOS), que no digerimos. También contiene azúcares simples: su efecto en la glucosa es bajo, no nulo.',
               altitudeAdaptation:
-                'Favorece la hidratación tisular en climas con fluctuación brusca de temperatura y humedad.',
+                'Es una raíz muy jugosa que refresca.',
               traditionalPreparation:
                 'Pelado y cortado en cubos crocantes como manzanas de agua, o prensado en jarabe denso natural.',
               ancestralHealingLore:
-                'Llamada "el agua dulce subterránea de los Incas", medicina tradicional para limpiar los riñones y aplacar la sed.',
+                'Se come fresca para calmar la sed del camino.',
             },
           },
         ],
@@ -910,28 +910,28 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
               },
               keyMicronutrients: [
                 {
-                  name: 'Selenio Orgánico (Selenometionina)',
+                  name: 'Selenio (Selenometionina)',
                   amount: '1.917 mcg',
                   dailyValue: '3.485%',
-                  biologicalRole: 'Cofactor de la glutatión peroxidasa, enzima antioxidante maestra contra el envejecimiento celular.',
+                  biologicalRole: 'El selenio forma parte de enzimas antioxidantes y de la función tiroidea. Bastan 1 o 2 castañas al día: el exceso continuado es tóxico.',
                 },
                 {
                   name: 'Magnesio',
                   amount: '376 mg',
                   dailyValue: '94%',
-                  biologicalRole: 'Relajación neuromuscular y síntesis proteica.',
+                  biologicalRole: 'El magnesio participa en la función muscular y nerviosa.',
                 },
                 {
                   name: 'Ácidos Grasos Omega-6 y 9',
                   amount: '42.0 g',
-                  dailyValue: 'Cardioprotector',
-                  biologicalRole: 'Integridad de membranas celulares cerebrales.',
+                  dailyValue: 'Insaturadas',
+                  biologicalRole: 'Aporta grasas insaturadas, recomendables en lugar de las saturadas.',
                 },
               ],
               biologicalMechanism:
-                'Una sola nuez de castaña amazónica cubre con creces el 100% del requerimiento diario de selenio, estimulando la conversión de la hormona tiroidea T4 a su forma activa T3.',
+                'Una sola castaña puede cubrir el selenio del día, según el suelo donde creció. Bastan 1 o 2 al día: el exceso continuado es tóxico.',
               altitudeAdaptation:
-                'Protege contra la peroxidación lipídica de membranas inducida por la alta radiación solar UV de Bolivia.',
+                'Aporta grasas insaturadas y mucha energía.',
               traditionalPreparation:
                 'Pelada con machete tradicional o rota con piedra pulida; consumida cruda fresca o tostada ligeramente.',
               ancestralHealingLore:
@@ -957,32 +957,32 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
               },
               keyMicronutrients: [
                 {
-                  name: 'Xantonas Bioactivas (Gutiferona A)',
+                  name: 'Xantonas (Cáscara y Semilla)',
                   amount: '18.5 mg',
-                  dailyValue: 'Antiinflamatorio',
-                  biologicalRole: 'Inhibición de citoquinas proinflamatorias TNF-alfa.',
+                  dailyValue: 'En estudio',
+                  biologicalRole: 'Están en la cáscara y la semilla. Se han estudiado solo en el laboratorio.',
                 },
                 {
                   name: 'Ácido Hidroxicítrico (HCA)',
                   amount: '120 mg',
-                  dailyValue: 'Metabólico',
-                  biologicalRole: 'Modula la lipogénesis y promueve saciedad.',
+                  dailyValue: 'En estudio',
+                  biologicalRole: 'No se ha demostrado que ayude a bajar de peso.',
                 },
                 {
                   name: 'Vitamina C',
                   amount: '22 mg',
                   dailyValue: '28%',
-                  biologicalRole: 'Defensas antimicrobianas.',
+                  biologicalRole: 'La vitamina C participa en la formación de colágeno y ayuda a absorber el hierro vegetal.',
                 },
               ],
               biologicalMechanism:
-                'Sus xantonas naturales ejercen una potente acción antioxidante que neutraliza los radicales libres generados por el calor extremo y el esfuerzo físico.',
+                'Los compuestos de la cáscara y la semilla se han estudiado solo en el laboratorio. Se come la pulpa.',
               altitudeAdaptation:
-                'Refrescante natural que restaura el equilibrio hídrico e inhibe procesos inflamatorios.',
+                'Refresca y aporta azúcares naturales.',
               traditionalPreparation:
-                'Abierta con los dedos para chupar la pulpa blanca jugosa agri-dulce; la cáscara se hierve en refrescos medicinales.',
+                'Se abre con los dedos para comer la pulpa blanca, jugosa y agridulce. La cáscara y la semilla se descartan.',
               ancestralHealingLore:
-                'Tradición guaraní y chiquitana para desinflamar la garganta y revitalizar el cuerpo tras la fatiga.',
+                'Fruta apreciada por guaraníes y chiquitanos.',
             },
           },
         ],
@@ -1031,29 +1031,29 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                   name: 'Vitamina C Pura (Récord Mundial)',
                   amount: '2.780 mg',
                   dailyValue: '3.500%',
-                  biologicalRole: 'Posee 40 a 60 veces más vitamina C que la naranja; potencia la inmunidad y colágeno.',
+                  biologicalRole: 'Muchísima más vitamina C que la naranja. El exceso se elimina por la orina.',
                 },
                 {
                   name: 'Antocianinas y Elagitaninos',
                   amount: '180 mg',
                   dailyValue: 'Antioxidante',
-                  biologicalRole: 'Protección cardiovascular y anti-envejecimiento mitocondrial.',
+                  biologicalRole: 'Tiene actividad antioxidante en el laboratorio; no se ha demostrado un beneficio concreto en personas.',
                 },
                 {
                   name: 'Potasio',
                   amount: '84 mg',
                   dailyValue: '2%',
-                  biologicalRole: 'Equilibrio celular electrolítico.',
+                  biologicalRole: 'El potasio participa en el equilibrio de líquidos y en la contracción muscular.',
                 },
               ],
               biologicalMechanism:
-                'Su vitamina C se encuentra combinada de forma natural con bioflavonoides y ácido elágico, lo que multiplica su retención biológica en plasma frente al ácido ascórbico sintético.',
+                'Tiene muchísima vitamina C. Lo que el cuerpo no usa se elimina por la orina.',
               altitudeAdaptation:
-                'Acelera la recuperación muscular tras el ejercicio físico en altitud y estimula la oxigenación celular.',
+                'No se ha demostrado que mejore la adaptación a la altura.',
               traditionalPreparation:
                 'Pulpa prensada en frío disuelta en agua pura de vertiente o mezclada con quinua cocida para desayunos de alta energía.',
               ancestralHealingLore:
-                'Baya sagrada de las riberas amazónicas; los ancianos la tomaban para mantener la agudeza visual y la fortaleza articular.',
+                'Baya de las riberas amazónicas.',
             },
           },
           {
@@ -1075,32 +1075,32 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
               },
               keyMicronutrients: [
                 {
-                  name: 'Polifenoles Teobromina Natural',
+                  name: 'Polifenoles de la Semilla',
                   amount: '85 mg',
-                  dailyValue: 'Energético',
-                  biologicalRole: 'Energizante cerebral sin taquicardia ni picos de ansiedad.',
+                  dailyValue: 'En estudio',
+                  biologicalRole: 'No hay pruebas de efectos en el cerebro.',
                 },
                 {
-                  name: 'Fitoesteroles Cardiosaludables',
+                  name: 'Fitoesteroles',
                   amount: '1.8 g',
-                  dailyValue: 'Cardioprotector',
-                  biologicalRole: 'Reducción de LDL oxidado.',
+                  dailyValue: 'En la semilla',
+                  biologicalRole: 'Están en la manteca de la semilla.',
                 },
                 {
                   name: 'Vitamina A y C',
                   amount: '35 mg',
                   dailyValue: '30%',
-                  biologicalRole: 'Regeneración celular de piel y mucosas.',
+                  biologicalRole: 'La vitamina C participa en la formación de colágeno y ayuda a absorber el hierro vegetal.',
                 },
               ],
               biologicalMechanism:
-                'Pariente cercano del cacao pero libre de cafeína agresiva; su manteca vegetal contiene ácidos grasos que nutren la barrera epidérmica y mejoran la función sináptica.',
+                'Pariente del cacao. No hay pruebas de un efecto en el cerebro, y las fuentes discrepan sobre si sus semillas contienen cafeína.',
               altitudeAdaptation:
-                'Brinda calma mental y energía sostenida durante expediciones de resistencia.',
+                'Su pulpa refresca en climas cálidos.',
               traditionalPreparation:
-                'Pulpa cremosa blanca usada para postres y bebidas energizantes; las semillas fermentadas y secadas dan origen al "copulate" (chocolate de copoazú).',
+                'Con la pulpa se preparan postres y bebidas; con las semillas fermentadas y secas se hace "cupulate", parecido al chocolate.',
               ancestralHealingLore:
-                'Medicina tradicional para calmar dolores de cabeza, tonificar el corazón y nutrir a los niños en crecimiento.',
+                'Fruta apreciada por comunidades amazónicas.',
             },
           },
           {
@@ -1125,29 +1125,29 @@ export const BOLIVIAN_EXPLORATION_LEVELS: ExplorationLevel[] = [
                   name: 'Ácidos Grasos Omega-3 (ALA)',
                   amount: '17.8 g',
                   dailyValue: '1.100%',
-                  biologicalRole: 'Máxima concentración vegetal de omega-3 antiinflamatorio para la salud arterial y cerebral.',
+                  biologicalRole: 'Es el omega-3 vegetal. El cuerpo convierte solo una pequeña parte en EPA y DHA.',
                 },
                 {
                   name: 'Calcio Vegetal',
                   amount: '631 mg',
                   dailyValue: '63%',
-                  biologicalRole: 'Casi cinco veces más calcio que la leche de vaca para solidez ósea.',
+                  biologicalRole: 'Por 100 g tiene casi cinco veces más calcio que la leche, pero una cucharada aporta mucho menos.',
                 },
                 {
                   name: 'Mucílago Soluble Hidratante',
                   amount: '18.0 g',
                   dailyValue: 'Prebiótico',
-                  biologicalRole: 'Retiene hasta 12 veces su peso en agua para hidratación celular prolongada.',
+                  biologicalRole: 'Forma un gel con el agua. Hay que hidratarla antes: seca puede provocar atragantamiento.',
                 },
               ],
               biologicalMechanism:
-                'Al hidratarse forma un gel de mucílago que retarda la conversión de carbohidratos en azúcares simples, manteniendo niveles estables de glucosa en sangre.',
+                'En agua forma un gel de fibra que hace más lenta la digestión.',
               altitudeAdaptation:
-                'Permite una hidratación corporal sostenida en caminatas bajo sol ardiente o frío desecante.',
+                'Hay que hidratarla antes de comerla: seca puede provocar atragantamiento.',
               traditionalPreparation:
                 'Remojada 10 minutos en agua fresca con gotas de tumbo o camu camu hasta formar un gel bebible (iskiate de selva).',
               ancestralHealingLore:
-                'La semilla de resistencia de los pueblos caminantes; una sola cucharada bastaba para un día entero de cacería en el bosque.',
+                'Semilla de viaje de pueblos caminantes.',
             },
           },
         ],

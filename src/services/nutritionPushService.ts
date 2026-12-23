@@ -95,8 +95,8 @@ export function getDailyGoalReminderContent(
     case 'microbioma_ancestral':
       return {
         title: '🥔 Cuidado de tu Microbioma Andino',
-        body: `${namePrefix}¿ya consumiste almidón resistente hoy? El Chuño Tunta y el Yacón nutren las cepas de bifidobacterias protectoras de tu microbiota.`,
-        tip: 'Tip andino: El chuño remojado y cocido a fuego lento maximiza la formación de almidón retrógrado RS3.',
+        body: `${namePrefix}¿ya consumiste almidón resistente hoy? El Chuño Tunta y el Yacón aportan fibra que alimenta a tu microbiota.`,
+        tip: 'Tip andino: remoja el chuño la noche anterior y se cocerá en unos 15 minutos.',
         tag: 'nutriandina-microbioma',
         recommendedSuperfoods: ['Chuño Tunta', 'Yacón', 'Oca Andina'],
         targetPath: '/?tab=pantry',
@@ -105,8 +105,8 @@ export function getDailyGoalReminderContent(
     case 'fuerza_vital':
       return {
         title: '💪 Meta Proteica: Fuerza & Músculo',
-        body: `${namePrefix}el Tarwi Chocho aporta 44g de proteína vegetal completa por cada 100g. Asegura hoy tus aminoácidos esenciales para recuperación y masa muscular.`,
-        tip: 'Tip andino: Combina tarwi con quinua o amaranto para un balance de aminoácidos de máxima síntesis proteica.',
+        body: `${namePrefix}el tarwi cocido aporta 11,6 g de proteína por 100 g. Cómelo siempre desamargado.`,
+        tip: 'Tip andino: combina tarwi con quinua o maíz: sus proteínas se complementan.',
         tag: 'nutriandina-fuerza',
         recommendedSuperfoods: ['Tarwi Chocho', 'Quinua Real', 'Amaranto'],
         targetPath: '/?tab=pantry',
@@ -114,9 +114,9 @@ export function getDailyGoalReminderContent(
 
     case 'longevidad_antioxidante':
       return {
-        title: '✨ Protección Celular & Longevidad',
-        body: `${namePrefix}la radiación UV en los Andes exige escudos celulares: el Maíz Morado (antocianina C3G) y el Camu Camu / Tumbo neutralizan los radicales libres.`,
-        tip: 'Tip andino: Una infusión tibia de cáscara de maíz morado con canela cuida tus arterias y endotelio vascular.',
+        title: '✨ Frutas y Colores Andinos',
+        body: `${namePrefix}suma hoy maíz morado, tumbo o camu camu: aportan pigmentos y vitamina C. Para el sol de altura, usa sombrero y protector.`,
+        tip: 'Tip andino: el api de maíz morado con canela lleva menos azúcar si lo endulzas tú.',
         tag: 'nutriandina-longevidad',
         recommendedSuperfoods: ['Maíz Morado', 'Tumbo', 'Chía Chiquitana'],
         targetPath: '/?tab=pantry',
@@ -124,9 +124,9 @@ export function getDailyGoalReminderContent(
 
     case 'control_glucemico':
       return {
-        title: '⚖️ Energía Estable: Control Glucémico',
+        title: '⚖️ Más Fibra en tu Comida',
         body: `${namePrefix}la Cañahua y el Yacón aportan fibra, que hace más lenta la digestión de la comida.`,
-        tip: 'Tip andino: Consume una cucharada de pito de cañahua con agua tibia antes de las comidas pesadas.',
+        tip: 'Tip andino: prueba el pito de cañahua con leche o agua tibia en el desayuno.',
         tag: 'nutriandina-glucosa',
         recommendedSuperfoods: ['Cañahua', 'Yacón', 'Quinua'],
         targetPath: '/?tab=pantry',

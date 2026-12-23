@@ -5,6 +5,8 @@ import { AltitudeMatchingConfig } from '../../types/gameCatalog';
 import { retroAudio } from '../../utils/retroAudio';
 import { haptics } from '../../utils/haptics';
 
+const MAX_ATTEMPTS = 2;
+
 export interface AltitudeMatchingMinigameProps {
   cropName: string;
   cropEmoji: string;
@@ -20,6 +22,11 @@ export const AltitudeMatchingMinigame: React.FC<AltitudeMatchingMinigameProps> =
 }) => {
   const [currentAltitude, setCurrentAltitude] = useState<number>(2000);
   const [hasSucceeded, setHasSucceeded] = useState<boolean>(false);
+  const [missedGuesses, setMissedGuesses] = useState<number[]>([]);
+
+  const lastMiss = missedGuesses[missedGuesses.length - 1];
+  const hasFailed = missedGuesses.length >= MAX_ATTEMPTS;
+  const isLocked = hasSucceeded || hasFailed;
 
   // Derived indicators
   const isWithinZone =
@@ -32,7 +39,7 @@ export const AltitudeMatchingMinigame: React.FC<AltitudeMatchingMinigameProps> =
   const estimatedOxygen = Math.round(100 - (currentAltitude / 4500) * 45);
 
   const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (hasSucceeded) return;
+    if (isLocked) return;
     const val = parseInt(e.target.value, 10);
     setCurrentAltitude(val);
 
@@ -43,6 +50,7 @@ export const AltitudeMatchingMinigame: React.FC<AltitudeMatchingMinigameProps> =
   };
 
   const handleConfirmAltitude = () => {
+    if (isLocked || currentAltitude === lastMiss) return;
     if (isWithinZone) {
       setHasSucceeded(true);
       retroAudio.playSuccessSound();
@@ -51,6 +59,7 @@ export const AltitudeMatchingMinigame: React.FC<AltitudeMatchingMinigameProps> =
         onSuccess();
       }, 1000);
     } else {
+      setMissedGuesses((prev) => [...prev, currentAltitude]);
       retroAudio.playLockedSound();
       haptics.trigger('warning');
     }
@@ -110,14 +119,17 @@ export const AltitudeMatchingMinigame: React.FC<AltitudeMatchingMinigameProps> =
       {/* Altitude Slider Graphic */}
       <div className="space-y-2 py-2">
         <div className="relative h-6 flex items-center">
-          {/* Target Zone Highlight Bar */}
-          <div
-            className="absolute h-3 bg-emerald-500/25 border border-emerald-500/50 rounded-full pointer-events-none"
-            style={{
-              left: `${(config.targetMinAltitude / 4500) * 100}%`,
-              width: `${((config.targetMaxAltitude - config.targetMinAltitude) / 4500) * 100}%`,
-            }}
-          />
+          {/* The target zone is the answer, so it only appears once the challenge ends */}
+          {isLocked && (
+            <div
+              data-testid="altitude-target-zone"
+              className="absolute h-3 bg-emerald-500/25 border border-emerald-500/50 rounded-full pointer-events-none"
+              style={{
+                left: `${((config.targetMinAltitude - 200) / 4300) * 100}%`,
+                width: `${((config.targetMaxAltitude - config.targetMinAltitude) / 4300) * 100}%`,
+              }}
+            />
+          )}
           <input
             type="range"
             min={200}
@@ -125,7 +137,8 @@ export const AltitudeMatchingMinigame: React.FC<AltitudeMatchingMinigameProps> =
             step={50}
             value={currentAltitude}
             onChange={handleSliderChange}
-            disabled={hasSucceeded}
+            aria-label="Altitud en metros"
+            disabled={isLocked}
             className="w-full accent-emerald-500 cursor-pointer h-2 bg-stone-800 rounded-lg appearance-none"
           />
         </div>
@@ -137,16 +150,22 @@ export const AltitudeMatchingMinigame: React.FC<AltitudeMatchingMinigameProps> =
         </div>
       </div>
 
+      {lastMiss !== undefined && !hasSucceeded && (
+        <p role="status" className="text-xs text-amber-200 bg-amber-950/40 border border-amber-500/30 rounded-xl p-2.5 leading-relaxed">
+          {hasFailed
+            ? `No era ahí. ${config.scientificContext} Puedes conquistar el nodo con la Trivia Clásica.`
+            : `A ${lastMiss} m no es. Se cultiva más ${lastMiss < config.targetMinAltitude ? 'arriba' : 'abajo'}. Te queda 1 intento.`}
+        </p>
+      )}
+
       {/* Interactive Confirmation Button */}
       <button
         onClick={handleConfirmAltitude}
-        disabled={hasSucceeded}
+        disabled={isLocked}
         className={`w-full py-3 px-4 rounded-xl font-medium text-sm flex items-center justify-center gap-2 transition-all shadow-md active:scale-98 ${
           hasSucceeded
             ? 'bg-emerald-600 text-white cursor-default'
-            : isWithinZone
-            ? 'bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-bold shadow-emerald-500/20'
-            : 'bg-stone-800 hover:bg-stone-700 text-stone-300'
+            : 'bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold disabled:opacity-40 disabled:cursor-not-allowed'
         }`}
       >
         {hasSucceeded ? (
@@ -157,7 +176,7 @@ export const AltitudeMatchingMinigame: React.FC<AltitudeMatchingMinigameProps> =
         ) : (
           <>
             <Sparkles className="w-4 h-4" />
-            <span>Confirmar Altitud Óptima</span>
+            <span>{hasFailed ? 'Sin intentos' : 'Confirmar altitud'}</span>
           </>
         )}
       </button>

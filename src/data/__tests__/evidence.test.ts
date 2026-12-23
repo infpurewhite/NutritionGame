@@ -79,6 +79,46 @@ describe('health claims', () => {
     expect(hits).toEqual([]);
   });
 
+  it('makes no claim about the brain, hormones, genes or altitude in player-facing text', () => {
+    const unsupported = [
+      /\bGABA\b|adenosin|dopamin|serotonin|cortisol|suprarrenal|neuroendocrin|sin[aá]ptic|neuroprotec/i,
+      /sedante|ansiol[ií]tic|calma mental|claridad mental|adapt[oó]gen[oa]/i,
+      /eritropoy|hematopoy|vasodilat|vasorrelaj|mitocondrial|oxigenaci[oó]n (celular|eritro|tisular)/i,
+      /cardioprotec|cardiosaludable|hepatoprotec|sirtuin|epigen[eé]tic|escudo (gluc|celular)/i,
+      /gen[eé]tica andina|sinergia gen[eé]tica|geneticRelevance|geneticContext/i,
+      /100% (biodisponib|asimilable|inocu)/i,
+    ];
+    // The first group is the quiz, trivia and source text, which discusses myths on purpose.
+    const excluded = /superfoodQuizzes|superfoodAcademicSources|ethnobotanicalTriviaCorpus|nutritionalGuides|AndeanWorldMapSMB3/;
+    const root = process.cwd();
+    const files = [
+      ...sourceFiles(SRC).filter((f) => !excluded.test(f)),
+      ...['server.ts', 'index.html', 'metadata.json'].map((f) => join(root, f)),
+    ];
+    // Instructions to the model name the claims it must not make.
+    const isProhibition = /[Nn]o (se ha demostrado|hay|est[aá] (probado|demostrado))|Must not claim|No atribuyas/;
+    const hits = files.flatMap((f) =>
+      readFileSync(f, 'utf8')
+        .split('\n')
+        .flatMap((line, i) =>
+          unsupported.some((re) => re.test(line)) && !isProhibition.test(line)
+            ? [`${f.slice(root.length + 1)}:${i + 1} ${line.trim().slice(0, 160)}`]
+            : []
+        )
+    );
+    expect(hits).toEqual([]);
+  });
+
+  it('keeps the safety limits of foods that can cause harm', () => {
+    const catalog = readFileSync(join(SRC, 'data/unifiedSuperfoodCatalog.ts'), 'utf8');
+    const preparation = readFileSync(join(SRC, 'data/superfoodEthnoPreparation.ts'), 'utf8');
+    expect(catalog).toMatch(/1 o 2 castañas al día como máximo/);
+    expect(catalog).toMatch(/No se recomienda beberla/);
+    expect(catalog).toMatch(/semillas son tóxicas/);
+    expect(catalog).toMatch(/si el tarwi todavía amarga, no debe comerse/i);
+    expect(preparation).toMatch(/nunca debe comerse cruda/);
+  });
+
   it('never marks a cure or prevention claim as the correct answer', () => {
     for (const quiz of Object.values(SUPERFOOD_QUIZZES)) {
       for (const q of quiz.questions) {

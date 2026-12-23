@@ -716,14 +716,10 @@ export const SuperfoodDetailModal: React.FC<SuperfoodDetailModalProps> = ({
                         </h4>
 
                         <div className="text-xs text-stone-300 leading-relaxed bg-[#14110f] p-3 rounded-xl border border-[#2a221d]">
-                          <strong className="text-stone-200 block mb-1">Mecanismo Biológico en Hipoxia / Altura:</strong>
+                          <strong className="text-stone-200 block mb-1">Qué se sabe:</strong>
                           {analysis.scientificMechanism}
                         </div>
 
-                        <div className="text-xs text-amber-200/90 leading-relaxed bg-gradient-to-r from-rose-950/30 to-amber-950/20 p-3 rounded-xl border border-amber-900/30">
-                          <strong className="text-amber-300 block mb-1">Relevancia Genética Andina (EPAS1 / HIF):</strong>
-                          {analysis.geneticRelevance}
-                        </div>
                       </div>
 
                       {/* Direct Step Navigation Shortcuts */}

@@ -78,7 +78,7 @@ export const GuidesAndHistoryView: React.FC = () => {
           {/* Guide Index Menu */}
           <div className="lg:col-span-4 space-y-2">
             <h3 className="text-xs font-bold text-stone-400 uppercase tracking-wider px-1">
-              Capítulos de Genética Andina
+              Capítulos
             </h3>
             <div className="space-y-2">
               {NUTRITIONAL_GUIDES.map((guide) => {

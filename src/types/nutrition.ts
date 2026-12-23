@@ -26,7 +26,6 @@ export interface GoalDefinition {
   shortTitle: string;
   description: string;
   iconName: string;
-  geneticContext: string;
   keyNutrients: string[];
 }
 
@@ -94,7 +93,7 @@ export interface AndeanIngredient {
   regionBolivia: string; // e.g. "Salar de Uyuni, Oruro y Potosí"
   altitudeRange: string; // e.g. "3.600 - 4.200 msnm"
   isEndemicBolivia: boolean;
-  isWildcard?: boolean; // Ingrediente Comodín Especial (+10% plano de biodisponibilidad)
+  isWildcard?: boolean; // Planta de uso ritual; solo da un bono de XP
   wildcardBonusPercent?: number; // e.g. 10
   description: string;
   culinaryTradition: string;
@@ -107,7 +106,6 @@ export interface AndeanIngredient {
     score: number; // 0 to 100 score
     headline: string;
     scientificMechanism: string;
-    geneticRelevance: string; // e.g. "Favorece alelo EPAS1..."
   }>;
   unlockedByDefault: boolean;
   badgeToUnlock?: string;
@@ -238,6 +236,12 @@ export interface ThemeStatus {
   scheduleDescription: string;
 }
 
+/** Last answer to a trivia question. `correct` stays true once its XP has been paid. */
+export interface TriviaAnswerRecord {
+  date: string; // YYYY-MM-DD
+  correct: boolean;
+}
+
 export interface UserGameState {
   playerName: string;
   playerCity: string;
@@ -265,6 +269,7 @@ export interface UserGameState {
   discoveredProductIds?: string[];
   currentSectorId?: string;
   clearedNodeIds?: string[];
+  triviaAnswers?: Record<string, TriviaAnswerRecord>;
   activePerk?: { id: string; name: string; description: string; effectType: string; magnitudePercent: number; expiresAtTimestamp?: number } | null | undefined;
   schemaVersion?: number;
 }

@@ -40,24 +40,28 @@ function getGeminiClient(): GoogleGenAI {
  * Absolute zero hallucination on Bolivian functional crops.
  * Medical disclaimer boundary: no clinical diagnoses.
  */
-const NUTRITIONAL_SYSTEM_INSTRUCTION = `Eres el motor de inteligencia científica para NutriAndina Bolivia, especializado en nutrición funcional andina, fisiología en hipoxia de altura y cultivos endémicos bolivianos.
+const NUTRITIONAL_SYSTEM_INSTRUCTION = `Eres el motor de inteligencia científica para NutriAndina Bolivia, especializado en nutrición andina y cultivos endémicos bolivianos.
 
 # DIRECTRICES CIENTÍFICAS Y NIVELES DE EVIDENCIA (MANDATORIO):
 Clasifica rigurosamente cada afirmación fisiológica o de adaptación a la altura en uno de estos tres niveles:
-1. [Supported]: Evidencia clínica contrastada por pares o datos bromatológicos certificados (ej. perfil completo de aminoácidos del tarwi y quinua, biodisponibilidad de hierro no hemo optimizada por ácido ascórbico del tumbo/camu camu, antocianinas en maíz morado).
-2. [Inference]: Mecanismos fisiológicos plausibles basados en rutas bioquímicas conocidas, uso etnobotánico tradicional o modelos animales (ej. fermentación colónica de almidón resistente tipo 3 en chuño, óxido nítrico endotelial mediado por L-arginina para vasorrelajación en hipoxia de altura).
+1. [Supported]: Evidencia clínica contrastada por pares o datos bromatológicos certificados (ej. los nueve aminoácidos esenciales de la quinua, mejor absorción del hierro no hemo con vitamina C en la misma comida, antocianinas en maíz morado).
+2. [Inference]: Mecanismos fisiológicos plausibles basados en rutas bioquímicas conocidas, uso etnobotánico tradicional o modelos animales (ej. fermentación colónica de almidón resistente tipo 3 en chuño, compuestos con actividad antioxidante medida en células).
 3. [Speculative]: Hipótesis emergentes o estudios preliminares in vitro no corroborados in vivo.
 
 # CULTIVOS ANDINOS BOLIVIANOS (CERO ALUCINACIÓN):
 - Quinua (Chenopodium quinoa): Pseudocereal con los 9 aminoácidos esenciales, bajo índice glucémico. Requiere lavado previo de saponinas pericárpicas.
-- Tarwi / Chocho (Lupinus mutabilis): Leguminosa con 40-50% de proteína vegetal, alta en L-arginina y calcio. Obligatorio desamargado tradicional para eliminar alcaloides quinolizidínicos.
-- Cañahua / Kañiwa (Chenopodium pallidicaule): Alta densidad de hierro no hemo (Fe), calcio, zinc y flavonoides (quercetina, rutina), excelente para aclimatación y hematopoyesis en hipoxia.
-- Chuño / Tunta (Solanum tuberosum liofilizado ancestral): Almidón resistente tipo 3 (retrogradado), combustible prebiótico para colonocitos (síntesis de butirato) con bajo impacto insulínico.
-- Tumbo (Passiflora tripartita var. mollisima): Altísima concentración de vitamina C natural (ácido ascórbico) y ácidos orgánicos que reducen el hierro Fe3+ a Fe2+, triplicando su absorción intestinal.
-- Maca (Lepidium meyenii), Yacón (fructooligosacáridos prebióticos), Camu Camu, Copoazú, Castaña amazónica (selenio bioactivo).
+- Tarwi / Chocho (Lupinus mutabilis): Leguminosa con 11,6 g de proteína por 100 g cocida; entre 32 y 53 g en seco. Obligatorio desamargado tradicional para eliminar alcaloides quinolizidínicos.
+- Cañahua / Kañiwa (Chenopodium pallidicaule): 10,8 mg de hierro no hemo por 100 g en seco y flavonoides (quercetina, isorhamnetina). No hay ensayos que prueben que cure la anemia o mejore la aclimatación.
+- Chuño / Tunta (Solanum tuberosum liofilizado ancestral): Papa deshidratada que dura años. No está bien establecido cuánto almidón resistente queda en el plato cocido.
+- Tumbo (Passiflora tripartita var. mollisima): Unos 160 mg de vitamina C por 100 g, que mejora la absorción del hierro vegetal de la misma comida; en la dieta completa el efecto es modesto. No hay pruebas de un efecto calmante.
+- Maca (Lepidium meyenii): no está probado que ayude contra el mal de altura; evidencia limitada sobre energía.
+- Yacón: FOS y también azúcares simples; su efecto en la glucosa no es nulo.
+- Castaña amazónica: 1 o 2 al día como máximo por su selenio.
+- Copoazú: sin efectos demostrados en el cerebro.
+- Achachairú y chirimoya: solo la pulpa. Koa: uso ritual, sin seguridad demostrada al beberla.
 
 # LÍMITES MÉDICOS:
-Bajo ninguna circunstancia emitir diagnósticos médicos, planes de tratamiento farmacológico ni afirmaciones terapéuticas curativas. Si se detectan contraindicaciones o riesgos de seguridad alimentaria (como consumo de tarwi sin desamargar), emitir un aviso preventivo neutral para consultar a un profesional de salud.
+Bajo ninguna circunstancia emitir diagnósticos médicos, planes de tratamiento farmacológico ni afirmaciones terapéuticas curativas. No atribuyas a ningún alimento efectos sobre el ánimo, el sueño, el cerebro, las hormonas o el mal de altura. Si se detectan contraindicaciones o riesgos de seguridad alimentaria (como consumo de tarwi sin desamargar), emitir un aviso preventivo neutral para consultar a un profesional de salud.
 
 # FORMATO DE RESPUESTA:
 Debes responder estrictamente en formato JSON válido de acuerdo con el esquema proporcionado.`;
@@ -91,13 +95,13 @@ app.post('/api/ai/evaluate-plate', async (req: Request, res: Response) => {
     const userPrompt = `Analiza la siguiente formulación de plato / receta andina:
 - Ingredientes: ${ingredients.join(', ')}
 - Altitud del comensal: ${altitudeMeters} msnm
-- Meta de salud / Objetivo funcional: ${goalId || 'Adaptación general a la altura y rendimiento metabólico'}
+- Meta de salud / Objetivo funcional: ${goalId || 'Alimentación variada'}
 
 Evalúa:
-1. Puntuación de eficiencia metabólica y balance nutricional (0 a 100).
-2. Resumen del balance de macronutrientes (proteínas completas, carbohidratos de absorción lenta, fibra y lípidos bioactivos).
-3. Sinergias moleculares y micronutricionales entre los ingredientes con su nivel de evidencia ([Supported], [Inference], o [Speculative]).
-4. Notas específicas sobre la adaptación celular en hipoxia de altitud (${altitudeMeters} msnm).
+1. Puntuación de balance nutricional (0 a 100).
+2. Resumen del balance de macronutrientes (proteínas completas, carbohidratos, fibra y grasas).
+3. Combinaciones útiles entre los ingredientes con su nivel de evidencia ([Supported], [Inference], o [Speculative]).
+4. Consejos prácticos para comer y cocinar a ${altitudeMeters} msnm. No afirmes que el plato mejora la oxigenación ni que evita el mal de altura.
 5. Avisos de seguridad o procesamiento tradicional obligatorio (desamargado de tarwi, lavado de saponinas de quinua, cocción), o null si no aplica.`;
 
     const generateConfig = {
@@ -109,7 +113,7 @@ Evalúa:
         properties: {
           efficiency_score: {
             type: Type.NUMBER,
-            description: 'Plate metabolic and nutritional efficiency score from 0 to 100',
+            description: 'Plate nutritional balance score from 0 to 100',
           },
           macronutrient_balance_summary: {
             type: Type.STRING,
@@ -126,7 +130,7 @@ Evalúa:
                 },
                 mechanism: {
                   type: Type.STRING,
-                  description: 'Physiological mechanism of action and metabolic benefit',
+                  description: 'Plain explanation of why the pair is useful, limited to established nutrition',
                 },
                 tier: {
                   type: Type.STRING,
@@ -140,7 +144,7 @@ Evalúa:
           },
           altitude_adaptation_notes: {
             type: Type.STRING,
-            description: 'Notes on how this meal assists in hypoxia, cellular oxygenation, pulmonary vasodilation, or oxidative stress at high altitude',
+            description: 'Practical eating and cooking advice at this altitude. Must not claim that the meal improves oxygenation or prevents altitude sickness',
           },
           safety_advisory: {
             type: Type.STRING,

@@ -25,19 +25,33 @@ import { BOLIVIAN_SUPERFOODS } from '../data/andeanIngredients';
 import { shuffleQuizQuestion } from '../data/superfoodQuizzes';
 import { DailyQuestsWidget } from './DailyQuestsWidget';
 import { RewardedAdRewardButton } from './RewardedAdRewardButton';
-import { recordQuestAction } from '../utils/dailyQuestsManager';
 import { retroAudio } from '../utils/retroAudio';
 import { haptics } from '../utils/haptics';
 import { EpistemicGatekeeper } from './EpistemicGatekeeper';
 import { ETHNOBOTANICAL_TRIVIA_CORPUS } from '../data/ethnobotanicalTriviaCorpus';
 
-export const ChallengesView: React.FC = () => {
+const TRIVIA_XP = 60;
+const GATEKEEPER_XP = 150;
+
+/** Where each hands-on challenge is actually completed. */
+const CHALLENGE_TARGETS: Record<string, { recipeId?: string; ingredientId?: string }> = {
+  reto_microbioma_chuno: { recipeId: 'chairo_paceno_chuno' },
+  reto_tarwi_glucemico: { ingredientId: 'tarwi_chocho' },
+};
+
+export interface ChallengesViewProps {
+  onOpenRecipe?: (recipeId: string) => void;
+  onOpenIngredient?: (ingredientId: string) => void;
+}
+
+export const ChallengesView: React.FC<ChallengesViewProps> = ({ onOpenRecipe, onOpenIngredient }) => {
   const {
     state,
     allBadges,
     addXP,
     checkAndUnlockBadge,
     completeChallenge,
+    recordTriviaAnswer,
     setIsChasquiQuestsOpen,
   } = useNutritionGame();
 
@@ -47,10 +61,7 @@ export const ChallengesView: React.FC = () => {
   const [epistemicIndex, setEpistemicIndex] = useState(0);
 
   // Altitude Simulator Minigame State
-  const [selectedSimIngredients, setSelectedSimIngredients] = useState<string[]>([
-    'canahua',
-    'tumbo_andino',
-  ]);
+  const [selectedSimIngredients, setSelectedSimIngredients] = useState<string[]>([]);
   const [simResult, setSimResult] = useState<{
     iron: number;
     vitaminC: number;
@@ -61,7 +72,6 @@ export const ChallengesView: React.FC = () => {
     bioavailabilityScore: number;
     atpSupportScore: number;
     efficiency: number;
-    hasWildcardBonus?: boolean;
     evaluated: boolean;
   } | null>(null);
 
@@ -136,25 +146,7 @@ export const ChallengesView: React.FC = () => {
       absorptionRating = 'Baja';
     }
 
-    // Regla del Ingrediente Comodín:
-    // Si contiene un superalimento comodín (isWildcard: true, ej. Koa Ceremonial Silvestre),
-    // suma un +10% plano al bioavailabilityScore (ignorando las reglas normales de fitatos).
-    const hasWildcardBonus = selectedSimIngredients.some((id) => {
-      const ing = BOLIVIAN_SUPERFOODS.find((i) => i.id === id);
-      return Boolean(ing?.isWildcard);
-    });
-
-    if (hasWildcardBonus) {
-      bioavailabilityScore = Math.min(100, bioavailabilityScore + 10);
-      if (bioavailabilityScore >= 80) {
-        absorptionRating = 'Óptima';
-      } else if (bioavailabilityScore >= 50 && absorptionRating === 'Baja') {
-        absorptionRating = 'Moderada';
-      }
-    }
-
-    // Soporte para síntesis de ATP, oxigenación y transporte tisular bajo hipoxia
-    // Basado en hierro biodisponible, proteína vegetal limpia (L-arginina/eNOS) y magnesio coenzimático
+    // Aporte base del plato: hierro, proteína y magnesio
     const ironAdequacy = Math.min(1.0, totalIron / 12);
     const proteinAdequacy = Math.min(1.0, totalProtein / 15);
     const magnesiumAdequacy = Math.min(1.0, totalMagnesium / 150);
@@ -163,7 +155,7 @@ export const ChallengesView: React.FC = () => {
       (ironAdequacy * 0.4 + proteinAdequacy * 0.35 + magnesiumAdequacy * 0.25) * 100
     );
 
-    // Índice compuesto: 55% biodisponibilidad estequiométrica + 45% bioenergética celular
+    // Puntaje: 55% relación vitamina C : hierro + 45% aporte base
     const efficiency = Math.min(
       100,
       Math.round(bioavailabilityScore * 0.55 + atpSupportScore * 0.45)
@@ -179,7 +171,6 @@ export const ChallengesView: React.FC = () => {
       bioavailabilityScore,
       atpSupportScore,
       efficiency,
-      hasWildcardBonus,
       evaluated: true,
     });
 
@@ -187,12 +178,15 @@ export const ChallengesView: React.FC = () => {
       haptics.trigger('success');
       retroAudio.playSuccessSound();
       checkAndUnlockBadge('conquistador_illimani');
-      completeChallenge('reto_altura_oxigeno');
-      addXP(250, '¡Excelente biodisponibilidad y sinergia no-hemo a 3.600m!');
+      const alreadySolved = state.completedChallengeIds.includes('reto_altura_oxigeno');
+      if (!alreadySolved) completeChallenge('reto_altura_oxigeno');
+      // Paid once: the plate stays the same however many times it is evaluated
+      if (!alreadySolved) {
+        addXP(250, 'Encontraste un plato con hierro y vitamina C bien combinados');
+      }
     } else {
       haptics.trigger('medium');
       retroAudio.playStepSound();
-      addXP(40, 'Simulación de plato andino completada');
     }
   };
 
@@ -217,15 +211,15 @@ export const ChallengesView: React.FC = () => {
   };
 
   const handleSubmitAnswer = () => {
-    if (selectedOption === null) return;
+    if (selectedOption === null || isSubmitted) return;
     setIsSubmitted(true);
     const currentQ = triviaQuestions[triviaIndex];
-    if (selectedOption === currentQ.correctIndex) {
+    const isCorrect = selectedOption === currentQ.correctIndex;
+    recordTriviaAnswer(currentQ.id, isCorrect, TRIVIA_XP, '¡Respuesta correcta en la Trivia del Chasqui!');
+    if (isCorrect) {
       haptics.trigger('success');
       retroAudio.playCollectSound();
       setTriviaScore((prev) => prev + 1);
-      addXP(60, '¡Respuesta correcta sobre genética andina!');
-      recordQuestAction('trivia');
     } else {
       haptics.trigger('error');
       retroAudio.playLockedSound();
@@ -244,11 +238,12 @@ export const ChallengesView: React.FC = () => {
         haptics.trigger('success');
         retroAudio.playSuccessSound();
         checkAndUnlockBadge('chasqui_sabio');
-        completeChallenge('reto_trivia_chasqui');
-        addXP(150, '¡Trivia del Chasqui superada con honores!');
+        if (!state.completedChallengeIds.includes('reto_trivia_chasqui')) {
+          completeChallenge('reto_trivia_chasqui');
+          addXP(150, '¡Trivia del Chasqui superada con honores!');
+        }
       } else {
         haptics.trigger('medium');
-        addXP(40, 'Trivia completada. ¡Sigue aprendiendo para la maestría!');
       }
     }
   };
@@ -443,16 +438,14 @@ export const ChallengesView: React.FC = () => {
                             if (challenge.type === 'plate_balance') setActiveTab('altitude_sim');
                             else if (challenge.type === 'trivia') setActiveTab('trivia');
                             else {
-                              completeChallenge(challenge.id);
+                              const target = CHALLENGE_TARGETS[challenge.id];
+                              if (target?.recipeId) onOpenRecipe?.(target.recipeId);
+                              else if (target?.ingredientId) onOpenIngredient?.(target.ingredientId);
                             }
                           }}
                           className="font-bold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1 cursor-pointer"
                         >
-                          <span>
-                            {challenge.type === 'plate_balance' || challenge.type === 'trivia'
-                              ? 'Ir al reto →'
-                              : 'Completar reto →'}
-                          </span>
+                          <span>Ir al reto →</span>
                         </button>
                       )}
                     </div>
@@ -470,13 +463,13 @@ export const ChallengesView: React.FC = () => {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold mb-2">
               <Mountain className="w-3.5 h-3.5 text-amber-400" />
-              <span>Laboratorio Metabólico Altiplánico (3.600m - 4.100m)</span>
+              <span>Laboratorio de Combinaciones Andinas</span>
             </div>
             <h3 className="text-xl font-bold text-stone-100 font-serif">
-              Simulador de Eficiencia de Oxígeno Celular
+              Simulador de Hierro y Vitamina C
             </h3>
             <p className="text-xs text-stone-300 leading-relaxed mt-1">
-              Combina hasta 4 superalimentos bolivianos para maximizar la absorción de hierro vegetal y la producción de ATP en ambientes con baja presión de oxígeno ($PO_2$).
+              Combina hasta 4 alimentos para reunir hierro vegetal, proteína y la vitamina C que ayuda a absorberlo. Es un modelo simplificado para aprender: no mide tu oxígeno ni tu salud.
             </p>
           </div>
 
@@ -518,7 +511,7 @@ export const ChallengesView: React.FC = () => {
             className="w-full sm:w-auto rounded-xl bg-amber-600 hover:bg-amber-500 px-6 py-3 text-xs font-bold text-white shadow-lg transition active:scale-95 flex items-center justify-center gap-2"
           >
             <Zap className="w-4 h-4" />
-            <span>Calcular Eficiencia de Oxigenación</span>
+            <span>Evaluar el plato</span>
           </button>
 
           {/* Evaluation Results */}
@@ -529,10 +522,10 @@ export const ChallengesView: React.FC = () => {
                 <div>
                   <h4 className="text-base font-bold text-stone-100 flex items-center gap-2">
                     <Scale className="w-4 h-4 text-amber-400" />
-                    <span>Índice de Biodisponibilidad y Eficiencia de O2 No-Hemo:</span>
+                    <span>Puntaje del plato:</span>
                   </h4>
                   <p className="text-xs text-stone-400">
-                    Modelado estequiométrico de solubilidad férrica/ferrosa (Fe³⁺ → Fe²⁺) y cofactoría bioenergética en hipoxia
+                    Combina la relación vitamina C : hierro con el aporte de hierro, proteína y magnesio
                   </p>
                 </div>
                 <div
@@ -574,7 +567,7 @@ export const ChallengesView: React.FC = () => {
                     {simResult.molarRatioVitCIron} : 1
                   </span>
                   <span className="text-[10px] text-stone-400 block">
-                    {simResult.molarRatioVitCIron >= 2.0 ? '≥2:1 (Fitato vencido)' : '<2:1 (Inhibición parcial)'}
+                    {simResult.molarRatioVitCIron >= 2.0 ? '≥2:1 (favorable)' : '<2:1 (puedes subirla)'}
                   </span>
                 </div>
                 <div className="p-3 rounded-xl bg-stone-900 border border-stone-800">
@@ -588,59 +581,42 @@ export const ChallengesView: React.FC = () => {
               <div className="p-3 rounded-xl bg-stone-900/90 border border-stone-800 text-[11px] space-y-2 text-stone-300">
                 <div className="flex items-start gap-2">
                   <span className="px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-500/40 text-emerald-300 font-bold text-[10px] shrink-0">
-                    [Supported]
+                    Respaldado
                   </span>
                   <p className="leading-snug">
-                    <strong>Solubilización de hierro no-hemo:</strong> El ácido ascórbico reduce el Fe³⁺ insoluble a Fe²⁺ soluble y forma quelatos absorbibles a pH duodenal, contrarrestando la precipitación por fitatos cuando la relación molar supera 2:1 (estudios clínicos de Hurrell, Hallberg y Lynch).
+                    <strong>Vitamina C y hierro vegetal:</strong> En la misma comida, la vitamina C mejora la absorción del hierro vegetal y contrarresta parte del efecto de los fitatos. En la dieta de todo el día el efecto es más modesto.
                   </p>
                 </div>
                 <div className="flex items-start gap-2">
                   <span className="px-1.5 py-0.5 rounded bg-amber-950 border border-amber-500/40 text-amber-300 font-bold text-[10px] shrink-0">
-                    [Inference]
+                    No demostrado
                   </span>
                   <p className="leading-snug">
-                    <strong>Eficiencia de ATP mitocondrial y transporte tisular de O2:</strong> Proteínas andinas completas (lisina/metionina), L-arginina (sustrato de óxido nítrico endotelial) y magnesio coenzimático optimizan la fosforilación oxidativa y la tolerancia en hipoxia hipobárica moderada.
+                    <strong>Rendimiento en la altura:</strong> No se ha demostrado que un plato mejore tu oxigenación ni que evite el mal de altura. La medida mejor respaldada es subir de a poco.
                   </p>
                 </div>
               </div>
-
-              {/* Wildcard Bonus Feedback */}
-              {simResult.hasWildcardBonus && (
-                <div className="p-3.5 rounded-xl bg-gradient-to-r from-amber-950/60 via-[#231a14] to-rose-950/50 border-2 border-amber-500/60 text-amber-200 text-xs flex items-center gap-2.5 shadow-md">
-                  <span className="text-base p-1 rounded-lg bg-amber-500/20 border border-amber-400/40 shrink-0">
-                    🌿
-                  </span>
-                  <div>
-                    <strong className="text-amber-300 font-bold block">
-                      ¡Bono Comodín Activado (+10% Biodisponibilidad)!
-                    </strong>
-                    <span className="text-stone-300 text-[11px] leading-relaxed">
-                      La Koa Ceremonial Silvestre actuó como biocatalizador andino, neutralizando fitatos y elevando la fracción asimilable de hierro y magnesio de forma directa.
-                    </span>
-                  </div>
-                </div>
-              )}
 
               {/* Bioavailability Feedback */}
               {simResult.efficiency >= 90 ? (
                 <div className="p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 shrink-0 text-emerald-400" />
                   <span>
-                    <strong>¡Sinergia Bioquímica Óptima!</strong> Desbloqueaste la medalla <em>Conquistador del Illimani</em>. La combinación asegura la máxima reducción a hierro ferroso absorbible y aporte de cofactores energéticos sin saturación oxidativa.
+                    <strong>¡Muy buena combinación!</strong> Reúne hierro vegetal, proteína y suficiente vitamina C en la misma comida. Tienes la medalla <em>Conquistador del Illimani</em>.
                   </span>
                 </div>
               ) : simResult.molarRatioVitCIron < 2.0 ? (
                 <div className="p-3.5 rounded-xl bg-amber-950/40 border border-amber-800/40 text-amber-300 text-xs flex items-center gap-2">
                   <Sparkles className="w-5 h-5 shrink-0 text-amber-400" />
                   <span>
-                    <strong>Optimización de Fitatos:</strong> Los fitatos de granos o legumbres pueden quelar el hierro. Agrega una fuente andina rica en ácido ascórbico como <em>Tumbo</em> o <em>Camu Camu</em> para elevar la relación molar VitC:Fe por encima de 2:1.
+                    <strong>Falta vitamina C:</strong> Los fitatos de granos y legumbres dificultan la absorción del hierro. Compara la vitamina C de las frutas y sube la relación por encima de 2:1.
                   </span>
                 </div>
               ) : (
                 <div className="p-3.5 rounded-xl bg-amber-950/40 border border-amber-800/40 text-amber-300 text-xs flex items-center gap-2">
                   <Sparkles className="w-5 h-5 shrink-0 text-amber-400" />
                   <span>
-                    <strong>Aporte Base Insuficiente:</strong> Incorpora <em>Cañahua</em> para el hierro de altura y <em>Tarwi</em> para alcanzar la cuota proteica y de magnesio de 15g.
+                    <strong>Falta aporte base:</strong> La vitamina C alcanza, pero el plato tiene poco hierro o proteína. Compara los granos y las legumbres.
                   </span>
                 </div>
               )}
@@ -677,7 +653,7 @@ export const ChallengesView: React.FC = () => {
               <p className="text-xs text-stone-300 max-w-sm mx-auto leading-relaxed">
                 Obtuviste <strong>{triviaScore} de {triviaQuestions.length}</strong> aciertos.
                 {triviaScore >= 3
-                  ? ' ¡Has demostrado un profundo conocimiento sobre la genética, cocina y bioquímica andina!'
+                  ? ' Aplicaste bien lo aprendido sobre los alimentos andinos.'
                   : ' Necesitas al menos 3 aciertos para desbloquear la medalla del Chasqui Sabio. ¡Revisa las Guías Ancestrales y vuelve a intentarlo!'}
               </p>
 
@@ -818,7 +794,7 @@ export const ChallengesView: React.FC = () => {
                 Códice Epistémico {epistemicIndex + 1} de {ETHNOBOTANICAL_TRIVIA_CORPUS.length}
               </span>
               <p className="text-xs text-stone-300 font-sans mt-0.5">
-                Desafíos de nivel bachillerato sobre flora andina, cinética de biodisponibilidad y sinergias ancestrales.
+                Desafíos de nivel bachillerato sobre plantas andinas, nutrientes y combinaciones.
               </p>
             </div>
 
@@ -847,11 +823,10 @@ export const ChallengesView: React.FC = () => {
           <EpistemicGatekeeper
             key={ETHNOBOTANICAL_TRIVIA_CORPUS[epistemicIndex].id}
             question={ETHNOBOTANICAL_TRIVIA_CORPUS[epistemicIndex]}
-            onSuccess={() => {
-              addXP(150, '¡Desbloqueo cognitivo con el Guardián Epistémico!');
-              recordQuestAction('trivia');
-              checkAndUnlockBadge('chasqui_sabio');
-            }}
+            onSuccess={(questionId) =>
+              recordTriviaAnswer(questionId, true, GATEKEEPER_XP, '¡Superaste al Guardián Epistémico!')
+            }
+            onFail={(questionId) => recordTriviaAnswer(questionId, false, 0, '')}
             hasNextQuestion={epistemicIndex + 1 < ETHNOBOTANICAL_TRIVIA_CORPUS.length}
             onNextQuestion={() => {
               if (epistemicIndex + 1 < ETHNOBOTANICAL_TRIVIA_CORPUS.length) {

@@ -4,7 +4,6 @@ import {
   Sparkles,
   AlertTriangle,
   CheckCircle2,
-  Tv,
   Scroll,
   HelpCircle,
   RotateCcw,
@@ -19,22 +18,21 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { TriviaQuestion } from '../types/epistemicTrivia';
-import { useRewardedAd } from '../hooks/useRewardedAd';
 import { retroAudio } from '../utils/retroAudio';
 import { haptics } from '../utils/haptics';
 import { dispatchLiveOpsAction } from '../hooks/useChasquiLiveOps';
 
 export interface EpistemicGatekeeperProps {
   question: TriviaQuestion;
-  onSuccess?: (questionId: string) => void;
+  /** Returns the XP paid for the answer, if any. */
+  onSuccess?: (questionId: string) => number | void;
   onFail?: (questionId: string) => void;
-  onAdCompleted?: () => void;
   onNextQuestion?: () => void;
   hasNextQuestion?: boolean;
   className?: string;
 }
 
-type AttemptStatus = 'idle' | 'error' | 'hint_unlocked' | 'success';
+type AttemptStatus = 'idle' | 'error' | 'success';
 
 interface ShuffledOption {
   text: string;
@@ -46,7 +44,6 @@ export const EpistemicGatekeeper: React.FC<EpistemicGatekeeperProps> = ({
   question,
   onSuccess,
   onFail,
-  onAdCompleted,
   onNextQuestion,
   hasNextQuestion = false,
   className = '',
@@ -55,9 +52,7 @@ export const EpistemicGatekeeper: React.FC<EpistemicGatekeeperProps> = ({
   const [attemptStatus, setAttemptStatus] = useState<AttemptStatus>('idle');
   const [attemptsCount, setAttemptsCount] = useState<number>(0);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(retroAudio.isEnabled());
-  const [showAdOverlay, setShowAdOverlay] = useState<boolean>(false);
-
-  const { isLoading: isAdLoading, showAd, timeRemainingSeconds } = useRewardedAd();
+  const [xpEarned, setXpEarned] = useState<number>(0);
 
   // Deterministically shuffle options when question changes
   const shuffledOptions: ShuffledOption[] = useMemo(() => {
@@ -85,7 +80,7 @@ export const EpistemicGatekeeper: React.FC<EpistemicGatekeeperProps> = ({
     setSelectedOptionIndex(null);
     setAttemptStatus('idle');
     setAttemptsCount(0);
-    setShowAdOverlay(false);
+    setXpEarned(0);
   }, [question.id]);
 
   const handleToggleSound = () => {
@@ -95,7 +90,7 @@ export const EpistemicGatekeeper: React.FC<EpistemicGatekeeperProps> = ({
 
   // Handle user selecting an answer option
   const handleSelectOption = (index: number) => {
-    if (attemptStatus === 'success') return;
+    if (attemptStatus !== 'idle') return;
 
     const chosen = shuffledOptions[index];
     setSelectedOptionIndex(index);
@@ -118,15 +113,15 @@ export const EpistemicGatekeeper: React.FC<EpistemicGatekeeperProps> = ({
         // Safe fallback if canvas-confetti isn't supported in environment
       }
 
-      if (onSuccess) {
-        onSuccess(question.id);
-      }
+      setXpEarned(onSuccess?.(question.id) || 0);
 
-      // Dispatch to Chasqui LiveOps Engine
-      dispatchLiveOpsAction({
-        requirementType: 'solve_trivia',
-        amount: 1,
-      });
+      // Only a first-try answer counts: after an error the answer has been shown
+      if (attemptsCount === 0) {
+        dispatchLiveOpsAction({
+          requirementType: 'solve_trivia',
+          amount: 1,
+        });
+      }
     } else {
       // ERROR STATE: User fell into a distractor/myth
       setAttemptStatus('error');
@@ -136,29 +131,6 @@ export const EpistemicGatekeeper: React.FC<EpistemicGatekeeperProps> = ({
       if (onFail) {
         onFail(question.id);
       }
-    }
-  };
-
-  // Handle rewarded ad to consult the Amauta
-  const handleConsultAmauta = async () => {
-    retroAudio.playStepSound();
-    haptics.trigger('selection');
-    setShowAdOverlay(true);
-
-    try {
-      // Awaits the 2-second simulated ad promise from useRewardedAd
-      await showAd();
-
-      setShowAdOverlay(false);
-      setAttemptStatus('hint_unlocked');
-      // Deselect incorrect option so the user can clearly formulate their second attempt
-      setSelectedOptionIndex(null);
-
-      if (onAdCompleted) {
-        onAdCompleted();
-      }
-    } catch {
-      setShowAdOverlay(false);
     }
   };
 
@@ -188,7 +160,7 @@ export const EpistemicGatekeeper: React.FC<EpistemicGatekeeperProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <span className="px-2 py-0.5 rounded bg-amber-500 text-stone-950 font-mono font-black text-[10px] uppercase shadow-sm">
-                DESBLOQUEO COGNITIVO
+                PREGUNTA
               </span>
               <span className="text-[11px] font-mono text-stone-400 font-bold">
                 {attemptsCount > 0 ? `Intento #${attemptsCount}` : 'Desafío Activo'}
@@ -232,7 +204,7 @@ export const EpistemicGatekeeper: React.FC<EpistemicGatekeeperProps> = ({
         </h3>
       </div>
 
-      {/* ERROR STATE BANNER: When distractor was chosen */}
+      {/* ERROR STATE BANNER: the answer and its explanation are always free */}
       <AnimatePresence>
         {attemptStatus === 'error' && (
           <motion.div
@@ -243,66 +215,33 @@ export const EpistemicGatekeeper: React.FC<EpistemicGatekeeperProps> = ({
           >
             <div className="flex items-center gap-2 text-xs font-black font-mono uppercase tracking-wider text-rose-300">
               <ShieldAlert className="w-4 h-4 text-rose-400" />
-              <span>¡Mito Nutricional Detectado! Sabiduría Bloqueada</span>
+              <span>No es correcto</span>
             </div>
-            <p className="text-xs text-rose-200 leading-relaxed font-sans">
-              La opción que seleccionaste es una deducción errónea o un mito popular sin sustento
-              fisiológico. No puedes avanzar con conocimiento distorsionado.
+            <p className="text-xs sm:text-sm text-rose-100 leading-relaxed font-sans">
+              Respuesta: <strong>{question.correctAnswer}</strong>.
+            </p>
+            <p className="text-xs sm:text-sm text-rose-200 leading-relaxed font-sans">
+              {question.explanation}
             </p>
 
-            {/* SECONDARY ACTION BUTTON: Consultar al Amauta (Ver Anuncio) */}
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-              <button
-                id="btn-consultar-amauta"
-                onClick={handleConsultAmauta}
-                disabled={isAdLoading}
-                className="flex-1 px-4 py-3 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 hover:from-amber-400 hover:to-yellow-300 text-stone-950 font-black text-xs font-mono uppercase tracking-wider shadow-[0_4px_0_#78350f] border-2 border-yellow-200 flex items-center justify-center gap-2 transition cursor-pointer active:translate-y-1 active:shadow-none"
-              >
-                <Tv className="w-4 h-4 text-stone-950" />
-                <span>Consultar al Amauta (Ver Anuncio)</span>
-              </button>
-
+              {hasNextQuestion && onNextQuestion && (
+                <button
+                  onClick={onNextQuestion}
+                  className="flex-1 px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-xs font-mono uppercase tracking-wider shadow-[0_4px_0_#78350f] flex items-center justify-center gap-2 transition cursor-pointer"
+                >
+                  <span>Siguiente Desafío</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              )}
               <button
                 onClick={handleRetrySameQuestion}
                 className="px-3.5 py-3 rounded-xl bg-[#20150f] hover:bg-[#2c1d15] text-stone-300 border-2 border-[#42291c] text-xs font-mono font-bold transition cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Reintentar Solo</span>
+                <span>Volver a intentar</span>
               </button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* HINT UNLOCKED BANNER: Pedagogy bridge with strictly <= 15 words explanation */}
-      <AnimatePresence>
-        {attemptStatus === 'hint_unlocked' && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: -6 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            className="mt-4 p-4 rounded-2xl bg-[#1b150c] border-4 border-amber-500 shadow-[0_6px_0_#78350f] text-amber-100 space-y-2 relative"
-          >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="text-xl">🧙‍♂️</span>
-                <span className="text-xs font-black font-mono uppercase tracking-wider text-amber-300">
-                  Pista Revelada del Amauta (Segundo Intento)
-                </span>
-              </div>
-              <span className="text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-amber-500 text-stone-950">
-                1 PISTA ACTIVA
-              </span>
-            </div>
-
-            {/* The Explanation Text: Pedagogical Bridge */}
-            <div className="p-3 rounded-xl bg-[#291b0f] border-2 border-amber-600/70 text-xs sm:text-sm font-bold text-amber-200 leading-snug font-serif">
-              "{question.explanation}"
-            </div>
-
-            <p className="text-[11px] text-amber-300/80 font-mono">
-              💡 Aplica esta clave etnobotánica para elegir la alternativa correcta a continuación:
-            </p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -320,18 +259,25 @@ export const EpistemicGatekeeper: React.FC<EpistemicGatekeeperProps> = ({
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400" />
                 <span className="text-xs sm:text-sm font-black font-mono uppercase tracking-wider text-emerald-300">
-                  ¡Desbloqueo Cognitivo Exitoso!
+                  ¡Correcto!
                 </span>
               </div>
-              <span className="text-[11px] font-mono font-black px-2 py-0.5 rounded-full bg-emerald-400 text-stone-950">
-                +150 XP
-              </span>
+              {xpEarned > 0 && (
+                <span className="text-[11px] font-mono font-black px-2 py-0.5 rounded-full bg-emerald-400 text-stone-950">
+                  +{xpEarned} XP
+                </span>
+              )}
             </div>
 
             <p className="text-xs text-emerald-200 font-sans leading-relaxed">
-              Has asimilado el principio bioquímico exacto. Esta sinergia alimentaria ancestral es
-              ahora parte de tu arsenal nutricional.
+              {question.explanation}
             </p>
+            {xpEarned === 0 && (
+              <p className="text-[11px] text-emerald-300/80 font-sans">
+                Esta vez es un repaso. Cada pregunta da XP una sola vez, al acertar en el primer
+                intento del día.
+              </p>
+            )}
 
             {hasNextQuestion && onNextQuestion && (
               <div className="pt-2 flex justify-end">
@@ -365,19 +311,22 @@ export const EpistemicGatekeeper: React.FC<EpistemicGatekeeperProps> = ({
             } else {
               buttonTheme = 'bg-[#120c08] border-stone-800 text-stone-500 opacity-50';
             }
-          } else if (attemptStatus === 'error' && isSelected) {
-            buttonTheme =
-              'bg-rose-950 border-rose-500 text-rose-200 shadow-[0_4px_0_#4c0519] animate-shake';
-          } else if (attemptStatus === 'hint_unlocked') {
-            buttonTheme =
-              'bg-[#1a120c] hover:bg-[#2d1c10] text-amber-100 border-[#4a301e] hover:border-amber-500 shadow-[0_4px_0_#1f130b]';
+          } else if (attemptStatus === 'error') {
+            if (isCorrect) {
+              buttonTheme = 'bg-emerald-950/90 border-emerald-400 text-emerald-100 shadow-[0_4px_0_#064e3b]';
+            } else if (isSelected) {
+              buttonTheme =
+                'bg-rose-950 border-rose-500 text-rose-200 shadow-[0_4px_0_#4c0519] animate-shake';
+            } else {
+              buttonTheme = 'bg-[#120c08] border-stone-800 text-stone-500 opacity-50';
+            }
           }
 
           return (
             <button
               key={`${question.id}-opt-${index}`}
               onClick={() => handleSelectOption(index)}
-              disabled={attemptStatus === 'success'}
+              disabled={attemptStatus !== 'idle'}
               className={`w-full text-left p-3.5 sm:p-4 rounded-2xl border-4 transition-all duration-150 flex items-start gap-3.5 group cursor-pointer ${buttonTheme}`}
             >
               {/* Option Letter Tag */}
@@ -406,61 +355,13 @@ export const EpistemicGatekeeper: React.FC<EpistemicGatekeeperProps> = ({
               )}
               {attemptStatus === 'error' && isSelected && (
                 <span className="text-rose-400 shrink-0 font-mono text-xs font-black">
-                  ✕ MITO
+                  ✕
                 </span>
               )}
             </button>
           );
         })}
       </div>
-
-      {/* RETRO SMB3 SIMULATED REWARDED AD OVERLAY (2-SECOND RESOLUTION) */}
-      <AnimatePresence>
-        {showAdOverlay && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="absolute inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-6 text-center"
-          >
-            {/* Retro CRT Scanlines Effect */}
-            <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_4px]" />
-
-            <div className="relative z-10 max-w-sm w-full space-y-4">
-              <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-300 border-4 border-yellow-100 shadow-[0_6px_0_#78350f] flex items-center justify-center text-3xl animate-bounce">
-                🧙‍♂️
-              </div>
-
-              <div className="space-y-1">
-                <span className="px-2 py-0.5 rounded bg-amber-500 text-stone-950 font-mono font-black text-[10px] uppercase">
-                  TRANSMISIÓN COGNITIVA
-                </span>
-                <h4 className="text-base font-black text-amber-200 font-display">
-                  Consultando al Sabio Amauta...
-                </h4>
-                <p className="text-xs text-stone-400 font-mono">
-                  Sintonizando saberes ancestrales de la cordillera ({timeRemainingSeconds}s)
-                </p>
-              </div>
-
-              {/* Retro Progress Bar (2 Seconds) */}
-              <div className="w-full h-4 bg-[#23150d] rounded-full border-2 border-amber-600 p-0.5 overflow-hidden shadow-inner">
-                <motion.div
-                  className="h-full bg-gradient-to-r from-amber-500 to-yellow-300 rounded-full"
-                  initial={{ width: '0%' }}
-                  animate={{ width: '100%' }}
-                  transition={{ duration: 2, ease: 'linear' }}
-                />
-              </div>
-
-              <div className="text-[11px] font-mono text-stone-400 flex items-center justify-center gap-1.5 pt-1">
-                <Tv className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
-                <span>Espacio ético de patrocinio biocultural andino</span>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 };

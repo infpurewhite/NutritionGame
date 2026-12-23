@@ -14,7 +14,7 @@ export const BOLIVIAN_COLLABORATIVE_RECIPES: AndeanRecipe[] = [
     culturalHistory:
       'Cocinado para el solsticio de invierno (Willkakuti). Se sirve sobre un mantel ceremonial de aguayo paceño con hilos de tintes de cochinilla y molle para honrar a la Pachamama.',
     geneticBenefitsSummary:
-      'Sinergia de 9 aminoácidos esenciales con la lupenina del tarwi. Induce vasodilatación por óxido nítrico y mantiene la estabilidad glucémica celular a 3.800 metros sobre el nivel del mar.',
+      'La quinua y el tarwi se complementan: aportan proteína con los nueve aminoácidos esenciales. No se ha demostrado que mejore la adaptación a la altura.',
     healthGoalsTargeted: ['oxigenacion_altura', 'control_glucemico', 'fuerza_vital'],
     requiredIngredients: [
       { ingredientId: 'quinua_real', amountGrams: 140, isKeySuperfood: true },
@@ -27,14 +27,14 @@ export const BOLIVIAN_COLLABORATIVE_RECIPES: AndeanRecipe[] = [
         technique: 'lavado',
         actionText: 'Frotar la Quinua Real en agua de vertiente andina para desprender el saponino residual sin romper el germen embrionario.',
         durationSeconds: 10,
-        tipAndino: 'El lavado enérgico manual despierta los minerales y el aroma dulce natural de la quinua.',
+        tipAndino: 'El lavado enérgico a mano retira la saponina, que amarga el grano.',
       },
       {
         order: 2,
         technique: 'batan',
         actionText: 'Moler los granos de Tarwi cocido en batán de piedra granítica hasta lograr una emulsión láctea espesa y fragante.',
         durationSeconds: 12,
-        tipAndino: 'El batán de piedra no recalienta los lípidos monoinsaturados ni las proteínas nativas.',
+        tipAndino: 'El batán de piedra muele sin calentar mucho el grano.',
       },
       {
         order: 3,
@@ -148,11 +148,11 @@ export const BOLIVIAN_COLLABORATIVE_RECIPES: AndeanRecipe[] = [
     prepTimeMinutes: 40,
     servings: 3,
     description:
-      'Fórmula revitalizante cocreada con sabios médicos naturistas Kallawayas de Bautista Saavedra. Chuño negro quebrado a mano en batán, trigo pelado, hierbabuena silvestre y hojas balsámicas de muña fresca.',
+      'Receta cocreada con cocineros de Bautista Saavedra. Chuño negro quebrado a mano en batán, trigo pelado, hierbabuena silvestre y hojas de muña fresca.',
     culturalHistory:
       'Los Kallawayas utilizaban esta sopa reconstituyente para alimentar a los caminantes que cruzaban a pie las altas cumbres de Apolobamba hacia los valles profundos.',
     geneticBenefitsSummary:
-      'Concentra más de un 70% de almidón resistente tipo 3 que coloniza y nutre la microbiota nativa andina, reforzando la barrera inmunológica y la regulación térmica corporal.',
+      'El chuño aporta almidón, una parte resistente a la digestión. Falta medir cuánto queda en el plato ya cocido.',
     healthGoalsTargeted: ['microbioma_ancestral', 'oxigenacion_altura', 'control_glucemico'],
     requiredIngredients: [
       { ingredientId: 'chuno_tunta', amountGrams: 90, isKeySuperfood: true },
@@ -165,7 +165,7 @@ export const BOLIVIAN_COLLABORATIVE_RECIPES: AndeanRecipe[] = [
         technique: 'lavado',
         actionText: 'Hidratar el chuño negro durante 12 horas y pelar meticulosamente en agua fría de deshielo.',
         durationSeconds: 10,
-        tipAndino: 'La hidratación lenta despierta la esponjosidad y retiene los almidones prebióticos.',
+        tipAndino: 'La hidratación lenta le devuelve la esponjosidad.',
       },
       {
         order: 2,
@@ -221,7 +221,7 @@ export const BOLIVIAN_COLLABORATIVE_RECIPES: AndeanRecipe[] = [
     culturalHistory:
       'Inspirado en los tambos y chasquihuasis donde los mensajeros del Imperio descansaban y reponían fluidos y minerales en minutos sin pesadez estomacal.',
     geneticBenefitsSummary:
-      'Fructooligosacáridos (FOS) de índice glucémico neutro combinados con ácidos grasos Omega-3 y megadosis de vitamina C natural para maximizar la resistencia cardiorrespiratoria.',
+      'El yacón aporta FOS, la chía omega-3 vegetal y la fruta vitamina C, que ayuda a absorber el hierro.',
     healthGoalsTargeted: ['control_glucemico', 'oxigenacion_altura', 'longevidad_antioxidante'],
     requiredIngredients: [
       { ingredientId: 'canahua', amountGrams: 50, isKeySuperfood: true },
@@ -235,21 +235,21 @@ export const BOLIVIAN_COLLABORATIVE_RECIPES: AndeanRecipe[] = [
         technique: 'reposo',
         actionText: 'Hidratar las semillas de chía chiquitana en infusión fría de hierbabuena hasta generar un gel brillante protector.',
         durationSeconds: 8,
-        tipAndino: 'El gel de chía recubre el epitelio intestinal facilitando la asimilación lenta de los carbohidratos.',
+        tipAndino: 'Hidratar bien la chía evita atragantarse al beberla.',
       },
       {
         order: 2,
         technique: 'lavado',
         actionText: 'Cortar el yacón fresco en cubos cristalinos crocantes como gotas de rocío.',
         durationSeconds: 10,
-        tipAndino: 'El yacón aporta hidratación intracelular inmediata y dulzor sin carga glucémica.',
+        tipAndino: 'El yacón aporta frescura, mucha agua y un dulzor suave.',
       },
       {
         order: 3,
         technique: 'batan',
         actionText: 'Pesar y prensar el tumbo silvestre en lienzo para extraer su jugo ácido perfumado y denso.',
         durationSeconds: 12,
-        tipAndino: 'El tumbo es el fruto andino con mayor concentración de polifenoles y ácido ascórbico.',
+        tipAndino: 'El tumbo aporta vitamina C y un sabor ácido.',
       },
       {
         order: 4,
@@ -287,11 +287,11 @@ export const BOLIVIAN_COLLABORATIVE_RECIPES: AndeanRecipe[] = [
     prepTimeMinutes: 15,
     servings: 2,
     description:
-      'Colaboración nacida en las alturas de Potosí. Bebida adaptógena caliente con harina de maca negra tostada, perlas reventadas de amaranto kiwicha y chía en taza artesanal de arcilla roja decorada con guardas de plata batida.',
+      'Colaboración nacida en las alturas de Potosí. Bebida caliente con harina de maca negra tostada, amaranto reventado y chía, en taza artesanal de arcilla roja decorada con guardas de plata batida.',
     culturalHistory:
       'Bebida de calor profundo que consumían los guardianes de las cumbres mineras del Sumaj Orcko para mantener la energía corporal ante temperaturas bajo cero.',
     geneticBenefitsSummary:
-      'Contiene macaminas y escualeno vegetal que optimizan la síntesis de ATP mitocondrial y mitigan el impacto del estrés oxidativo inducido por la hipoxia.',
+      'Aporta almidón, fibra y minerales. No está probado que la maca dé energía ni que ayude contra el mal de altura.',
     healthGoalsTargeted: ['oxigenacion_altura', 'fuerza_vital', 'longevidad_antioxidante'],
     requiredIngredients: [
       { ingredientId: 'maca_andina', amountGrams: 35, isKeySuperfood: true },
@@ -304,28 +304,28 @@ export const BOLIVIAN_COLLABORATIVE_RECIPES: AndeanRecipe[] = [
         technique: 'tostado',
         actionText: 'Tostar los granitos de amaranto en tiesto de barro caliente hasta que revienten como diminutas perlas crujientes.',
         durationSeconds: 10,
-        tipAndino: 'El reventado al instante potencia el aroma a nuez y activa el escualeno protector.',
+        tipAndino: 'El reventado al instante da aroma a nuez.',
       },
       {
         order: 2,
         technique: 'hervido',
         actionText: 'Hervir la harina de maca andina en infusión de canela y cáscara de naranja silvestre durante 6 minutos.',
         durationSeconds: 15,
-        tipAndino: 'La cocción suave gelatiniza los almidones volviéndolos fácilmente asimilables.',
+        tipAndino: 'La cocción suave hace la maca más fácil de digerir.',
       },
       {
         order: 3,
         technique: 'emulsion',
         actionText: 'Incorporar la chía y batir enérgicamente con molinillo de madera hasta levantar una corona de espuma dorada.',
         durationSeconds: 10,
-        tipAndino: 'El batido con molinillo oxigena la bebida y crea una emulsión aterciopelada.',
+        tipAndino: 'El batido con molinillo deja la bebida espumosa.',
       },
       {
         order: 4,
         technique: 'reposo',
         actionText: 'Verter en tazas de arcilla tibia y espolvorear el kiwicha pop sobre la espuma.',
         durationSeconds: 8,
-        tipAndino: 'Beber caliente en días gélidos para sentir la energía recorriendo el pecho.',
+        tipAndino: 'Beber caliente en días fríos.',
       },
     ],
     isCommunityCreated: true,
@@ -360,7 +360,7 @@ export const BOLIVIAN_COLLABORATIVE_RECIPES: AndeanRecipe[] = [
     culturalHistory:
       'Plato insignia servido en las islas flotantes y en las orillas de Copacabana, honrando el don del agua viva del lago más alto navegable del planeta.',
     geneticBenefitsSummary:
-      'Combinación dorada de ácidos grasos Omega-3 marinos con el balance de minerales (magnesio, fósforo y zinc) de la quinua real roja y los monoterpenos descongestionantes de la muña.',
+      'El pescado aporta omega-3 y la quinua, magnesio, fósforo y zinc.',
     healthGoalsTargeted: ['oxigenacion_altura', 'fuerza_vital', 'microbioma_ancestral'],
     requiredIngredients: [
       { ingredientId: 'quinua_real', amountGrams: 100, isKeySuperfood: true },
@@ -380,7 +380,7 @@ export const BOLIVIAN_COLLABORATIVE_RECIPES: AndeanRecipe[] = [
         technique: 'emulsion',
         actionText: 'Macerar la trucha con limón, ajo andino y pasta fina de muña fresca machacada.',
         durationSeconds: 12,
-        tipAndino: 'La muña neutraliza los aceites fuertes del pescado y perfuma delicadamente la carne.',
+        tipAndino: 'La muña perfuma delicadamente el pescado.',
       },
       {
         order: 3,

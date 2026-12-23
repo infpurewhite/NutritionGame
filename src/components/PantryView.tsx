@@ -305,15 +305,21 @@ export const PantryView: React.FC<PantryViewProps> = ({
     setExpandedCardId((prev) => (prev === ing.id ? null : ing.id));
   };
 
+  // Reading the full tarwi sheet is what completes the tarwi challenge
+  const registerSheetOpened = (ingredientId: string) => {
+    if (ingredientId !== 'tarwi_chocho') return;
+    if (!state.completedChallengeIds.includes('reto_tarwi_glucemico')) {
+      completeChallenge('reto_tarwi_glucemico');
+    }
+    checkAndUnlockBadge('protector_tarwi');
+  };
+
   const handleSelectIngredient = (ing: AndeanIngredient, openInQuiz: boolean = false) => {
     setSelectedIngredient(ing);
     setModalIngredient(ing);
     setStartModalInQuiz(openInQuiz);
     setIsModalOpen(true);
-    if (ing.id === 'tarwi_chocho') {
-      completeChallenge('reto_tarwi_glucemico');
-      checkAndUnlockBadge('protector_tarwi');
-    }
+    registerSheetOpened(ing.id);
   };
 
   const handleUnlock = (ing: AndeanIngredient) => {
@@ -856,6 +862,7 @@ export const PantryView: React.FC<PantryViewProps> = ({
                           retroAudio.playCollectSound();
                           haptics.trigger('selection');
                           setActiveCascadeModalId(ing.id);
+                          registerSheetOpened(ing.id);
                         }}
                         className="w-full py-2.5 px-3 rounded-xl bg-[#191410] hover:bg-[#221b16] border border-amber-500/40 text-amber-300 hover:text-amber-200 text-xs font-bold flex items-center justify-center gap-2 transition cursor-pointer shadow-xs"
                       >

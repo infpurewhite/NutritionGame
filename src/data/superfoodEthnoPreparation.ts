@@ -54,26 +54,26 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       effectIfNotNeutralized: 'Quelación moderada de zinc y hierro en el lumen intestinal si se consume cruda en exceso.',
       ancestralNeutralizationTechnique: 'Remojo en agua tibia durante 6 horas o tostado suave en comal de barro tradicional.',
       traditionalEquipment: 'Canastos de paja tejida y fuego lento con leña de monte',
-      scientificBioavailabilityGain: 'Aumenta en 42% la solubilidad del zinc iónico y activa enzimas fitasas endógenas.',
+      scientificBioavailabilityGain: 'El remojo la ablanda. No está claro cuánto cambia la absorción de sus minerales.',
     },
     phytochemicalDeepDive: [
       {
-        phytochemical: 'Selenometionina Orgánica',
+        phytochemical: 'Selenometionina',
         biochemicalClass: 'Aminoácido selenífero esencial',
-        biologicalTarget: 'Enzima Glutatión Peroxidasa (GPx-1 y GPx-4)',
-        cellularBenefit: 'Bloquea la peroxidación lipídica en membranas de eritrocitos y neuronas frente al estrés.',
+        biologicalTarget: 'Enzimas antioxidantes',
+        cellularBenefit: 'El selenio forma parte de enzimas antioxidantes y de la función tiroidea.',
       },
       {
         phytochemical: 'Ácido Elágico y Polifenoles Hidrolizables',
         biochemicalClass: 'Dilactona del ácido hexahidroxidifénico',
-        biologicalTarget: 'Receptores endoteliales y factor Nrf2',
-        cellularBenefit: 'Estimula la producción de óxido nítrico y promueve la vasodilatación y elasticidad arterial.',
+        biologicalTarget: 'Estudiados en el laboratorio',
+        cellularBenefit: 'Tiene actividad antioxidante en el laboratorio; no se ha demostrado un beneficio concreto en personas.',
       },
       {
         phytochemical: 'Ácido Oleico y Linoleico (Omega 9 y 6)',
         biochemicalClass: 'Ácidos grasos mono y poliinsaturados',
-        biologicalTarget: 'Bicapa lipídica celular y receptores PPAR-α',
-        cellularBenefit: 'Favorece el perfil lipídico antiaterogénico reduciendo fracciones de colesterol LDL denso.',
+        biologicalTarget: 'Grasas de la dieta',
+        cellularBenefit: 'Aporta grasas insaturadas, recomendables en lugar de las saturadas.',
       },
     ],
   },
@@ -86,7 +86,7 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       nativeCommunities: 'Comunidades ribereñas Mojeñas, Yuracarés y Chimanés',
       altitudeRangeDisplay: '160 msnm • Humedales Amazónicos',
       historicalCitation:
-        '"Fruto silvestre recolectado en canoas durante las crecidas de los ríos amazónicos, empleado como medicina revitalizadora inmediata para cazadores extenuados."',
+        '"Fruto silvestre recolectado en canoas durante las crecidas de los ríos amazónicos."',
       chroniclerOrSource: 'Estudios de flora silvestre de la Amazonía boliviana (Herbario Nacional)',
     },
     antinutrientInfo: {
@@ -99,16 +99,16 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
     },
     phytochemicalDeepDive: [
       {
-        phytochemical: 'Complejo Bioflavonoide de Ácido Ascórbico',
+        phytochemical: 'Vitamina C',
         biochemicalClass: 'Vitamina C ligada a rutina y quercetina',
-        biologicalTarget: 'Enzima Prolil-4-hidroxilasa y sistema inmune',
+        biologicalTarget: 'Colágeno y absorción del hierro',
         cellularBenefit: 'Ayuda a absorber el hierro vegetal; la vitamina C también participa en la formación de colágeno.',
       },
       {
         phytochemical: 'Antocianinas (Cianidina-3-glucósido)',
         biochemicalClass: 'Flavonoide pigmentario hidrosoluble',
-        biologicalTarget: 'Retina ocular y endotelio capilar',
-        cellularBenefit: 'Protege las células fotorreceptoras contra el daño fotoquímico por alta radiación.',
+        biologicalTarget: 'Estudiadas en el laboratorio',
+        cellularBenefit: 'Tiene actividad antioxidante en el laboratorio; no se ha demostrado un beneficio concreto en personas.',
       },
     ],
   },
@@ -130,14 +130,14 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       effectIfNotNeutralized: 'Sabor amargo astringente e inhibición de tripsina digestiva si se mastica crudo.',
       ancestralNeutralizationTechnique: 'Fermentación natural de 3 a 5 días en cajones de madera tapados con hojas de plátano.',
       traditionalEquipment: 'Cajones de madera de laurel y bateas de cedro',
-      scientificBioavailabilityGain: 'Desarrolla precursores aromáticos y elimina la astringencia en 95%.',
+      scientificBioavailabilityGain: 'La fermentación y el tostado desarrollan los aromas y bajan la astringencia.',
     },
     phytochemicalDeepDive: [
       {
-        phytochemical: 'Teacrina y Flavonoides Copalicarpinos',
-        biochemicalClass: 'Purina alcaloide sinérgica y glucósidos flavónicos',
-        biologicalTarget: 'Receptores de adenosina y dopamina',
-        cellularBenefit: 'Claridad mental y alerta sostenida sin la taquicardia asociada a la cafeína sintética.',
+        phytochemical: 'Teograndinas de la Semilla',
+        biochemicalClass: 'Polifenoles de la semilla',
+        biologicalTarget: 'Estudiados en el laboratorio',
+        cellularBenefit: 'No hay pruebas de efectos en el cerebro. Las fuentes discrepan sobre si la semilla contiene cafeína.',
       },
     ],
   },
@@ -159,14 +159,14 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       effectIfNotNeutralized: 'Incomodidad mecánica si no se separa adecuadamente la pulpa fina de la cáscara dura.',
       ancestralNeutralizationTechnique: 'Remojo en agua tibia a 40°C y maceración manual o en despulpadora de madera.',
       traditionalEquipment: 'Bateas talladas en tronco de mara y tamices de chuchío',
-      scientificBioavailabilityGain: 'Libera la película grasa rica en polifenoles sin oxidar sus antocianinas.',
+      scientificBioavailabilityGain: 'Separa la pulpa comestible de la semilla dura.',
     },
     phytochemicalDeepDive: [
       {
         phytochemical: 'Cianidina-3-rutinósido',
         biochemicalClass: 'Antocianina polifenólica',
-        biologicalTarget: 'Membranas vasculares y mitocondrias',
-        cellularBenefit: 'Neutraliza radicales libres superóxido generados en ejercicio aeróbico prolongado.',
+        biologicalTarget: 'Estudiada en el laboratorio',
+        cellularBenefit: 'Tiene actividad antioxidante en el laboratorio; no se ha demostrado un beneficio concreto en personas.',
       },
     ],
   },
@@ -185,17 +185,17 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
     antinutrientInfo: {
       antinutrientName: 'Glucósidos cianogénicos (Linamarina)',
       chemicalClass: 'Glucósido cianógeno',
-      effectIfNotNeutralized: 'Toxicidad por liberación de cianuro de hidrógeno si se come cruda.',
+      effectIfNotNeutralized: 'Puede intoxicar con cianuro si se come cruda o mal procesada.',
       ancestralNeutralizationTechnique: 'Pelado profundo, rallado, exprimido en tipití y cocción enérgica a más de 100°C.',
       traditionalEquipment: 'Tipití tejido de corteza vegetal y comales de greda',
-      scientificBioavailabilityGain: 'Volatiliza el 100% de los compuestos cianógenos haciéndola totalmente inocua.',
+      scientificBioavailabilityGain: 'Reduce mucho los compuestos que liberan cianuro. La yuca amarga exige todo el proceso; nunca debe comerse cruda.',
     },
     phytochemicalDeepDive: [
       {
         phytochemical: 'Almidón Retrogradado Resistente RS3',
         biochemicalClass: 'Polisacárido amiláceo no digerible',
         biologicalTarget: 'Microbiota del colon ascendente',
-        cellularBenefit: 'Produce butirato que nutre a los colonocitos y fortalece la barrera intestinal.',
+        cellularBenefit: 'El almidón resistente llega al colon y allí lo fermentan las bacterias.',
       },
     ],
   },
@@ -217,14 +217,14 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       effectIfNotNeutralized: 'Quelación mineral y acidez gástrica si los granos no se fermentan ni tuestan.',
       ancestralNeutralizationTechnique: 'Fermentación en cajas de madera nativa y tostado lento a leña sobre tiesto.',
       traditionalEquipment: 'Bateas de madera y batán de granito',
-      scientificBioavailabilityGain: 'Multiplica la biodisponibilidad de magnesio y activa flavonoides epicatequina.',
+      scientificBioavailabilityGain: 'La fermentación y el tostado bajan la acidez y desarrollan el aroma.',
     },
     phytochemicalDeepDive: [
       {
         phytochemical: 'Epicatequina y Procianidinas B2',
         biochemicalClass: 'Flavanoles monoméricos y diméricos',
-        biologicalTarget: 'Óxido nítrico sintasa endotelial (eNOS)',
-        cellularBenefit: 'Incrementa la oxigenación cerebral y mejora la memoria de trabajo.',
+        biologicalTarget: 'En estudio',
+        cellularBenefit: 'Los resultados sobre memoria o flujo sanguíneo en personas son preliminares.',
       },
     ],
   },
@@ -237,7 +237,7 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       nativeCommunities: 'Pueblos Chiquitano y Guarayos',
       altitudeRangeDisplay: '350 msnm • Chiquitanía',
       historicalCitation:
-        '"Semilla bermeja de la vitalidad con que los sabios tiznaban su piel para repeler alimañas y bendecir las cosechas."',
+        '"Semilla bermeja con la que se tiñe la piel y se bendicen las cosechas."',
       chroniclerOrSource: 'Crónicas de los Llanos de Chiquitos (d’Orbigny, 1835)',
     },
     antinutrientInfo: {
@@ -246,14 +246,14 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       effectIfNotNeutralized: 'Astringencia resinosa si las semillas se trituran enteras directamente.',
       ancestralNeutralizationTechnique: 'Infusión en aceite vegetal tibio o frotado suave en agua tibia sin quebrar la semilla.',
       traditionalEquipment: 'Morteros de madera dura de tajibo',
-      scientificBioavailabilityGain: 'Extrae la bixina liposoluble pura en medio oleoso para absorción inmediata.',
+      scientificBioavailabilityGain: 'El aceite tibio extrae el color de la semilla.',
     },
     phytochemicalDeepDive: [
       {
         phytochemical: 'Bixina y Norbixina Carotenoide',
         biochemicalClass: 'Apocarotenoides poliinsaturados',
-        biologicalTarget: 'Membrana de queratinocitos y fibroblastos',
-        cellularBenefit: 'Potente fotoprotector celular frente a la radiación solar y rayos ultravioleta.',
+        biologicalTarget: 'Estudiadas en el laboratorio',
+        cellularBenefit: 'Es un colorante natural. Comerlo no reemplaza la protección solar.',
       },
     ],
   },
@@ -269,7 +269,7 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       nativeCommunities: 'Comunidades quechuas del Valle Alto y valles intermedios',
       altitudeRangeDisplay: '2.400 - 3.200 msnm • Valles Templados',
       historicalCitation:
-        '"El lupino de las montañas que cura la sangre pesada; los incas lo llamaban el hermano fuerte del maíz por devolver nitrógeno a la madre tierra."',
+        '"El lupino de las montañas que devuelve nitrógeno a la madre tierra."',
       chroniclerOrSource: 'Inca Garcilaso de la Vega, Comentarios Reales de los Incas (1609)',
     },
     antinutrientInfo: {
@@ -278,20 +278,20 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       effectIfNotNeutralized: 'Intensa amargura, hipotensión y posible neurotoxicidad si se consume sin desamargar.',
       ancestralNeutralizationTechnique: 'Cocción inicial breve y desamargado en costales bajo corriente de agua de río durante 5 a 7 días.',
       traditionalEquipment: 'Costales de fibra de llama o cáñamo sumergidos en corrientes de agua limpia',
-      scientificBioavailabilityGain: 'Retira los alcaloides tóxicos y deja una leguminosa segura y rica en proteína.',
+      scientificBioavailabilityGain: 'Retira los alcaloides tóxicos. Si el tarwi todavía amarga, no debe comerse.',
     },
     phytochemicalDeepDive: [
       {
         phytochemical: 'Gamma-Conglutina',
         biochemicalClass: 'Glicoproteína de almacenamiento globulínica',
-        biologicalTarget: 'Vías de señalización de la insulina en miocitos',
-        cellularBenefit: 'Imita la acción de la insulina facilitando la translocación de glucosa a los músculos sin picos de azúcar.',
+        biologicalTarget: 'Proteína de la semilla',
+        cellularBenefit: 'Está en estudio. No reemplaza ningún tratamiento de la diabetes.',
       },
       {
         phytochemical: 'Isoflavonas (Genisteína y Daidzeína)',
         biochemicalClass: 'Fitoestrógenos no esteroideos polifenólicos',
-        biologicalTarget: 'Receptores de estrógeno β y osteoblastos',
-        cellularBenefit: 'Estimula la densidad mineral ósea y protege el endotelio cardiovascular.',
+        biologicalTarget: 'Estudiados en el laboratorio',
+        cellularBenefit: 'No se ha demostrado un beneficio concreto en personas.',
       },
     ],
   },
@@ -313,14 +313,14 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       effectIfNotNeutralized: 'Digestión pesada y distensión gástrica al comerlo completamente crudo.',
       ancestralNeutralizationTechnique: 'Tostado tradicional en tiesto de barro con arena limpia de río o cocción prolongada en sopa.',
       traditionalEquipment: 'Tiesto de arcilla cocida y cuchara de madera de roble',
-      scientificBioavailabilityGain: 'Desnaturaliza los inhibidores de proteasas en un 98% y potencia la absorción de aminoácidos.',
+      scientificBioavailabilityGain: 'El tostado mejora el sabor y la digestión.',
     },
     phytochemicalDeepDive: [
       {
         phytochemical: 'Resveratrol y Ácido P-cumárico',
         biochemicalClass: 'Estilbeno polifenólico y ácido hidroxicinámico',
-        biologicalTarget: 'Sirtuina-1 (SIRT1) mitocondrial',
-        cellularBenefit: 'Promueve la biogénesis mitocondrial y atenúa el envejecimiento vascular prematuro.',
+        biologicalTarget: 'Estudiado en el laboratorio',
+        cellularBenefit: 'La cantidad es muy pequeña y no se ha demostrado un beneficio en personas.',
       },
     ],
   },
@@ -342,14 +342,14 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       effectIfNotNeutralized: 'Toxicidad si las semillas se muelen y consumen (las semillas no son comestibles).',
       ancestralNeutralizationTechnique: 'Consumo exclusivo de la pulpa blanca madura desechando siempre las pepas enteras.',
       traditionalEquipment: 'Cucharas de madera tallada o consumo directo con los dedos',
-      scientificBioavailabilityGain: 'Permite disfrutar de una pulpa 100% segura rica en potasio y vitamina B6.',
+      scientificBioavailabilityGain: 'Se come solo la pulpa. Las semillas son tóxicas y no deben molerse.',
     },
     phytochemicalDeepDive: [
       {
-        phytochemical: 'Acetogeninas de la Pulpa y Fructanos Prebióticos',
-        biochemicalClass: 'Oligosacáridos y fitoquímicos aromáticos',
-        biologicalTarget: 'Canales de potasio y microbiota bifidogénica',
-        cellularBenefit: 'Regula el tono vascular y nutre la flora digestiva mejorando el tránsito colónico.',
+        phytochemical: 'Fibra y Aromas de la Pulpa',
+        biochemicalClass: 'Fibra y compuestos aromáticos',
+        biologicalTarget: 'Microbiota del colon',
+        cellularBenefit: 'La fibra llega al colon y alimenta a la microbiota.',
       },
     ],
   },
@@ -371,14 +371,14 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       effectIfNotNeutralized: 'Sabor terroso astringente y oscurecimiento rápido si no se pela de inmediato.',
       ancestralNeutralizationTechnique: 'Lavado con agua fría, pelado fino y consumo fresco o soleado de 2 días para concentrar FOS.',
       traditionalEquipment: 'Cuchillos de lámina fina y tendido en mantas de bayeta al sol',
-      scientificBioavailabilityGain: 'El soleado suave transforma azúcares simples en cadenas prebióticas sin elevar la glucemia.',
+      scientificBioavailabilityGain: 'Al sol, parte de los FOS pasa a azúcares simples y la raíz se vuelve más dulce.',
     },
     phytochemicalDeepDive: [
       {
         phytochemical: 'Fructooligosacáridos (FOS) de Cadena Corta',
         biochemicalClass: 'Prebiótico no digerible tipo inulina',
         biologicalTarget: 'Bifidobacterias y Lactobacillus del colon',
-        cellularBenefit: 'No eleva la insulina sanguínea y estimula la producción de ácidos grasos de cadena corta.',
+        cellularBenefit: 'Llega al colon y allí lo fermentan las bacterias. Su efecto en la glucosa es bajo, no nulo.',
       },
     ],
   },
@@ -391,7 +391,7 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       nativeCommunities: 'Pueblos originarios Chiquitanos y valles subandinos',
       altitudeRangeDisplay: '500 - 1.200 msnm • Chiquitanía y Piedemonte',
       historicalCitation:
-        '"Semilla milagrosa que los chasquis llevaban en pequeñas chuspas; con una sola cucharada marchaban todo el día sin pedir agua."',
+        '"Semilla de viaje que los caminantes llevaban en pequeñas bolsas."',
       chroniclerOrSource: 'Relatos de viajeros coloniales sobre la resistencia chasqui',
     },
     antinutrientInfo: {
@@ -400,14 +400,14 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       effectIfNotNeutralized: 'Pasa intacta por el tracto digestivo si se come seca sin masticar ni hidratar.',
       ancestralNeutralizationTechnique: 'Activación en agua o zumo de frutas durante 15 minutos hasta formar gel mucilaginoso.',
       traditionalEquipment: 'Cántaros de barro o mates de calabaza',
-      scientificBioavailabilityGain: 'Rompe la latencia de la semilla multiplicando por 3 la absorción de su Omega 3 (ALA).',
+      scientificBioavailabilityGain: 'Hidratada es más fácil de comer y no provoca atragantamiento.',
     },
     phytochemicalDeepDive: [
       {
         phytochemical: 'Ácido Alfa-Linolénico (ALA - Omega 3)',
         biochemicalClass: 'Ácido graso esencial poliinsaturado',
-        biologicalTarget: 'Resolvinas y protectinas antiinflamatorias',
-        cellularBenefit: 'Disminuye la inflamación sistémica articular y preserva la microvasculatura tisular.',
+        biologicalTarget: 'Se convierte en parte en EPA y DHA',
+        cellularBenefit: 'El cuerpo convierte solo una pequeña parte en EPA y DHA.',
       },
     ],
   },
@@ -429,14 +429,14 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       effectIfNotNeutralized: 'Digestibilidad reducida de su abundante lisina si se consume crudo.',
       ancestralNeutralizationTechnique: 'Reventado o tostado en seco sobre tiesto caliente (pop de amaranto) o cocción en hervores.',
       traditionalEquipment: 'Tiesto de barro cóncavo y escobilla de paja brava',
-      scientificBioavailabilityGain: 'El calor seco instantáneo desactiva los inhibidores y gelifica el almidón haciéndolo 93% digerible.',
+      scientificBioavailabilityGain: 'El calor seco infla el grano y lo vuelve crujiente.',
     },
     phytochemicalDeepDive: [
       {
-        phytochemical: 'Escualeno y Lisina Completa',
+        phytochemical: 'Escualeno y Lisina',
         biochemicalClass: 'Triterpeno lipídico y aminoácido esencial',
-        biologicalTarget: 'Membranas dérmicas y síntesis de colágeno',
-        cellularBenefit: 'Oxigena los tejidos periféricos y acelera la cicatrización y regeneración muscular.',
+        biologicalTarget: 'Aceite del grano y proteínas del cuerpo',
+        cellularBenefit: 'La lisina es un aminoácido esencial. No se ha demostrado un beneficio al comer escualeno.',
       },
     ],
   },
@@ -449,7 +449,7 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       nativeCommunities: 'Agricultores tradicionales de terrazas de valle',
       altitudeRangeDisplay: '2.000 - 3.200 msnm • Valles Altos',
       historicalCitation:
-        '"El fruto ácido de enredadera que ablanda las carnes de llama más duras y alivia el pecho congestionado por el frío."',
+        '"El fruto ácido de enredadera que ablanda las carnes de llama más duras."',
       chroniclerOrSource: 'Herbolaria médica tradicional andina de los Kallawayas',
     },
     antinutrientInfo: {
@@ -462,10 +462,10 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
     },
     phytochemicalDeepDive: [
       {
-        phytochemical: 'Passiflorina y Vitamina C Nativa',
-        biochemicalClass: 'Alcaloide indólico sedante y ácido L-ascórbico',
-        biologicalTarget: 'Receptores GABA-A y macrófagos inmunitarios',
-        cellularBenefit: 'Reduce la ansiedad nerviosa, modula el cortisol y optimiza la captación férrica en duodeno.',
+        phytochemical: 'Flavonoides y Vitamina C',
+        biochemicalClass: 'Flavonoides y vitamina C',
+        biologicalTarget: 'Absorción del hierro',
+        cellularBenefit: 'La vitamina C ayuda a absorber el hierro vegetal. No hay pruebas de un efecto calmante del fruto.',
       },
     ],
   },
@@ -492,20 +492,20 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
         'Lavado con fricción mecánica vigorosa entre las palmas en tres aguas frías hasta que no salga espuma, seguido de secado al viento helado.',
       traditionalEquipment: 'Fuentes de arcilla, agua corriente fría y tendales al viento salino',
       scientificBioavailabilityGain:
-        'Elimina el 99.8% de las saponinas manteniendo intacta la cutícula de aminoácidos y dejando libres el hierro y magnesio.',
+        'Elimina la mayor parte de las saponinas, que amargan el grano.',
     },
     phytochemicalDeepDive: [
       {
         phytochemical: 'Quercetina y Kaempferol Flavonoides',
         biochemicalClass: 'Flavonoles polifenólicos de alta pureza',
-        biologicalTarget: 'Factor nuclear eritroide 2 (Nrf2) y mitocondrias',
-        cellularBenefit: 'Protege las células contra el estrés oxidativo provocado por la extrema radiación UV del altiplano.',
+        biologicalTarget: 'Estudiados en el laboratorio',
+        cellularBenefit: 'Tiene actividad antioxidante en el laboratorio; no se ha demostrado un beneficio concreto en personas.',
       },
       {
         phytochemical: 'Complejo de 9 Aminoácidos Esenciales',
         biochemicalClass: 'Proteína completa con lisina y metionina',
-        biologicalTarget: 'Vía mTORC1 en tejido muscular esquelético',
-        cellularBenefit: 'Reparación de fibras musculares y síntesis de inmunoglobulinas protectoras.',
+        biologicalTarget: 'Músculos y otros tejidos',
+        cellularBenefit: 'Contiene los nueve aminoácidos esenciales.',
       },
     ],
   },
@@ -533,16 +533,16 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
     },
     phytochemicalDeepDive: [
       {
-        phytochemical: 'Hierro No Hemo Biodisponible y Zinc Iónico',
+        phytochemical: 'Hierro Vegetal y Zinc',
         biochemicalClass: 'Cationes minerales divalentes (Fe²⁺ / Zn²⁺)',
-        biologicalTarget: 'Eritroblastos de la médula ósea y hemoglobina',
+        biologicalTarget: 'Glóbulos rojos',
         cellularBenefit: 'Aporta hierro vegetal, que se absorbe mejor con vitamina C.',
       },
       {
         phytochemical: 'Procianidinas y Monómeros de Flavanol',
         biochemicalClass: 'Polifenoles de alta masa molecular',
-        biologicalTarget: 'Endotelio y barrera hematoencefálica',
-        cellularBenefit: 'Mejora la fluidez microvascular en condiciones de aire enrarecido y frío extremo.',
+        biologicalTarget: 'Estudiados en el laboratorio',
+        cellularBenefit: 'Tiene actividad antioxidante en el laboratorio; no se ha demostrado un beneficio concreto en personas.',
       },
     ],
   },
@@ -555,7 +555,7 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       nativeCommunities: 'Pastores altoandinos de llamas y alpacas',
       altitudeRangeDisplay: '3.800 - 4.300 msnm • Puna Bravía',
       historicalCitation:
-        '"Tubérculo sagrado que los guerreros consumían antes de las batallas para duplicar su vigor y resistencia a la fatiga."',
+        '"Raíz sagrada que crece donde casi ningún otro cultivo resiste."',
       chroniclerOrSource: 'Crónicas de los Agustinos en el Collao (1590)',
     },
     antinutrientInfo: {
@@ -566,14 +566,14 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
         'Secado solar durante meses en mantas de lana andina y posterior cocción hervida prolongada o gelatinización.',
       traditionalEquipment: 'Ollas de barro refractario y fuego de bosta de llama (taquia)',
       scientificBioavailabilityGain:
-        'Descompone los glucosinolatos agresivos en macamidas y macamidas aromáticas revitalizantes.',
+        'La cocción la hace más fácil de digerir.',
     },
     phytochemicalDeepDive: [
       {
         phytochemical: 'Macamidas y Macaenos',
         biochemicalClass: 'Lípidos amidados derivados de bencilamina',
-        biologicalTarget: 'Eje hipotálamo-hipófisis-adrenal (HHA)',
-        cellularBenefit: 'Regula los niveles de cortisol, combate la fatiga crónica y modula la respuesta endocrina al estrés.',
+        biologicalTarget: 'En estudio',
+        cellularBenefit: 'Sus efectos en personas no están demostrados.',
       },
     ],
   },
@@ -597,14 +597,14 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
         'Exposición nocturna a heladas de -10°C, pisado descalzo al amanecer para exprimir el agua amarga y remojo en ríos helados durante semanas.',
       traditionalEquipment: 'Camas de paja brava ichu y agua corriente helada de deshielo',
       scientificBioavailabilityGain:
-        'Elimina el 99.9% de los glicoalcaloides transformando la pulpa en almidón retrogradado RS3 puro y estable por 20 años.',
+        'Reduce los compuestos amargos de la papa y la deja lista para guardarse durante años.',
     },
     phytochemicalDeepDive: [
       {
         phytochemical: 'Almidón Retrogradado Tipo RS3',
         biochemicalClass: 'Polímero lineal de glucosa cristalizada',
         biologicalTarget: 'Microbiota fermentadora del colon',
-        cellularBenefit: 'Excelente prebiótico que calma úlceras gástricas y nutre la pared intestinal.',
+        cellularBenefit: 'El almidón resistente llega al colon y allí lo fermentan las bacterias. No trata úlceras.',
       },
     ],
   },
@@ -617,7 +617,7 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       nativeCommunities: 'Comunidades quechuas y aymaras guardianas de la papa nativa',
       altitudeRangeDisplay: '3.000 - 3.800 msnm • Laderas Andinas',
       historicalCitation:
-        '"El sustento primordial de las familias andinas; su cáscara morada es el secreto de la longevidad de los abuelos de la montaña."',
+        '"El sustento primordial de las familias andinas, de cáscara rojiza y pulpa harinosa."',
       chroniclerOrSource: 'Herbario de Cultivos Tradicionales de Bolivia (IBTA)',
     },
     antinutrientInfo: {
@@ -628,13 +628,13 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
         'Almacenamiento en oscuridad fresca (pirhuas) y cocción al vapor o hervida con cáscara intacta para preservar potasio.',
       traditionalEquipment: 'Pirhuas de barro y paja con ventilación controlada',
       scientificBioavailabilityGain:
-        'Conserva los 570mg de potasio por 100g y activa las antocianinas protectoras de la cáscara.',
+        'Conserva mejor el potasio y los pigmentos de la cáscara.',
     },
     phytochemicalDeepDive: [
       {
         phytochemical: 'Antocianinas Petunidinas y Malvidinas',
         biochemicalClass: 'Flavonoides pigmentarios de la cáscara',
-        biologicalTarget: 'Pared endotelial y presión arterial sistémica',
+        biologicalTarget: 'Equilibrio de líquidos',
         cellularBenefit: 'Aporta potasio y compuestos fenólicos dentro de una dieta variada.',
       },
     ],
@@ -654,19 +654,19 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
     antinutrientInfo: {
       antinutrientName: 'Ácido oxálico y oxalatos solubles',
       chemicalClass: 'Ácidos dicarboxílicos quelantes de calcio',
-      effectIfNotNeutralized: 'Sabor ácido astringente y riesgo de formación de cristales renales si se come recién cosechada.',
+      effectIfNotNeutralized: 'Sabor ácido. Contiene oxalatos: conviene moderarla si hay cálculos renales.',
       ancestralNeutralizationTechnique:
-        'El milagroso "Soleado de la Oca": tender los tubérculos al sol altiplánico durante 5 a 8 días sobre paja de ichu.',
+        'El "soleado de la oca": tender los tubérculos al sol altiplánico durante 5 a 8 días sobre paja de ichu.',
       traditionalEquipment: 'Tendido sobre camas de paja brava bajo radiación solar directa',
       scientificBioavailabilityGain:
-        'La radiación solar degrada los cristales de oxalato y sintetiza azúcares fructosados naturales convirtiéndola en un postre dulce e inocuo.',
+        'Al sol, parte del almidón pasa a azúcares y la oca se endulza. No está claro cuánto bajan los oxalatos.',
     },
     phytochemicalDeepDive: [
       {
         phytochemical: 'Fructosa Natural Convertida y Carotenos',
         biochemicalClass: 'Monosacáridos y provitamina A',
-        biologicalTarget: 'Receptores de retina y síntesis de glucógeno',
-        cellularBenefit: 'Aporte de energía rápida de bajo impacto y protección de la agudeza visual en alta montaña.',
+        biologicalTarget: 'Fuente de energía',
+        cellularBenefit: 'Aporta azúcares y almidón.',
       },
     ],
   },
@@ -679,7 +679,7 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
       nativeCommunities: 'Ayllus aymaras y médicos tradicionales Kallawayas',
       altitudeRangeDisplay: '3.200 - 4.100 msnm • Laderas Rocosas',
       historicalCitation:
-        '"La hierba protectora del estómago y guardiana de los silos de papa contra gusanos y gorgojos; aroma bendito de las cocinas del frío."',
+        '"La hierba que cuida los silos de papa contra gusanos y gorgojos; aroma bendito de las cocinas del frío."',
       chroniclerOrSource: 'Tradición médica oral Kallawaya (Patrimonio de la Humanidad UNESCO)',
     },
     antinutrientInfo: {
@@ -690,14 +690,14 @@ export const SUPERFOOD_ETHNO_PREPARATION: Record<string, SuperfoodEthnoData> = {
         'Infusión suave de hojas secas en agua recién hervida durante 3 a 5 minutos tapada (sin hervir las hojas).',
       traditionalEquipment: 'Teteras de greda o jarros esmaltados tapados',
       scientificBioavailabilityGain:
-        'Extrae los principios carminativos volátiles (mentona, isomentona) sin volatilizar sus antioxidantes.',
+        'Extrae los aromas de la hoja.',
     },
     phytochemicalDeepDive: [
       {
         phytochemical: 'Mentona, Isomentona y Flavonoides Luteolina',
         biochemicalClass: 'Monoterpenoides volátiles y flavonas',
-        biologicalTarget: 'Canales de calcio en músculo liso digestivo y H. pylori',
-        cellularBenefit: 'Efecto antiespasmódico inmediato, neutralización de gases y alivio del dolor gástrico por altura.',
+        biologicalTarget: 'Uso digestivo tradicional',
+        cellularBenefit: 'Faltan ensayos en personas. El aceite esencial no debe ingerirse.',
       },
     ],
   },
@@ -760,14 +760,14 @@ export function getSuperfoodEthnoData(ingredientId: string): SuperfoodEthnoData 
         'Remojo en agua limpia, tostado en tiesto o cocción a fuego lento según la tradición de los abuelos.',
       traditionalEquipment: 'Utensilios de barro cocido y fuego de leña nativa',
       scientificBioavailabilityGain:
-        'Maximiza la absorción celular de minerales y micronutrientes biodisponibles.',
+        'Ablanda el alimento y lo hace más fácil de digerir.',
     },
     phytochemicalDeepDive: [
       {
-        phytochemical: 'Fitoquímicos Andinos Concentrados',
+        phytochemical: 'Compuestos de la Planta',
         biochemicalClass: 'Polifenoles y antioxidantes de altura',
-        biologicalTarget: 'Mitocondrias y membranas celulares',
-        cellularBenefit: 'Protección celular contra el estrés oxidativo y refuerzo de la vitalidad natural.',
+        biologicalTarget: 'En estudio',
+        cellularBenefit: 'Tiene actividad antioxidante en el laboratorio; no se ha demostrado un beneficio concreto en personas.',
       },
     ],
   };

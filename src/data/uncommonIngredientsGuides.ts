@@ -55,7 +55,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
     ],
     whyCrucialTitle: '¿Por qué no se puede cortar con cuchillo ni cocinar en seco?',
     whyCrucialExplanation:
-      'El chuño es el resultado de la liofilización natural andina (noches bajo -10°C y pisado solar). Cocinarlo en seco es imposible porque queda pétreo y amargo. Cortarlo con cuchillo metálico desgarra las paredes celulares de almidón resistente (RS3) y oxida la pulpa. El tratamiento ancestral de remojo prolongado, despellejado manual y golpe certero con la piedra del batán abre cavidades esponjosas que absorben caldos aromáticos conservando la salud del microbioma.',
+      'El chuño es el resultado de la liofilización natural andina (noches bajo -10°C y pisado solar). Cocinarlo en seco es imposible porque queda pétreo y amargo. Cortarlo con cuchillo metálico rompe mal los trozos. El tratamiento ancestral de remojo prolongado, despellejado manual y golpe certero con la piedra del batán abre cavidades esponjosas que absorben caldos aromáticos.',
     commonMistakes: [
       'Usar agua caliente para apurar el remojo: sella la cutícula exterior y deja el núcleo duro como hueso.',
       'Picar con cuchillo metálico: rompe la esponjosidad y libera fécula pegajosa en lugar de absorber el caldo.',
@@ -64,7 +64,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
     awichaWisdom:
       '«El chuño no se pica; con la piedra del batán solo se le abre el pecho en cuatro cuartos para que reciba el alma del caldo sin deshacerse».',
     nutritionalSynergy:
-      'El almidón retrogradado RS3 del chuño actúa como sustrato prebiótico fermentable en el colon, produciendo altos niveles de butirato que fortalecen la barrera gástrica en la hipoxia de altura.',
+      'Una parte de su almidón resiste la digestión y alimenta a la microbiota. Falta medir cuánto queda en el plato ya cocido.',
     associatedRecipeIds: ['chairo_paceno_chuno', 'colab_chairo_charazani'],
     steps: [
       {
@@ -76,7 +76,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
         animationType: 'soaking',
         visualDescription: 'Chuños secos absorbiendo agua fría con ondas concéntricas y aumentando su tamaño.',
         durationLabel: '12 - 24 horas',
-        keyNutrientProtection: 'Preserva la estabilidad del almidón prebiótico RS3.',
+        keyNutrientProtection: 'Hidrata el almidón poco a poco.',
         proTip: 'Si a las 6 horas el agua se torna oscura o con olor a tierra de altura, cámbiala por agua limpia.',
       },
       {
@@ -112,8 +112,8 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
         animationType: 'soaking',
         visualDescription: 'Burbujas aromáticas penetrando los trozos de chuño en cazuela de barro.',
         durationLabel: '30 - 40 minutos',
-        keyNutrientProtection: 'Máxima digestibilidad y biodisponibilidad mineral.',
-        proTip: 'Añade una ramita de muña al caldo para potenciar la digestión del almidón de altura.',
+        keyNutrientProtection: 'Queda blando y fácil de digerir.',
+        proTip: 'Añade una ramita de muña al caldo para darle aroma.',
       },
     ],
   },
@@ -133,7 +133,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
     ],
     whyCrucialTitle: '¿Por qué es indispensable lavar la saponina y respetar la relación 1:2?',
     whyCrucialExplanation:
-      'La Quinua Real produce saponina como defensa natural contra las heladas del Salar. Si no se retira con fricción mecánica vigorosa entre las palmas, la saponina genera una barrera amarga que irrita la mucosa gástrica e inhibe la absorción de hierro y zinc. El tostado en seco previo despierta aromas a avellana silvestre, y la cocción a fuego lento 1:2 permite que se desprenda la corona embrionaria translúcida al dente.',
+      'La Quinua Real produce saponina como defensa natural contra las heladas del Salar. Si no se retira con fricción mecánica vigorosa entre las palmas, la saponina genera una barrera amarga que puede irritar el estómago. El tostado en seco previo despierta aromas a avellana silvestre, y la cocción a fuego lento 1:2 permite que se desprenda la corona embrionaria translúcida al dente.',
     commonMistakes: [
       'Solo pasar agua estática por colador: la saponina es resinosa y se adhiere a la cutícula; requiere frotado vigoroso.',
       'Cocer con demasiada agua (más de 2 partes): revienta en exceso y se convierte en una masa aguada.',
@@ -142,7 +142,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
     awichaWisdom:
       '«Frota los granos entre tus palmas como si lavaras cuentas de oro. Cuando el agua no levante más espuma blanca, la quinua estará limpia para el fuego sagrado».',
     nutritionalSynergy:
-      'Al retirar la saponina, los 14.1g de proteína completa con 9 aminoácidos esenciales y los 6.8mg de hierro quedan 100% biodisponibles para la síntesis de hemoglobina.',
+      'La quinua lavada y cocida aporta los nueve aminoácidos esenciales, fibra, hierro y magnesio.',
     associatedRecipeIds: ['pesque_quinua_real', 'colab_pesque_tiwanaku', 'colab_trucha_quinua_titicaca'],
     steps: [
       {
@@ -166,7 +166,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
         animationType: 'friction_washing',
         visualDescription: 'Manos frotando granos de quinua bajo agua con burbujas de saponina desapareciendo.',
         durationLabel: '5 minutos',
-        keyNutrientProtection: 'Elimina factores antinutricionales y libera el hierro y magnesio celular.',
+        keyNutrientProtection: 'Retira la saponina, que amarga el grano.',
         proTip: 'No uses agua tibia ni caliente en este paso, ya que fijaría la saponina dentro del grano.',
       },
       {
@@ -190,7 +190,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
         animationType: 'popping_grain',
         visualDescription: 'Granos de quinua expandiéndose y liberando su corona embrionaria brillante.',
         durationLabel: '12 - 15 minutos',
-        keyNutrientProtection: 'Preserva la lisina y metionina intactas para la absorción celular.',
+        keyNutrientProtection: 'Conserva la textura del grano.',
         proTip: 'Nunca remuevas con cuchara mientras hierve; esponja al final suavemente con un tenedor.',
       },
     ],
@@ -211,7 +211,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
     ],
     whyCrucialTitle: '¿Por qué el tarwi requiere desamargado y molido en frío?',
     whyCrucialExplanation:
-      'El tarwi en su estado silvestre contiene lupenina y alcaloides amargos tóxicos para el hígado. El saber ancestral boliviano somete al tarwi a un hervor y posterior lavado en agua corriente durante varios días para eliminar los alcaloides amargos. Luego, molerlo en batán de piedra en frío produce una leche cremosa de altísimo contenido proteico (48%) y baja carga glucémica.',
+      'El tarwi en su estado silvestre contiene alcaloides amargos que son tóxicos. El saber ancestral boliviano somete al tarwi a un hervor y posterior lavado en agua corriente durante varios días para eliminar los alcaloides amargos. Luego, molerlo en batán de piedra en frío produce una leche cremosa con proteína.',
     commonMistakes: [
       'Consumir tarwi crudo o sin desamargar: provoca intoxicación por alcaloides y sabor intolerable.',
       'Licuar a alta velocidad en procesador metálico: genera fricción térmica que oxida los ácidos grasos omega-3 y corta la emulsión.',
@@ -232,7 +232,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
         animationType: 'soaking',
         visualDescription: 'Granos de tarwi ablandándose en cazuela de barro humeante.',
         durationLabel: '45 minutos',
-        keyNutrientProtection: 'Fija los aminoácidos ramificados (BCAA).',
+        keyNutrientProtection: 'Ablanda la semilla antes del lavado.',
         proTip: 'Asegúrate de que haya suficiente agua porque duplican su volumen.',
       },
       {
@@ -244,7 +244,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
         animationType: 'friction_washing',
         visualDescription: 'Agua cristalina limpiando los alcaloides y dejando el grano dulce.',
         durationLabel: '4 - 5 días (o listo de feria)',
-        keyNutrientProtection: 'Preserva 48% de proteína pura sin toxinas.',
+        keyNutrientProtection: 'Retira los alcaloides tóxicos. Si todavía amarga, hay que seguir lavando.',
         proTip: 'En mercados tradicionales de La Paz y Cochabamba se vende ya desamargado por caseras expertas.',
       },
       {
@@ -256,7 +256,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
         animationType: 'peeling',
         visualDescription: 'Dedos deslizando la cáscara del tarwi revelando el corazón amarillo.',
         durationLabel: '10 minutos',
-        keyNutrientProtection: 'Mejora drásticamente la digestibilidad intestinal.',
+        keyNutrientProtection: 'La semilla pelada es más fácil de digerir.',
         proTip: 'Guarda las cáscaras para compostaje fértil de huerta.',
       },
       {
@@ -268,7 +268,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
         animationType: 'batan_crushing',
         visualDescription: 'Piedra de batán oscilando sobre granos amarillos creando una crema suave.',
         durationLabel: '5 minutos',
-        keyNutrientProtection: 'Mantiene intactos los lípidos insaturados y la biodisponibilidad mineral.',
+        keyNutrientProtection: 'La molienda en frío cuida el sabor de sus grasas.',
         proTip: 'Agrega un diente de ajo andino y una pizca de comino durante la molienda.',
       },
     ],
@@ -289,7 +289,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
     ],
     whyCrucialTitle: '¿Por qué la cañahua no necesita lavado pero sí tostado en tiesto?',
     whyCrucialExplanation:
-      'A diferencia de la quinua, la cañahua no tiene saponina, por lo que no necesita lavarse con agua (lavarla la apelmazaría por su grano diminuto de 1mm). El secreto ancestral reside en tostarla en seco a fuego vivo en tiesto de barro con movimiento rítmico hasta que crepita y luego molerla en batán para producir el milagroso "Pito de Cañahua", rico en hierro vegetal.',
+      'A diferencia de la quinua, la cañahua no tiene saponina, por lo que no necesita lavarse con agua (lavarla la apelmazaría por su grano diminuto de 1mm). El secreto ancestral reside en tostarla en seco a fuego vivo en tiesto de barro con movimiento rítmico hasta que crepita y luego molerla en batán para producir el tradicional "Pito de Cañahua", rico en hierro vegetal.',
     commonMistakes: [
       'Lavar la cañahua en colador común: sus granos son diminutos y se escapan o se vuelven una pasta pegajosa imposible de tostar.',
       'Dejarla quieta en el tiesto: se quema en segundos perdiendo los antioxidantes fenólicos.',
@@ -298,7 +298,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
     awichaWisdom:
       '«La cañahua no teme al frío de la helada, pero en el tiesto necesita que tu mano no descanse; baila en el barro hasta que huela a pan tostado del cielo».',
     nutritionalSynergy:
-      'Aporta 13.0mg de hierro no hemo concentrado y flavonoides que potencian el transporte de oxígeno en la sangre a más de 4.000 msnm.',
+      'La cañahua aporta 10,8 mg de hierro vegetal por 100 g en seco. Se absorbe mejor con una fruta con vitamina C.',
     associatedRecipeIds: ['sopa_mani_batan', 'colab_sopa_mani_batan', 'bowl_despertar_altiplano', 'colab_chasqui_bowl'],
     steps: [
       {
@@ -322,7 +322,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
         animationType: 'clay_roasting',
         visualDescription: 'Tiesto humeante con granos saltando alegremente y despidiendo aroma tostado.',
         durationLabel: '3 - 5 minutos',
-        keyNutrientProtection: 'Neutraliza fitatos y despierta los compuestos aromáticos.',
+        keyNutrientProtection: 'Desarrolla el aroma.',
         proTip: 'Retira del fuego apenas sientas el primer crepitar para evitar que se amargue.',
       },
       {
@@ -334,7 +334,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
         animationType: 'batan_crushing',
         visualDescription: 'Uña de granito pasando sobre los granos y convirtiéndolos en harina fina chocolate.',
         durationLabel: '5 minutos',
-        keyNutrientProtection: 'Garantiza el 100% del aporte de hierro y fibra soluble.',
+        keyNutrientProtection: 'Conserva el grano entero, con su hierro y su fibra.',
         proTip: 'Tamiza con un colador fino si deseas una textura completamente aterciopelada.',
       },
       {
@@ -357,7 +357,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
     nativeName: 'Maca / Ayak Willku (Quechua)',
     emoji: '🥔',
     imageUrl: macaImg,
-    category: 'Raíces Adaptógenas de Gran Altitud',
+    category: 'Raíces de Gran Altitud',
     difficulty: 'Intermedio',
     prepTimeTotal: '15 min hidratación y cocción lenta',
     ancestralTools: [
@@ -367,16 +367,16 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
     ],
     whyCrucialTitle: '¿Por qué la maca seca debe gelatinizarse térmicamente?',
     whyCrucialExplanation:
-      'La maca cruda o secada al sol tiene cadenas densas de almidón que pueden causar gases o indigestión si no se cuecen suavemente. El proceso ancestral de gelatinización térmica (hervor suave con canela o cáscara de naranja) rompe esas cadenas volviendo los macamidas y glucosinolatos adaptógenos inmediatamente biodisponibles.',
+      'La maca cruda o secada al sol tiene cadenas densas de almidón que pueden causar gases o indigestión si no se cuecen suavemente. El proceso ancestral de gelatinización térmica (hervor suave con canela o cáscara de naranja) la hace más fácil de digerir.',
     commonMistakes: [
       'Tomar maca cruda en grandes cantidades con agua fría: genera pesadez estomacal e irritación intestinal.',
       'Hervir a fuego alto durante horas: degrada los compuestos bioactivos macamidas.',
-      'Combinar con exceso de azúcar blanca: anula su regulación adaptógena sobre las glándulas suprarrenales.',
+      'Endulzar en exceso: suma azúcar que no hace falta.',
     ],
     awichaWisdom:
       '«La maca creció besando las nubes; no la apresures. Hiérvela con canelita despacito para que entregue su calor al pecho».',
     nutritionalSynergy:
-      'Contiene macamidas y macamidas B que modulan el eje hipotálamo-hipófisis-adrenal, combatiendo la fatiga crónica y mejorando la oxigenación en hipoxia.',
+      'Aporta almidón, fibra y minerales. La evidencia sobre energía es limitada y no está probado que ayude contra el mal de altura.',
     associatedRecipeIds: ['elixir_maca_kiwicha', 'colab_elixir_maca_potosi'],
     steps: [
       {
@@ -408,12 +408,12 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
         title: 'Cocción Lenta de Gelatinización',
         actionText: 'Llevar a ebullición suave a fuego bajo durante 15 minutos, removiendo de vez en cuando.',
         detailedTechnique:
-          'El almidón se gelatiniza, volviendo la bebida densa, untuosa y 100% asimilable para el estómago sin provocar fermentaciones indeseadas.',
+          'El almidón se gelatiniza y la bebida queda densa, untuosa y más fácil de digerir.',
         animationType: 'clay_roasting',
         visualDescription: 'Cazuela despidiendo vapor dulce y espesando la infusión dorada.',
         durationLabel: '15 minutos',
-        keyNutrientProtection: 'Libera los glucosinolatos y minerales para absorción inmediata.',
-        proTip: 'Añade una pizca de cacao amazónico al final para un elixir revitalizante.',
+        keyNutrientProtection: 'La cocción la hace más fácil de digerir.',
+        proTip: 'Añade una pizca de cacao amazónico al final para darle sabor.',
       },
     ],
   },
@@ -433,7 +433,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
     ],
     whyCrucialTitle: '¿Por qué el yacón no debe cocinarse a altas temperaturas?',
     whyCrucialExplanation:
-      'El yacón es célebre por sus fructooligosacáridos (FOS), azúcares prebióticos que no elevan la glucosa y alimentan la microbiota beneficiosa. Si se cocina a más de 100°C por tiempo prolongado, los FOS se hidrolizan en fructosa y glucosa común perdiendo su poder prebiótico. Se debe consumir crudo, pelado justo antes de servir y protegido de la oxidación con ácido natural.',
+      'El yacón es célebre por sus fructooligosacáridos (FOS), parte de su dulzor que no digerimos y que alimenta a la microbiota. También contiene azúcares simples. Si se cocina a más de 100°C por tiempo prolongado, los FOS se hidrolizan en fructosa y glucosa común perdiendo su poder prebiótico. Se debe consumir crudo, pelado justo antes de servir y protegido de la oxidación con ácido natural.',
     commonMistakes: [
       'Cocerlo en horno o hervirlo prolongadamente: destruye los FOS prebióticos.',
       'Dejarlo expuesto al aire tras pelar: la polifenol oxidasa lo vuelve negro en minutos.',
@@ -442,7 +442,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
     awichaWisdom:
       '«El yacón es la manzana de la tierra; córtalo como si fuera rocío fresco y dale un beso de tumbo para que su luz no se apague».',
     nutritionalSynergy:
-      'Los FOS pasan intactos por el estómago y son fermentados por Bifidobacterias en el colon, promoviendo la síntesis de ácidos grasos de cadena corta.',
+      'Los FOS llegan al colon y allí los fermentan las bacterias.',
     associatedRecipeIds: ['bowl_despertar_altiplano', 'colab_chasqui_bowl'],
     steps: [
       {
@@ -466,7 +466,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
         animationType: 'soaking',
         visualDescription: 'Gotas doradas de tumbo protegiendo los cubos cristalinos de yacón.',
         durationLabel: '1 minuto',
-        keyNutrientProtection: 'Previene la oxidación de flavonoides y mantiene los FOS estables.',
+        keyNutrientProtection: 'El ácido evita que se oscurezca.',
         proTip: 'Si no tienes tumbo, usa unas gotas de jugo de naranja agria o limón sutil.',
       },
       {
@@ -478,7 +478,7 @@ export const UNCOMMON_INGREDIENTS_GUIDES: UncommonIngredientGuide[] = [
         animationType: 'peeling',
         visualDescription: 'Cubos crujientes y frescos listos para combinarse con cañahua y amaranto.',
         durationLabel: '2 minutos',
-        keyNutrientProtection: '100% de prebióticos FOS bioactivos.',
+        keyNutrientProtection: 'Se come fresco, con sus FOS.',
         proTip: 'Excelente acompañamiento para equilibrar platos ricos en granos tostados.',
       },
     ],

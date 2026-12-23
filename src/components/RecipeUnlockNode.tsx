@@ -480,7 +480,7 @@ export const RecipeUnlockNode: React.FC<RecipeUnlockNodeProps> = ({
             }}
             className="text-[10px] font-mono font-bold text-amber-400/90 hover:text-amber-300 flex items-center gap-1 cursor-pointer"
           >
-            <span>{isExpanded ? 'Ocultar detalles bioculturales' : 'Ver pasos y genética andina'}</span>
+            <span>{isExpanded ? 'Ocultar detalles bioculturales' : 'Ver pasos y aporte nutricional'}</span>
             {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
 
@@ -503,7 +503,7 @@ export const RecipeUnlockNode: React.FC<RecipeUnlockNodeProps> = ({
               {recipe.geneticBenefitsSummary && (
                 <div className="p-2.5 rounded-lg bg-[#1a130e] border border-amber-600/30 text-stone-300 text-[11px] leading-relaxed">
                   <div className="font-bold text-amber-300 text-[10.5px] font-mono uppercase mb-1 flex items-center gap-1">
-                    <span>🧬 Sinergia Genética & Altitud:</span>
+                    <span>Aporte nutricional:</span>
                   </div>
                   {recipe.geneticBenefitsSummary}
                 </div>
