@@ -13,7 +13,7 @@ export const GAMIFICATION_BADGES: GamificationBadge[] = [
   {
     id: 'maestro_canahua',
     title: 'Maestro de la Cañahua',
-    description: 'Descubriste el secreto del grano con 10,8 mg de hierro por 100 g para conquistar la altura a más de 3.800m.',
+    description: 'Descubriste el secreto del grano con 10,8 mg de hierro por 100 g.',
     iconName: 'ShieldAlert',
     category: 'superfood',
     unlockedAt: null,
@@ -31,7 +31,7 @@ export const GAMIFICATION_BADGES: GamificationBadge[] = [
   {
     id: 'alquimista_chuno',
     title: 'Alquimista del Chuño y Tunta',
-    description: 'Activaste el almidón resistente tipo 3 para nutrir el microbioma ancestral de la cordillera.',
+    description: 'Cocinaste con papa secada por la helada y el sol, que dura años guardada.',
     iconName: 'Sparkles',
     category: 'superfood',
     unlockedAt: null,
@@ -40,7 +40,7 @@ export const GAMIFICATION_BADGES: GamificationBadge[] = [
   {
     id: 'alquimista_maca',
     title: 'Sabio de la Maca de Puna',
-    description: 'Desbloqueaste el tubérculo adaptógeno para síntesis de óxido nítrico y vigor en la alta montaña.',
+    description: 'Descubriste la raíz que crece sobre los 4.000 m y que se come cocida.',
     iconName: 'Zap',
     category: 'superfood',
     unlockedAt: null,
@@ -58,7 +58,7 @@ export const GAMIFICATION_BADGES: GamificationBadge[] = [
   {
     id: 'descubridor_achachairu',
     title: 'Descubridor del Achachairú',
-    description: 'Exploraste el superalimento endémico de Bolivia con benzofenonas antioxidantes y HCA.',
+    description: 'Descubriste la fruta agridulce del oriente boliviano.',
     iconName: 'SunMedium',
     category: 'superfood',
     unlockedAt: null,
@@ -67,7 +67,7 @@ export const GAMIFICATION_BADGES: GamificationBadge[] = [
   {
     id: 'maestro_amaranto',
     title: 'Alquimista del Amaranto',
-    description: 'Aprovechaste el escualeno vegetal y calcio milenario de los valles andinos.',
+    description: 'Cocinaste con el grano diminuto de los valles, rico en lisina.',
     iconName: 'Wheat',
     category: 'superfood',
     unlockedAt: null,
@@ -76,7 +76,7 @@ export const GAMIFICATION_BADGES: GamificationBadge[] = [
   {
     id: 'maestro_omega3',
     title: 'Navegante de la Chía Chiquitana',
-    description: 'Inversionaste en la fluidez de membranas de glóbulos rojos con Omega-3 vegetal récord.',
+    description: 'Cocinaste con una semilla rica en fibra y omega-3 vegetal.',
     iconName: 'Droplets',
     category: 'superfood',
     unlockedAt: null,
@@ -94,7 +94,7 @@ export const GAMIFICATION_BADGES: GamificationBadge[] = [
   {
     id: 'guardia_castana',
     title: 'Guardián de la Castaña de Pando',
-    description: 'Activaste el récord mundial de selenio orgánico para proteger el ADN celular en altura.',
+    description: 'Descubriste la semilla con más selenio: basta con 1 o 2 al día.',
     iconName: 'ShieldCheck',
     category: 'superfood',
     unlockedAt: null,
@@ -103,7 +103,7 @@ export const GAMIFICATION_BADGES: GamificationBadge[] = [
   {
     id: 'campeon_vitamina_c',
     title: 'Campeón del Camu Camu Silvestre',
-    description: 'Desbloqueaste la mayor densidad planetaria de vitamina C para asimilación de hierro.',
+    description: 'Descubriste la baya amazónica con muchísima vitamina C.',
     iconName: 'Sparkles',
     category: 'superfood',
     unlockedAt: null,
@@ -112,7 +112,7 @@ export const GAMIFICATION_BADGES: GamificationBadge[] = [
   {
     id: 'conquistador_illimani',
     title: 'Conquistador del Illimani (3.600m+)',
-    description: 'Lograste un puntaje de eficiencia de oxígeno superior al 90% en el simulador de altura.',
+    description: 'Armaste un plato de 90 puntos o más en el simulador de hierro y vitamina C.',
     iconName: 'MountainSnow',
     category: 'altitude',
     unlockedAt: null,
@@ -120,7 +120,7 @@ export const GAMIFICATION_BADGES: GamificationBadge[] = [
   },
   {
     id: 'chasqui_sabio',
-    title: 'Chasqui de la Sabiduría Genética',
+    title: 'Chasqui Sabio',
     description: 'Completaste con éxito el juego vivencial de convivencia y sabiduría andina cotidiana.',
     iconName: 'BookOpenCheck',
     category: 'mastery',
@@ -141,21 +141,21 @@ export const GAMIFICATION_BADGES: GamificationBadge[] = [
 export const DAILY_CHALLENGES: DailyChallenge[] = [
   {
     id: 'reto_altura_oxigeno',
-    title: 'Misión Altiplano: Eficiencia de Oxígeno a 3.600m',
+    title: 'Misión Altiplano: Hierro y Vitamina C',
     type: 'plate_balance',
     goalFocus: 'oxigenacion_altura',
-    description: 'Arma una combinación culinaria en el simulador que supere los 10mg de hierro total con catalizador de vitamina C (Tumbo) para activar la eritropoyesis sin estrés oxidativo.',
-    requirementsSummary: 'Hierro ≥ 10mg + Vitamina C ≥ 40mg',
+    description: 'Arma en el simulador un plato con bastante hierro vegetal, proteína y la vitamina C que ayuda a absorberlo.',
+    requirementsSummary: 'Alcanzar 90 de 100 puntos en el simulador',
     xpReward: 180,
     completed: false,
     targetAltitudeMeters: 3650,
   },
   {
     id: 'reto_microbioma_chuno',
-    title: 'Desafío del Butirato: Microbioma Ancestral',
+    title: 'Desafío del Chuño y el Yacón',
     type: 'recipe_cook',
     goalFocus: 'microbioma_ancestral',
-    description: 'Prepara una receta que incorpore Chuño o Yacón para alimentar las bacterias simbióticas andinas con almidón resistente o FOS.',
+    description: 'Prepara una receta con chuño o yacón, que aportan almidón resistente o FOS para la microbiota.',
     requirementsSummary: 'Cocinar Chairo o Bowl del Chasqui',
     xpReward: 160,
     completed: false,
@@ -163,7 +163,7 @@ export const DAILY_CHALLENGES: DailyChallenge[] = [
   },
   {
     id: 'reto_tarwi_glucemico',
-    title: 'Escudo Glucémico: Poder del Tarwi',
+    title: 'Conoce el Tarwi',
     type: 'pantry_explore',
     goalFocus: 'control_glucemico',
     description: 'Inspecciona en tu alacena la ficha del Tarwi y descubre por qué debe desamargarse antes de comerlo.',
@@ -177,7 +177,7 @@ export const DAILY_CHALLENGES: DailyChallenge[] = [
     title: 'Desafío Vivencial del Chasqui: Sabiduría del Día a Día',
     type: 'trivia',
     goalFocus: 'oxigenacion_altura',
-    description: 'Aprende jugando cómo convivir con el clima andino, superar la fatiga y aplicar superalimentos autóctonos en tu cocina y rutina diaria.',
+    description: 'Aprende jugando cómo convivir con el clima andino y usar superalimentos autóctonos en tu cocina y rutina diaria.',
     requirementsSummary: 'Supera 3 situaciones de convivencia cotidiana',
     xpReward: 200,
     completed: false,

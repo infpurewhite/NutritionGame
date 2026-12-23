@@ -58,7 +58,7 @@ export const DEFAULT_DAILY_QUESTS: DailyQuest[] = [
   {
     id: 'quest_altitude_trivia',
     title: 'Responde 1 trivia de altitud',
-    description: 'Demuestra tu sabiduría andina respondiendo un desafío o trivia sobre hipoxia.',
+    description: 'Demuestra tu sabiduría andina respondiendo una pregunta de trivia.',
     category: 'trivia',
     current: 0,
     target: 1,

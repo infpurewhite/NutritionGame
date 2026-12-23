@@ -46,15 +46,16 @@ export interface AncestralProcessingStep {
   title: string;
   instruction: string;
   actionType: 'tap_freeze' | 'haptic_stomp' | 'swipe_rinse' | 'sun_dry';
-  targetCount: number;
-  durationMs?: number;
 }
 
 export interface AncestralProcessingConfig {
   cropName: string;
   traditionalMethodName: string;
   culturalOrigin: string;
+  /** Steps in their correct order. */
   steps: AncestralProcessingStep[];
+  /** A plausible step that is not part of the technique. */
+  decoy: { id: string; title: string; instruction: string };
   successLesson: string;
 }
 

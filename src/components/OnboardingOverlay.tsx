@@ -83,9 +83,9 @@ export const OnboardingOverlay: React.FC<OnboardingOverlayProps> = ({
       tabName: 'Alacena Virtual',
       badge: 'Paso 1 de 3: Biodiversidad & Stock',
       title: 'Tu Despensa Ancestral de Superalimentos',
-      subtitle: 'Nutrición precisa adaptada a la geografía y genética de Bolivia',
+      subtitle: 'Alimentos de cada piso ecológico de Bolivia',
       description:
-        'Explora más de una docena de cultivos milenarios de los Salares, Altiplano, Valles y Yungas. Cada alimento incluye análisis de biodisponibilidad molecular, control de existencias en gramos y filtros por objetivo de salud.',
+        'Explora más de una docena de cultivos milenarios de los Salares, Altiplano, Valles y Yungas. Cada alimento incluye su composición, sus fuentes, control de existencias en gramos y filtros por objetivo de salud.',
       highlights: [
         {
           icon: Mountain,
@@ -94,8 +94,8 @@ export const OnboardingOverlay: React.FC<OnboardingOverlayProps> = ({
         },
         {
           icon: Dna,
-          title: 'Genética andina e hipoxia',
-          detail: 'Hierro de alta absorción, almidón resistente y sinergias protectoras.',
+          title: 'Hierro y vitamina C',
+          detail: 'Aprende qué combinaciones ayudan a absorber el hierro vegetal.',
         },
         {
           icon: Layers,
@@ -366,14 +366,14 @@ export const OnboardingOverlay: React.FC<OnboardingOverlayProps> = ({
                     >
                       <span className="text-base block">🥔</span>
                       <span className="text-[11px] font-bold block">Chuño</span>
-                      <span className="text-[9px] text-emerald-300 block font-mono">Prebiótico RS3</span>
+                      <span className="text-[9px] text-emerald-300 block font-mono">Dura años</span>
                     </button>
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-stone-950 border border-stone-800/80 text-[11px] text-stone-300 leading-normal">
                     {selectedPantrySample === 'canahua' && (
                       <p>
-                        🌾 <strong className="text-amber-300">Cañahua Real:</strong> Grano de resistencia a heladas extremas (-10°C). Multiplica la ferritina sin elevar el hematocrito excesivo en la altura.
+                        🌾 <strong className="text-amber-300">Cañahua Real:</strong> Grano de resistencia a heladas extremas (-10°C). Aporta más hierro vegetal que la quinua.
                       </p>
                     )}
                     {selectedPantrySample === 'tarwi' && (
@@ -383,7 +383,7 @@ export const OnboardingOverlay: React.FC<OnboardingOverlayProps> = ({
                     )}
                     {selectedPantrySample === 'chuno' && (
                       <p>
-                        🥔 <strong className="text-emerald-300">Chuño Negro / Tunta:</strong> Almidón retrógrado liofilizado que nutre el microbioma colónico y produce butirato antiinflamatorio.
+                        🥔 <strong className="text-emerald-300">Chuño Negro / Tunta:</strong> Papa secada con heladas y sol. Dura años guardada.
                       </p>
                     )}
                   </div>
@@ -433,8 +433,8 @@ export const OnboardingOverlay: React.FC<OnboardingOverlayProps> = ({
                     </div>
                     <p className="text-[10px] text-stone-400 leading-tight">
                       {simPairActive
-                        ? '✨ La vitamina C del tumbo reduce el hierro a Fe²⁺, permitiendo la adaptación fisiológica a la hipoxia altiplánica.'
-                        : '⚠️ El hierro férrico vegetal requiere acompañamiento ácido para multiplicarse.'}
+                        ? '✨ La vitamina C del tumbo ayuda a absorber el hierro del grano en la misma comida.'
+                        : '⚠️ Solo, el hierro vegetal se absorbe poco. Prueba a sumar vitamina C.'}
                     </p>
                   </div>
                 </div>

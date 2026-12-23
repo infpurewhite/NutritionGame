@@ -14,7 +14,7 @@ export const BadgeModal: React.FC<BadgeModalProps> = ({ badge, onClose }) => {
     if (navigator.share) {
       navigator.share({
         title: `¡Desbloqueé la medalla ${badge.title} en NutriAndina Bolivia!`,
-        text: `Aprendiendo nutrición adaptada a la genética andina: ${badge.description}`,
+        text: `Aprendiendo nutrición con alimentos andinos: ${badge.description}`,
         url: window.location.href,
       }).catch(() => {});
     }

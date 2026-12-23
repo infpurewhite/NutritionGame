@@ -30,7 +30,64 @@ import { useNutritionGame } from '../context/NutritionGameContext';
 import { monetizationManager } from '../utils/monetizationManager';
 import { AltitudeMatchingMinigame } from './minigames/AltitudeMatchingMinigame';
 import { AncestralProcessingMinigame } from './minigames/AncestralProcessingMinigame';
+import { hasPassedQuiz } from '../utils/learningRewards';
 import { AltitudeMatchingConfig, AncestralProcessingConfig } from '../types/gameCatalog';
+
+const CHUNO_PROCESS: AncestralProcessingConfig = {
+  cropName: 'Chuño',
+  traditionalMethodName: 'Cómo se hace el chuño',
+  culturalOrigin: 'Altiplano',
+  steps: [
+    {
+      id: 'helada',
+      title: 'Congelar de noche',
+      instruction: 'La helada rompe las células de la papa y suelta su agua.',
+      actionType: 'tap_freeze',
+    },
+    {
+      id: 'pisado',
+      title: 'Pisar las papas',
+      instruction: 'El pisado saca el agua que soltó la helada.',
+      actionType: 'haptic_stomp',
+    },
+    {
+      id: 'sol',
+      title: 'Secar al sol',
+      instruction: 'El sol seco del día quita el agua que queda.',
+      actionType: 'sun_dry',
+    },
+  ],
+  decoy: { id: 'hervir', title: 'Hervir en agua con sal', instruction: '' },
+  successLesson: 'Con tan poca agua los microbios no crecen, por eso el chuño se guarda durante años.',
+};
+
+const QUINOA_PROCESS: AncestralProcessingConfig = {
+  cropName: 'Quinua',
+  traditionalMethodName: 'Cómo se desamarga la quinua',
+  culturalOrigin: 'Altiplano',
+  steps: [
+    {
+      id: 'limpiar',
+      title: 'Limpiar los granos',
+      instruction: 'Se quitan piedritas, ramas y granos vacíos.',
+      actionType: 'tap_freeze',
+    },
+    {
+      id: 'lavar',
+      title: 'Frotar y enjuagar',
+      instruction: 'El agua se lleva la saponina, la capa amarga que hace espuma.',
+      actionType: 'haptic_stomp',
+    },
+    {
+      id: 'secar',
+      title: 'Secar para guardar',
+      instruction: 'El grano húmedo se echa a perder.',
+      actionType: 'sun_dry',
+    },
+  ],
+  decoy: { id: 'congelar', title: 'Congelar durante la noche', instruction: '' },
+  successLesson: 'La saponina está en la capa externa del grano: por eso basta con frotar y enjuagar.',
+};
 
 export interface NodeDiscoveryModalProps {
   isOpen: boolean;
@@ -77,6 +134,8 @@ export const NodeDiscoveryModal: React.FC<NodeDiscoveryModalProps> = ({
   const [isAnswerCorrect, setIsAnswerCorrect] = useState<boolean>(false);
   const [correctAnswersCount, setCorrectAnswersCount] = useState<number>(0);
   const [quizFinished, setQuizFinished] = useState<boolean>(false);
+  const [wonByMinigame, setWonByMinigame] = useState<boolean>(false);
+  const hasWonNode = wonByMinigame || hasPassedQuiz(correctAnswersCount);
 
   // Rewarded Doble Cosecha Andina State
   const { modifyPantryStock, sendNotification } = useNutritionGame();
@@ -85,10 +144,8 @@ export const NodeDiscoveryModal: React.FC<NodeDiscoveryModalProps> = ({
 
   const ingredientId = nodeDef?.ingredientId || product?.ingredientId || 'quinua_real';
 
-  const isAncestralProcessing =
-    ingredientId.includes('chuno') ||
-    ingredientId.includes('quinua') ||
-    ingredientId.includes('maca');
+  const isChuno = ingredientId.includes('chuno');
+  const isAncestralProcessing = isChuno || ingredientId.includes('quinua');
 
   const altitudeConfig = useMemo<AltitudeMatchingConfig>(() => {
     const opt = nodeDef?.altitudeMeters || 2500;
@@ -97,80 +154,18 @@ export const NodeDiscoveryModal: React.FC<NodeDiscoveryModalProps> = ({
       targetMinAltitude: Math.max(200, opt - 350),
       targetMaxAltitude: Math.min(4500, opt + 350),
       toleranceMeters: 350,
-      clue: nodeDef?.altitudeDisplay
-        ? `Prospera principalmente en pisos de ${nodeDef.altitudeDisplay} (${nodeDef.department}).`
-        : `Prospera principalmente en pisos de ${opt}m con adaptaciones bioclimáticas únicas.`,
-      scientificContext:
-        '¡Calibración exitosa! La presión barométrica y la radiación solar concentran sus bioactivos.',
+      clue: '¿A qué altura crece? Usa la temperatura como pista y elige. Tienes 2 intentos.',
+      scientificContext: `En este mapa crece a ${nodeDef?.altitudeDisplay ?? `${opt} m`}${
+        nodeDef ? ` (${nodeDef.department})` : ''
+      }.`,
     };
   }, [nodeDef]);
 
-  const ancestralConfig = useMemo<AncestralProcessingConfig>(() => {
-    const isChuno = ingredientId.includes('chuno');
-    return {
-      cropName: nodeDef?.shortName || 'Superalimento Andino',
-      traditionalMethodName: isChuno
-        ? 'Liofilización Ancestral de Chuño'
-        : 'Lavado y Desaponificado en Frío',
-      culturalOrigin: isChuno
-        ? 'Ayllus originarios de la Meseta Altiplánica'
-        : 'Valles y Cuencas Interandinas',
-      steps: isChuno
-        ? [
-            {
-              id: '1',
-              title: 'Congelación Nocturna',
-              instruction: 'Exponer las papas nativas a las heladas bajo cero (-10°C).',
-              actionType: 'tap_freeze',
-              targetCount: 4,
-            },
-            {
-              id: '2',
-              title: 'Pisado Tradicional',
-              instruction: 'Pisar rítmicamente para expulsar el agua celular sin romper la piel.',
-              actionType: 'haptic_stomp',
-              targetCount: 5,
-            },
-            {
-              id: '3',
-              title: 'Secado Solar',
-              instruction: 'Deshidratar bajo la radiación solar pura de la Cordillera.',
-              actionType: 'sun_dry',
-              targetCount: 4,
-            },
-          ]
-        : [
-            {
-              id: '1',
-              title: 'Selección de Cosecha',
-              instruction: 'Limpiar impurezas y granos vanos.',
-              actionType: 'tap_freeze',
-              targetCount: 3,
-            },
-            {
-              id: '2',
-              title: 'Lavado en Agua Fría',
-              instruction: 'Frotar los granos con fricción manual para retirar la saponina amarga.',
-              actionType: 'haptic_stomp',
-              targetCount: 5,
-            },
-            {
-              id: '3',
-              title: 'Secado al Viento Andino',
-              instruction: 'Airear sobre mantas tradicionales bajo el sol.',
-              actionType: 'sun_dry',
-              targetCount: 4,
-            },
-          ],
-      successLesson: isChuno
-        ? '¡Biotecnología prehispánica completada! El chuño se conserva hasta por 20 años sin refrigeración.'
-        : '¡Grano desaponificado exitosamente! Se preserva el 100% de la proteína vegetal y minerales.',
-    };
-  }, [ingredientId, nodeDef]);
+  const ancestralConfig = isChuno ? CHUNO_PROCESS : QUINOA_PROCESS;
 
   const handleMinigameSuccess = () => {
     setQuizFinished(true);
-    setCorrectAnswersCount(3);
+    setWonByMinigame(true);
     retroAudio.playSuccessSound();
     haptics.trigger('heavy');
     try {
@@ -246,6 +241,7 @@ export const NodeDiscoveryModal: React.FC<NodeDiscoveryModalProps> = ({
     setIsAnswerCorrect(false);
     setCorrectAnswersCount(0);
     setQuizFinished(false);
+    setWonByMinigame(false);
     setHasClaimedDoubleHarvest(false);
   };
 
@@ -332,9 +328,8 @@ export const NodeDiscoveryModal: React.FC<NodeDiscoveryModalProps> = ({
     } else {
       // Finished 3 questions!
       setQuizFinished(true);
-      const passed = correctAnswersCount + (isAnswerCorrect ? 1 : 0) >= 2;
-
-      if (passed) {
+      // correctAnswersCount already includes the last answer
+      if (hasPassedQuiz(correctAnswersCount)) {
         retroAudio.playSuccessSound();
         haptics.trigger('heavy');
         try {
@@ -357,6 +352,13 @@ export const NodeDiscoveryModal: React.FC<NodeDiscoveryModalProps> = ({
       }
     }
   };
+
+  // The altitude is the answer to the altitude minigame
+  const isAltitudeHidden =
+    activeTab === 'quiz' &&
+    challengeSubMode === 'interactive' &&
+    !isAncestralProcessing &&
+    !quizFinished;
 
   if (!isOpen || !nodeDef) return null;
 
@@ -389,7 +391,8 @@ export const NodeDiscoveryModal: React.FC<NodeDiscoveryModalProps> = ({
               <span className="text-2xl">{nodeDef.biomeEmoji}</span>
               <div>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400 font-bold block">
-                  {nodeDef.department} • {nodeDef.altitudeDisplay}
+                  {nodeDef.department}
+                  {!isAltitudeHidden && ` • ${nodeDef.altitudeDisplay}`}
                 </span>
                 <h2 className="text-base sm:text-lg font-black text-stone-100 font-display">
                   {nodeDef.name}
@@ -498,7 +501,7 @@ export const NodeDiscoveryModal: React.FC<NodeDiscoveryModalProps> = ({
               {unifiedData && (
                 <div className="space-y-2">
                   <h4 className="text-xs font-mono font-bold text-stone-400 uppercase tracking-wider">
-                    Perfil Biocultural de Vanguardia
+                    Qué contiene
                   </h4>
 
                   <div className="p-3 rounded-2xl bg-[#141d18] border border-emerald-600/30 text-xs">
@@ -789,21 +792,23 @@ export const NodeDiscoveryModal: React.FC<NodeDiscoveryModalProps> = ({
                   className="space-y-4 text-center py-2"
                 >
                   <div className="w-16 h-16 mx-auto rounded-3xl bg-amber-500/20 border-2 border-amber-400/50 flex items-center justify-center text-3xl shadow-[0_0_25px_rgba(245,158,11,0.3)]">
-                    {correctAnswersCount >= 2 ? '🏆' : '📜'}
+                    {hasWonNode ? '🏆' : '📜'}
                   </div>
 
                   <div>
                     <h3 className="text-lg font-black text-stone-100 font-display">
-                      {correctAnswersCount >= 2
+                      {hasWonNode
                         ? '¡Desafío del Guardián Conquistado!'
                         : 'Continúa Aprendiendo'}
                     </h3>
                     <p className="text-xs text-stone-400 mt-1">
-                      Acertaste {correctAnswersCount} de 3 preguntas de sabiduría biocultural.
+                      {wonByMinigame
+                        ? 'Superaste el Micro-Desafío.'
+                        : `Acertaste ${correctAnswersCount} de 3 preguntas.`}
                     </p>
                   </div>
 
-                  {correctAnswersCount >= 2 ? (
+                  {hasWonNode ? (
                     <>
                       <div className="p-4 rounded-2xl bg-[#141d16] border border-emerald-500/40 space-y-2 text-left">
                         <div className="flex items-center gap-1.5 text-emerald-300 font-bold text-xs">
@@ -857,7 +862,7 @@ export const NodeDiscoveryModal: React.FC<NodeDiscoveryModalProps> = ({
                   )}
 
                   <div className="flex flex-col sm:flex-row items-center gap-2 pt-2">
-                    {correctAnswersCount >= 2 ? (
+                    {hasWonNode ? (
                       <>
                         {rewardedRecipeInfo && onNavigateToKitchen && (
                           <button

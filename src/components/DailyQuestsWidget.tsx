@@ -146,11 +146,11 @@ export const DailyQuestsWidget: React.FC<DailyQuestsWidgetProps> = ({
       emoji: '🌿',
       iconName: 'Sparkles',
       categoryLabel: 'Recompensa Dual del Chasqui',
-      detailHighlight: '⚡ +150 XP • 🌿 +1 Koa Ceremonial Silvestre (Comodín)',
+      detailHighlight: '⚡ +150 XP • 🌿 +1 Koa Ceremonial Silvestre',
       biologicalPraise:
-        '¡Misiones completadas! Has ganado 150 XP y 1 Koa Silvestre. Este superalimento comodín ha sido añadido a tu Alacena: en la cocina sumará un +10% plano a la biodisponibilidad y neutralizará fitatos.',
+        '¡Misiones completadas! Has ganado 150 XP y 1 Koa Silvestre. Está en tu Alacena: en la cocina puedes quemarla como ofrenda para ganar +60 XP. No se come.',
       culturalNote:
-        'La Koa Ceremonial (Q\'uwa) es la hierba sagrada de las altas cumbres andinas, usada tradicionalmente para revitalizar el cuerpo y purificar las preparaciones culinarias.',
+        'La Koa Ceremonial (Q\'uwa) es la hierba sagrada de las altas cumbres andinas, que se quema tradicionalmente en ofrendas y sahumerios.',
       actionTab: 'kitchen',
       actionLabel: 'Cocinar con Koa',
     });

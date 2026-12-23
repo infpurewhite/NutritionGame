@@ -23,7 +23,8 @@ import {
   sendDailyGoalPushReminder,
   sendAltitudeHydrationPushAlert,
 } from '../services/nutritionPushService';
-import { recordQuestAction } from '../utils/dailyQuestsManager';
+import { getTodayKey, recordQuestAction } from '../utils/dailyQuestsManager';
+import { evaluateTriviaAnswer } from '../utils/learningRewards';
 import {
   saveOfflineProgress,
   loadOfflineProgressFromIDB,
@@ -90,6 +91,8 @@ interface NutritionGameContextType {
   checkAndUnlockBadge: (badgeId: string) => void;
   saveRecipeToBook: (recipeId: string) => void;
   completeChallenge: (challengeId: string) => void;
+  /** Stores the answer and returns the XP paid (0 for repeats and same-day retries). */
+  recordTriviaAnswer: (questionId: string, correct: boolean, xpReward: number, reason: string) => number;
   recordCookedMeal: (recipe: AndeanRecipe, notes?: string) => MealHistoryLog;
   publishCommunityRecipe: (recipe: Omit<AndeanRecipe, 'id' | 'isCommunityCreated' | 'publishedAt' | 'likesCount'>) => AndeanRecipe;
   likeCommunityRecipe: (recipeId: string) => void;
@@ -790,7 +793,7 @@ export const NutritionGameProvider: React.FC<{ children: React.ReactNode }> = ({
       iconName: 'Sparkles',
       categoryLabel: ingredient.regionBolivia,
       detailHighlight: goalAnalysis?.headline || `${ingredient.macros.protein}g proteína • ${ingredient.micros.ironMg}mg hierro`,
-      biologicalPraise: `¡Has integrado ${ingredient.name} a tu nutrición! Sus fitonutrientes y minerales fortalecen tu salud celular y adaptación biológica.`,
+      biologicalPraise: `¡Has integrado ${ingredient.name} a tu alacena! Mira su ficha para conocer qué aporta.`,
       culturalNote: `Especie cultivada tradicionalmente en ${ingredient.regionBolivia} (${ingredient.altitudeRange}).`,
       actionTab: 'pantry',
       actionLabel: 'Ver en Alacena',
@@ -1009,12 +1012,27 @@ export const NutritionGameProvider: React.FC<{ children: React.ReactNode }> = ({
       iconName: 'Target',
       categoryLabel: 'Desafío Nutricional Diario',
       detailHighlight: ch.requirementsSummary,
-      biologicalPraise: `¡Excelente constancia! Cumpliste el objetivo nutricional adaptado a la biología de altura y soberanía alimentaria.`,
+      biologicalPraise: `¡Excelente constancia! Cumpliste el objetivo nutricional de hoy.`,
       culturalNote: ch.description,
       actionTab: 'challenges',
       actionLabel: 'Ver Desafíos',
     });
   }, [state.completedChallengeIds, addXP]);
+
+  const recordTriviaAnswer = useCallback(
+    (questionId: string, correct: boolean, xpReward: number, reason: string): number => {
+      const outcome = evaluateTriviaAnswer(state.triviaAnswers?.[questionId], correct, getTodayKey());
+      setState((prev) => ({
+        ...prev,
+        triviaAnswers: { ...prev.triviaAnswers, [questionId]: outcome.record },
+      }));
+      if (outcome.countsForQuest) recordQuestAction('trivia');
+      if (!outcome.earnsXP) return 0;
+      addXP(xpReward, reason);
+      return xpReward;
+    },
+    [state.triviaAnswers, addXP]
+  );
 
   // Record cooked meal to history
   const recordCookedMeal = useCallback((recipe: AndeanRecipe, notes?: string): MealHistoryLog => {
@@ -1451,6 +1469,7 @@ export const NutritionGameProvider: React.FC<{ children: React.ReactNode }> = ({
         checkAndUnlockBadge,
         saveRecipeToBook,
         completeChallenge,
+        recordTriviaAnswer,
         recordCookedMeal,
         publishCommunityRecipe,
         likeCommunityRecipe,

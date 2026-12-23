@@ -75,7 +75,7 @@ export const ALTITUDINAL_SECTORS_ORDER: VerticalNodeDef[] = [
     levelNumber: 1,
     worldKey: 'amazonia',
     name: 'Piedemonte Húmedo del Chapare',
-    shortName: 'Yacón Bioactivo',
+    shortName: 'Yacón',
     department: 'Beni & Cochabamba',
     altitudeMeters: 300,
     altitudeDisplay: '300 msnm',

@@ -40,7 +40,7 @@ export const RADAR_AXES: RadarAxis[] = [
     shortLabel: 'Proteína',
     unit: 'g',
     maxRef: 45, // Tarwi achieves ~44.3g / 100g
-    description: 'Reparación muscular y oxigenación celular en altura',
+    description: 'Construyen y reparan los músculos',
     color: '#10b981', // Emerald
   },
   {
@@ -277,7 +277,7 @@ export const AndeanMacronutrientRadar: React.FC<AndeanMacronutrientRadarProps> =
     if (combinedStats.protein >= 20) {
       return {
         title: 'Perfil Hiperproteico Andino',
-        description: 'Excelente aporte de aminoácidos esenciales y lisina para oxigenación y regeneración tisular en altura.',
+        description: 'Buen aporte de proteína vegetal para mantener los músculos.',
         tag: 'Alto en Proteína',
         tagColor: 'text-emerald-400 bg-emerald-950/80 border-emerald-500/40',
       };
@@ -286,7 +286,7 @@ export const AndeanMacronutrientRadar: React.FC<AndeanMacronutrientRadarProps> =
     if (combinedStats.fiber >= 12) {
       return {
         title: 'Potencia Prebiótica Ancestral',
-        description: 'Rico en almidón resistente y fibra soluble para nutrir la microbiota andina y regular la glucemia.',
+        description: 'Mucha fibra, que alimenta a la microbiota.',
         tag: 'Alto en Fibra',
         tagColor: 'text-cyan-400 bg-cyan-950/80 border-cyan-500/40',
       };
@@ -294,16 +294,16 @@ export const AndeanMacronutrientRadar: React.FC<AndeanMacronutrientRadarProps> =
 
     if (combinedStats.fats >= 18) {
       return {
-        title: 'Lípidos Cardioprotectores Omega 3-6',
-        description: 'Predominancia de ácidos grasos mono y poliinsaturados antiinflamatorios procedentes de la cuenca amazónica y andina.',
+        title: 'Grasas Insaturadas',
+        description: 'Sobre todo grasas insaturadas, recomendables en lugar de las saturadas.',
         tag: 'Grasas Saludables',
         tagColor: 'text-rose-400 bg-rose-950/80 border-rose-500/40',
       };
     }
 
     return {
-      title: 'Energía Compleja de Liberación Lenta',
-      description: 'Matriz de carbohidratos complejos de absorción gradual que previene picos de insulina y mantiene la vitalidad.',
+      title: 'Carbohidratos para la Energía',
+      description: 'Sobre todo carbohidratos. Su efecto en la glucosa depende de la porción y de la preparación.',
       tag: 'Energía Estable',
       tagColor: 'text-amber-400 bg-amber-950/80 border-amber-500/40',
     };

@@ -519,7 +519,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </p>
 
               <div className="flex items-center justify-center gap-2 pt-1 text-[10.5px] text-amber-300/90 font-medium">
-                <span>🌾 {currentAvatar.geneticSignificance.split('.')[0]}.</span>
+                <span>🌾 {currentAvatar.symbolicMeaning.split('.')[0]}.</span>
               </div>
 
               {/* Confirm / Save Avatar Button (High-Contrast, ≥44px Target) */}

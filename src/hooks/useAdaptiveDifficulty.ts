@@ -116,7 +116,7 @@ export function useAdaptiveDifficulty(currentAltitude: number): AdaptiveDifficul
         tierName: 'Nivel Cumbre: Altiplano Sagrado',
         tierSubtitle: 'Rigor Biomecánico (> 3.000m)',
         tierDescription:
-          'Bloqueo total. Preguntas complejas de nivel bachiller sobre sinergia de macronutrientes, mitigación de hipoxia celular y liofilización.',
+          'Bloqueo total. Preguntas complejas de nivel bachiller sobre nutrientes, combinaciones y conservación de alimentos.',
         minAltitude: 3001,
         maxAltitude: 4500,
         barometrics,

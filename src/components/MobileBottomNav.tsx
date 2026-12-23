@@ -79,8 +79,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
     },
     {
       id: 'guides',
-      label: 'Guías & Bioquímica',
-      description: 'Almidón resistente, biodisponibilidad y fitatos',
+      label: 'Guías',
+      description: 'Hierro, almidón resistente y altura',
       icon: BookOpen,
     },
     {

@@ -197,9 +197,6 @@ export const ProductTechnicalSheetModal: React.FC<ProductTechnicalSheetModalProp
               <EpistemicGatekeeper
                 question={triviaQuestion}
                 onSuccess={handleTriviaSuccess}
-                onAdCompleted={() => {
-                  retroAudio.playCollectSound();
-                }}
               />
             </div>
           ) : (

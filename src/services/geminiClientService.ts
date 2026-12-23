@@ -31,9 +31,7 @@ function generateOfflineFallbackEvaluation(
   const hasCanahua = ingredientsLower.some((i) => i.includes('cañahua') || i.includes('kañiwa') || i.includes('canahua'));
   const hasChuno = ingredientsLower.some((i) => i.includes('chuño') || i.includes('chuno') || i.includes('tunta'));
   const hasTumbo = ingredientsLower.some((i) => i.includes('tumbo') || i.includes('maracuy') || i.includes('camu'));
-  const hasMaca = ingredientsLower.some((i) => i.includes('maca'));
   const hasYacon = ingredientsLower.some((i) => i.includes('yac') || i.includes('yacon'));
-  const hasChia = ingredientsLower.some((i) => i.includes('chia') || i.includes('chía'));
 
   // Calculate efficiency score (base 75 + synergy bonuses, capped at 98)
   let score = 78;
@@ -59,44 +57,35 @@ function generateOfflineFallbackEvaluation(
     synergies.push({
       pair: 'Tarwi (leguminosa) + Quinua/Cañahua (pseudocereal)',
       mechanism:
-        'Complementariedad proteica perfecta: el tarwi aporta lisina y arginina en altas concentraciones, mientras que la quinua y cañahua completan los aminoácidos azufrados (metionina y cisteína), logrando un PDCAAS cercano a 1.0.',
+        'Sus proteínas se complementan: el tarwi aporta más lisina, y la quinua o la cañahua, más metionina y cisteína.',
       tier: 'Supported',
     });
   }
 
   if (hasChuno) {
     synergies.push({
-      pair: 'Chuño Tradicional (Almidón Resistente Tipo 3 Retrogradado) + Microbioma',
+      pair: 'Chuño (almidón) + Microbiota',
       mechanism:
-        'El proceso ancestral de liofilización natural por heladas nocturnas e insolación diurna genera almidón retrogradado que resiste la digestión gástrica y es fermentado por Bacteroidetes en butirato y propionato, reforzando la barrera entérica.',
+        'Al congelar y secar la papa, una parte del almidón resiste la digestión y llega al colon. Falta medir cuánto queda en el plato ya cocido.',
       tier: 'Inference',
     });
   }
 
-  if (hasTarwi) {
+  if (hasYacon) {
     synergies.push({
-      pair: 'Tarwi (L-Arginina) + Vasodilatación en Hipoxia de Altura',
+      pair: 'Yacón (FOS) + Microbiota',
       mechanism:
-        'La L-arginina sirve como sustrato precursor directo para la síntesis de óxido nítrico endotelial (eNOS), favoreciendo la vasodilatación pulmonar y atenuando la resistencia vascular inducida por la hipoxia barométrica andina.',
-      tier: 'Inference',
-    });
-  }
-
-  if (hasMaca || hasYacon || hasChia) {
-    synergies.push({
-      pair: 'Tubérculos Andinos / Semillas (FOS / Glucosinolatos / Omega-3 ALA)',
-      mechanism:
-        'Modulación neuroendocrina y antiinflamatoria sistémica: los fructooligosacáridos promueven bifidobacterias protectoras mientras los lípidos poliinsaturados mitigan el estrés oxidativo tisular.',
-      tier: 'Inference',
+        'Parte de su dulzor son fructooligosacáridos que llegan al colon y alimentan a la microbiota. También contiene azúcares simples, así que su efecto en la glucosa no es nulo.',
+      tier: 'Supported',
     });
   }
 
   // Fallback synergy if none matched specific pairs
   if (synergies.length === 0) {
     synergies.push({
-      pair: `${request.ingredients[0]} + Matriz de Superalimentos Andinos`,
+      pair: `${request.ingredients[0]} en una dieta variada`,
       mechanism:
-        'Aporte de micronutrientes nativos (minerales quelados y fitoquímicos bioactivos) que optimizan el metabolismo celular bajo estrés físico o altitudinal.',
+        'No detectamos una combinación con respaldo específico. Suma una fruta con vitamina C para absorber mejor el hierro vegetal.',
       tier: 'Inference',
     });
   }
@@ -117,19 +106,19 @@ function generateOfflineFallbackEvaluation(
   const safetyAdvisory =
     advisories.length > 0
       ? advisories.join(' ')
-      : 'No se registran contraindicaciones agudas conocidas para los ingredientes seleccionados. Mantener hidratación adecuada en altura.';
+      : 'Sin conexión no se revisan alergias, enfermedades ni medicamentos. Consulta a un profesional si tienes dudas.';
 
   return {
     efficiency_score: score,
-    macronutrient_balance_summary: `Distribución metabólica optimizada: ${
+    macronutrient_balance_summary: `Resumen general: ${
       hasTarwi || hasQuinoa
-        ? 'Aporte proteico completo de alta biodisponibilidad y digestibilidad'
-        : 'Aporte balanceado de nutrientes'
-    }, con carbohidratos complejos de absorción lenta y bajo índice glucémico${
-      hasChuno ? ' enriquecidos con almidón resistente' : ''
-    }, ideal para sostener la curva energética sin provocar hiperglucemia reactiva.`,
+        ? 'aporta proteína vegetal'
+        : 'aporta nutrientes variados'
+    }${
+      hasChuno ? ' y almidón, una parte resistente a la digestión' : ''
+    }. El efecto en la glucosa depende de la porción y de la preparación.`,
     micronutrient_synergies: synergies,
-    altitude_adaptation_notes: `A una altitud de ${altitude} msnm, la combinación seleccionada favorece la oxigenación eritrocitaria mediante disponibilidad de hierro y cofactores antioxidantes. Ayuda a atenuar la vasoconstricción hipóxica y sostiene la producción de ATP mitocondrial bajo menor presión barométrica de oxígeno [Inference].`,
+    altitude_adaptation_notes: `A ${altitude} msnm conviene subir de a poco, descansar al llegar e hidratarse. No se ha demostrado que un plato mejore la oxigenación ni que evite el mal de altura.`,
     safety_advisory: safetyAdvisory,
   };
 }

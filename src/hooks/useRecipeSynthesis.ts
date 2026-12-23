@@ -137,7 +137,7 @@ export const BOLIVIAN_SUPERFOOD_GEOGRAPHY: Record<string, GeographicIngredientCl
     biomeEmoji: '⚡',
     mapSectorId: 'sector_uyuni_salina',
     mapWorldNumber: 1,
-    hintMessage: 'Crece en las alturas extremas de Potosí. Explora las cumbres del Mundo 1 para recolectar maca adaptógena.',
+    hintMessage: 'Crece en las alturas extremas de Potosí. Explora las cumbres del Mundo 1 para recolectar maca.',
   },
   muna_khoa: {
     region: 'Altiplano',
@@ -249,7 +249,7 @@ export const BOLIVIAN_SUPERFOOD_GEOGRAPHY: Record<string, GeographicIngredientCl
     biomeEmoji: '🌶️',
     mapSectorId: 'sector_padilla_cinti',
     mapWorldNumber: 2,
-    hintMessage: 'Ají ancestral de aroma ahumado y capsaicina termogénica. Se cosecha en el Mundo 2.',
+    hintMessage: 'Ají ancestral de aroma ahumado y picante intenso. Se cosecha en el Mundo 2.',
   },
   aji_locoto: {
     region: 'Valles',
@@ -259,7 +259,7 @@ export const BOLIVIAN_SUPERFOOD_GEOGRAPHY: Record<string, GeographicIngredientCl
     biomeEmoji: '🌶️',
     mapSectorId: 'sector_padilla_cinti',
     mapWorldNumber: 2,
-    hintMessage: 'Capsaicina pura para la circulación celular. Explora los cañones del Mundo 2.',
+    hintMessage: 'Su picante viene de la capsaicina. Explora los cañones del Mundo 2.',
   },
   tumbo_andino: {
     region: 'Valles',
@@ -311,7 +311,7 @@ export const BOLIVIAN_SUPERFOOD_GEOGRAPHY: Record<string, GeographicIngredientCl
     biomeEmoji: '🌰',
     mapSectorId: 'sector_manuripi_riberalta',
     mapWorldNumber: 4,
-    hintMessage: 'El rey mundial del selenio antioxidante. Crece en los árboles gigantes del bosque amazónico de Pando.',
+    hintMessage: 'El rey mundial del selenio. Crece en los árboles gigantes del bosque amazónico de Pando.',
   },
   castana_pando: {
     region: 'Amazonía',
@@ -321,7 +321,7 @@ export const BOLIVIAN_SUPERFOOD_GEOGRAPHY: Record<string, GeographicIngredientCl
     biomeEmoji: '🌰',
     mapSectorId: 'sector_manuripi_riberalta',
     mapWorldNumber: 4,
-    hintMessage: 'Árboles centenarios de la Amazonía de Pando. Ricos en selenio y magnesio orgánico.',
+    hintMessage: 'Árboles centenarios de la Amazonía de Pando. Basta con 1 o 2 castañas al día.',
   },
   acai_amazonico: {
     region: 'Amazonía',
@@ -331,7 +331,7 @@ export const BOLIVIAN_SUPERFOOD_GEOGRAPHY: Record<string, GeographicIngredientCl
     biomeEmoji: '🍇',
     mapSectorId: 'sector_manuripi_riberalta',
     mapWorldNumber: 4,
-    hintMessage: 'Baya morada hiperconcentrada en antocianinas protectoras. Búscala en las llanuras amazónicas.',
+    hintMessage: 'Baya morada hiperconcentrada en antocianinas. Búscala en las llanuras amazónicas.',
   },
   camu_camu: {
     region: 'Amazonía',
@@ -361,7 +361,7 @@ export const BOLIVIAN_SUPERFOOD_GEOGRAPHY: Record<string, GeographicIngredientCl
     biomeEmoji: '🌱',
     mapSectorId: 'sector_chiquitos_pantanal',
     mapWorldNumber: 4,
-    hintMessage: 'Semillas de Omega-3 vegetal y mucílago protector cultivadas en las tierras bajas chiquitanas.',
+    hintMessage: 'Semillas de Omega-3 vegetal y fibra que forma gel cultivadas en las tierras bajas chiquitanas.',
   },
   achachairu_moxos: {
     region: 'Amazonía',

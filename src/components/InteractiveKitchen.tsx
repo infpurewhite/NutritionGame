@@ -177,17 +177,17 @@ export const InteractiveKitchen: React.FC<InteractiveKitchenProps> = ({
       );
 
       const perkTitle = isAltiplano
-        ? 'Resistencia al Soroche (+20% XP en Altiplano)'
+        ? 'Sabor del Altiplano'
         : isValles
-        ? 'Vigor Interandino (+15% Bioabsorción)'
-        : 'Brisa Amazónica (+15% Cosecha)';
+        ? 'Sabor de los Valles'
+        : 'Sabor de la Amazonía';
 
       addXP(80, `🍲 Sinergia Culinaria: ${perkTitle}`);
 
       // Consume wildcard booster if active
       if (useWildcardBooster && wildcardStock >= 25) {
         modifyPantryStock('koa_silvestre', -25);
-        addXP(60, '🌿 Potenciador Comodín: Sinergia de Koa Silvestre (+10% Bio)');
+        addXP(60, '🌿 Ofrenda de Koa Silvestre');
         setWasWildcardUsed(true);
       } else {
         setWasWildcardUsed(false);
@@ -511,7 +511,7 @@ export const InteractiveKitchen: React.FC<InteractiveKitchenProps> = ({
                 <div className="absolute left-0 top-0 bottom-0 w-1 aguayo-ribbon-vertical" />
                 <div className="flex items-center gap-2 text-amber-300 font-bold pl-2">
                   <Sparkles className="w-4 h-4 text-amber-400" />
-                  <span>Sinergia Genética Desbloqueada:</span>
+                  <span>Aporte nutricional:</span>
                 </div>
                 <p className="text-stone-300 leading-relaxed pl-2">
                   {selectedRecipe.geneticBenefitsSummary}
@@ -523,10 +523,10 @@ export const InteractiveKitchen: React.FC<InteractiveKitchenProps> = ({
                 <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-950/60 via-[#221812] to-rose-950/50 border-2 border-amber-500/60 text-left text-xs space-y-1.5 max-w-lg mx-auto shadow-lg shadow-amber-950/40">
                   <div className="flex items-center gap-2 text-amber-300 font-black">
                     <span className="text-base">🌿</span>
-                    <span>¡Efecto Comodín Aplicado (+10% Biodisponibilidad)!</span>
+                    <span>¡Ofrenda de Koa realizada!</span>
                   </div>
                   <p className="text-stone-300 leading-relaxed text-[11px]">
-                    La <strong>Koa Ceremonial Silvestre</strong> neutralizó la quelación por fitatos y sumó un <strong>+10% plano</strong> de biodisponibilidad y absorción mineral al plato. ¡Recibiste +60 XP extra!
+                    La koa se quema como ofrenda antes de cocinar; no se come. ¡Recibiste +60 XP extra!
                   </p>
                 </div>
               )}
@@ -865,10 +865,10 @@ export const InteractiveKitchen: React.FC<InteractiveKitchenProps> = ({
                   <div>
                     <div className="flex items-center gap-1.5">
                       <span className="text-xs font-black text-amber-200">
-                        Potenciador Comodín
+                        Ofrenda de Koa
                       </span>
                       <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">
-                        +10% Bio
+                        +60 XP
                       </span>
                     </div>
                     <span className="text-[10px] text-stone-400 block font-mono">
@@ -893,7 +893,7 @@ export const InteractiveKitchen: React.FC<InteractiveKitchenProps> = ({
                   }`}
                   title={
                     wildcardStock >= 25
-                      ? 'Activar/desactivar potenciador de Koa Silvestre'
+                      ? 'Activar/desactivar la ofrenda de Koa'
                       : 'Necesitas al menos 25g de Koa Silvestre (gana en Misiones Diarias)'
                   }
                 >
@@ -904,15 +904,15 @@ export const InteractiveKitchen: React.FC<InteractiveKitchenProps> = ({
               <p className="text-[10.5px] text-stone-300 leading-snug">
                 {useWildcardBooster ? (
                   <span className="text-amber-200 font-medium">
-                    ✨ ¡Potenciador listo! Se consumirá una pizca (25g) para neutralizar fitatos, otorgar <strong>+10% plano de biodisponibilidad</strong> y ganar +60 XP extra al concluir.
+                    ✨ ¡Ofrenda lista! Usarás 25g y ganarás <strong>+60 XP</strong> al terminar el plato.
                   </span>
                 ) : wildcardStock >= 25 ? (
                   <span>
-                    Añade una pizca ceremonial de Koa Silvestre para eliminar los quelatos de fitatos y maximizar la absorción de nutrientes.
+                    Quema un poco de koa como ofrenda antes de cocinar. Da +60 XP; no se agrega a la comida.
                   </span>
                 ) : (
                   <span className="text-stone-400">
-                    Completa las 3 Misiones Diarias del Chasqui para recibir <strong>1 Koa Ceremonial Silvestre</strong> comodín en tu Alacena.
+                    Completa las 3 Misiones Diarias del Chasqui para recibir <strong>1 Koa Ceremonial Silvestre</strong> en tu Alacena.
                   </span>
                 )}
               </p>

@@ -113,7 +113,7 @@ export const OfflineLibraryView: React.FC = () => {
     const lines = [
       '====================================================',
       '🌱 GUÍA DE CAMPO OFFLINE - SUPERALIMENTOS DE BOLIVIA',
-      'NutriAndina Bolivia • Biología de Altura & Genética',
+      'NutriAndina Bolivia • Alimentos Andinos',
       `Fecha de exportación: ${new Date().toLocaleDateString('es-BO')}`,
       `Total guardados offline: ${savedList.length} de ${totalSuperfoods}`,
       '====================================================\n',
@@ -128,7 +128,7 @@ export const OfflineLibraryView: React.FC = () => {
         `   Nutrición /100g: Prot: ${s.macros.protein}g | Fe: ${s.micros.ironMg}mg | Ca: ${s.micros.calciumMg}mg | Vit C: ${s.micros.vitaminCMg}mg | IG: ${s.glycemicIndex}`
       );
       lines.push(`   Almidón Resistente: ${s.resistantStarchIndex}/100`);
-      lines.push(`   Mecanismo Celular: ${s.goalAnalyses.oxigenacion_altura.headline}`);
+      lines.push(`   Nota: ${s.goalAnalyses.oxigenacion_altura.headline}`);
       lines.push(`   Uso Tradicional: ${s.culinaryTradition}`);
       lines.push('----------------------------------------------------');
     });
@@ -250,7 +250,7 @@ export const OfflineLibraryView: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar por nombre, origen, gen EPAS1, hierro o quechua/aymara..."
+              placeholder="Buscar por nombre, origen, hierro o quechua/aymara..."
               className="w-full pl-10 pr-4 py-2 rounded-xl bg-stone-950 border border-stone-800 text-xs text-stone-100 placeholder-stone-500 focus:outline-none focus:border-amber-500 transition"
             />
             {searchQuery && (
@@ -708,7 +708,7 @@ export const OfflineLibraryView: React.FC = () => {
             <div className="space-y-2">
               <h3 className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
                 <Dna className="w-4 h-4 text-amber-400" />
-                Mecanismo Bioquímico & Genética de Altura
+                Qué se sabe
               </h3>
               <div className="space-y-2.5">
                 {(
@@ -755,7 +755,7 @@ export const OfflineLibraryView: React.FC = () => {
                   </span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-stone-950 border border-stone-800">
-                  <span className="text-[10px] text-stone-400 block">Hierro Biodisponible</span>
+                  <span className="text-[10px] text-stone-400 block">Hierro</span>
                   <span className="font-bold text-stone-100 text-sm">
                     {selectedModalIngredient.micros.ironMg}mg
                   </span>
