@@ -166,8 +166,9 @@ export const ChasquiMissionsModal: React.FC<ChasquiMissionsModalProps> = ({
     setAllBonusClaimed(true);
 
     addXP(150, 'Gran Racha del Chasqui: 3 misiones completadas');
-    unlockIngredient('koa_ceremonial');
-    modifyPantryStock('koa_ceremonial', 100);
+    // Stock first: unlocking an ingredient with no stock adds a 300 g starter ration
+    modifyPantryStock('koa_silvestre', 100);
+    unlockIngredient('koa_silvestre');
 
     triggerCelebration({
       id: `grand_quest_bonus_${Date.now()}`,

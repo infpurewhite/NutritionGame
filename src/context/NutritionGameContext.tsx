@@ -25,6 +25,7 @@ import {
 } from '../services/nutritionPushService';
 import { getTodayKey, recordQuestAction } from '../utils/dailyQuestsManager';
 import { evaluateTriviaAnswer } from '../utils/learningRewards';
+import { recoverKoaPrizes } from '../utils/pantryMigration';
 import {
   saveOfflineProgress,
   loadOfflineProgressFromIDB,
@@ -256,12 +257,12 @@ export const NutritionGameProvider: React.FC<{ children: React.ReactNode }> = ({
         const existingCleared = Array.isArray(parsed.clearedNodeIds) ? parsed.clearedNodeIds : [];
         const mergedClearedNodes = Array.from(new Set([...existingCleared, ...legacyClearedNodes]));
 
-        return {
+        return recoverKoaPrizes({
           ...DEFAULT_STATE,
           ...parsed,
           clearedNodeIds: mergedClearedNodes,
           schemaVersion: SCHEMA_VERSION,
-        };
+        });
       } else if (legacyClearedNodes.length > 0) {
         return {
           ...DEFAULT_STATE,
@@ -429,11 +430,13 @@ export const NutritionGameProvider: React.FC<{ children: React.ReactNode }> = ({
       if (!hasLocal) {
         loadOfflineProgressFromIDB<UserGameState>(STORAGE_KEY).then((idbState) => {
           if (idbState && typeof idbState === 'object') {
-            setState((prev) => ({
-              ...prev,
-              ...idbState,
-              schemaVersion: SCHEMA_VERSION,
-            }));
+            setState((prev) =>
+              recoverKoaPrizes({
+                ...prev,
+                ...idbState,
+                schemaVersion: SCHEMA_VERSION,
+              })
+            );
           }
         });
       }
